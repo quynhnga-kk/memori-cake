@@ -11,6 +11,7 @@
 
     <link rel="stylesheet" href="../products/products.css">
     <link rel="stylesheet" href="product-detail.css">
+    <link rel="stylesheet" href="../shared-nav.css">
 </head>
 <body>
 
@@ -22,7 +23,15 @@
             <nav aria-label="Menu chính">
                 <ul>
                     <li><a href="../index.html">Trang chủ</a></li>
-                    <li><a href="../products/products.html" aria-current="page">Sản phẩm</a></li>
+                    <li class="nav-dropdown is-current">
+                        <details>
+                            <summary>Sản phẩm</summary>
+                            <ul class="nav-submenu">
+                                <li><a href="../products/products.html" aria-current="page">Bánh</a></li>
+                                <li><a href="../accessories/accessories.html">Phụ kiện</a></li>
+                            </ul>
+                        </details>
+                    </li>
                     <li><a href="../cart/cart.html">Liên hệ</a></li>
                     <li><a href="../login-register/login.html">Đăng nhập</a></li>
                     <li><a href="../cart/cart.html">🛒 Giỏ hàng <span class="cart-badge" id="cartBadge">0</span></a></li>
