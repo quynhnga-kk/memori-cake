@@ -45,6 +45,46 @@ products.forEach((product, index) => {
         'tiramisu classic': {
             ingredients: 'Mascarpone, cà phê Espresso, bánh Ladyfinger, trứng, bột cacao',
             storage: 'Bảo quản ngăn mát, dùng trong 2 ngày.'
+        },
+        'santa matcha forest': {
+            ingredients: 'Cốt bánh, bột matcha, trứng, bột mì, kem tươi, sữa và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'santa matcha berry': {
+            ingredients: 'Cốt bánh matcha, kem tươi, dâu tây, quả mọng, trứng, bột mì và sữa',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'choco berry puppy': {
+            ingredients: 'Chocolate, cacao, bột mì, trứng, kem tươi và dâu tây',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'earl grey teddy pudding': {
+            ingredients: 'Sữa, kem tươi, trứng, đường và trà Earl Grey',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'choco strawberry crepe': {
+            ingredients: 'Bánh crepe chocolate, kem tươi, cacao, sữa, trứng và dâu tây',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'berry bear basque cheesecake': {
+            ingredients: 'Phô mai kem, kem tươi, trứng, đường và quả mọng',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2–3 ngày.'
+        },
+        'puppy roll': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, bơ và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'earl grey teddy roll': {
+            ingredients: 'Cốt bánh trà Earl Grey, trứng, bột mì, sữa và kem tươi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'mango bear cream bun': {
+            ingredients: 'Bột mì, sữa, trứng, bơ, kem tươi và xoài',
+            storage: 'Bảo quản ngăn mát, dùng ngon nhất trong ngày.'
+        },
+        'bear souffle pancake': {
+            ingredients: 'Trứng, sữa, bột mì, đường, bơ và si-rô dùng kèm',
+            storage: 'Dùng ngon nhất ngay sau khi chế biến.'
         }
     };
 
@@ -156,25 +196,37 @@ products.forEach((product, index) => {
 
     // ---- Giỏ hàng (localStorage) ----
     function getCart() {
-        try { return JSON.parse(localStorage.getItem('memoriCart')) || []; } catch (e) { return []; }
+        try {
+            var cart = JSON.parse(localStorage.getItem('memoriCart')) || [];
+            return Array.isArray(cart) ? cart : [];
+        } catch (e) { return []; }
     }
 
     function addToCart(price) {
         var cart = getCart();
         var size = hasSize ? SIZES[sizeIndex].label : '';
-        var found = cart.find(function (i) { return i.name === product.name && i.size === size; });
+        var found = cart.find(function (i) { return i.name === product.name && (i.size || '') === size; });
 
         if (found) {
-            found.qty += qty;
+            found.quantity = Number(found.quantity ?? found.qty ?? 0) + qty;
+            delete found.qty;
         } else {
-            cart.push({ name: product.name, image: product.image, size: size, price: price, qty: qty });
+            cart.push({
+                id: product.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+                name: product.name,
+                detail: size,
+                image: product.image,
+                size: size,
+                price: price,
+                quantity: qty
+            });
         }
         localStorage.setItem('memoriCart', JSON.stringify(cart));
         updateBadge();
     }
 
     function updateBadge() {
-        var total = getCart().reduce(function (s, i) { return s + i.qty; }, 0);
+        var total = getCart().reduce(function (s, i) { return s + Number(i.quantity ?? i.qty ?? 0); }, 0);
         document.getElementById('cartBadge').textContent = total;
     }
 
