@@ -1,0 +1,88 @@
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown > details {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    list-style: none;
+    cursor: pointer;
+    color: var(--cocoa, #3b2427);
+    font: inherit;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.nav-dropdown details[open] > summary::after {
+    margin-top: 3px;
+    transform: rotate(225deg);
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown.is-current > details > summary,
+.nav-dropdown details[open] > summary {
+    color: var(--rose-dark, #9c4856);
+    border-bottom-color: var(--rose, #bd6b78);
+}
+
+nav ul.nav-submenu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 200;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    min-width: 160px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--line, #f0dcdf);
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(94, 36, 49, .14);
+}
+
+.nav-dropdown details[open] > ul.nav-submenu {
+    display: flex;
+}
+
+nav ul.nav-submenu a {
+    display: block;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--cocoa, #3b2427);
+    white-space: nowrap;
+}
+
+nav ul.nav-submenu a:hover,
+nav ul.nav-submenu a[aria-current="page"] {
+    background: var(--blush, #fbe9ec);
+    color: var(--rose-dark, #9c4856);
+}
+
+.nav-dropdown summary:focus-visible,
+nav ul.nav-submenu a:focus-visible {
+    outline: 3px solid var(--rose, #bd6b78);
+    outline-offset: 2px;
+}
