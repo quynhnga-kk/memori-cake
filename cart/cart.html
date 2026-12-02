@@ -72,6 +72,13 @@
                             </label>
                         </div>
                     </section>
+                    <div class="gift-card-option">
+                        <label for="gift-card">
+                            <input type="checkbox" id="gift-card">
+                            <span><strong>Viết thiệp cho đơn hàng</strong><small>Thêm 10.000đ</small></span>
+                        </label>
+                        <textarea id="gift-card-message" placeholder="Nhập lời chúc muốn viết trên thiệp..." hidden></textarea>
+                    </div>
                     <div class="shop-note">
                         <label for="shop-note" class="section-label">Ghi chú cho tiệm <span>(tùy chọn)</span></label>
                         <textarea id="shop-note" placeholder="Ví dụ: viết lời chúc lên bánh..."></textarea>
@@ -83,6 +90,7 @@
                     <p class="eyebrow">Your sweet order</p>
                     <h2>Tóm tắt đơn hàng</h2>
                     <div class="summary-row"><span>Tạm tính</span><strong id="subtotal">0đ</strong></div>
+                    <div class="summary-row" id="gift-card-row" hidden><span>Viết thiệp</span><strong id="gift-card-fee">0đ</strong></div>
                     <div class="summary-row"><span>Phí giao hàng</span><strong id="shipping">30.000đ</strong></div>
                     <div class="summary-row discount-row" id="discount-row" hidden><span>Ưu đãi MEMORI10</span><strong id="discount">-0đ</strong></div>
                     <div class="summary-row total"><span>Tổng cộng</span><strong id="total">0đ</strong></div>
