@@ -7,11 +7,10 @@ const CATS = {
     balloon: "Bóng bay",
     photo:   "Chụp ảnh & hóa trang",
     cake:    "Phụ kiện bánh kem",
-    gift:    "Quà tặng",
     tools:   "Dụng cụ hỗ trợ"
 };
 
-const PER_PAGE = 12;
+const PER_PAGE = 6;
 const $ = id => document.getElementById(id);
 
 const grid  = $("grid");

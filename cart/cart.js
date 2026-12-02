@@ -1,6 +1,7 @@
 const DELIVERY_FEE = 30000;
 let shippingFee = DELIVERY_FEE;
 let discount = 0;
+let giftCardFee = 0;
 
 function getCart() {
     try {
@@ -45,7 +46,7 @@ function renderCart() {
         <div class="cart-item" data-id="${item.id}">
             <div class="product-info">
                 <div class="product-image">${item.image ? `<img src="${item.image}" alt="${item.name}">` : "Ảnh bánh"}</div>
-                <div><div class="product-name">${item.name}</div><div class="product-detail">${item.detail || "Bánh Memori Cake"}</div></div>
+                <div><div class="product-name">${item.name}</div><div class="product-detail">${item.detail || "Bánh Memori Cake"}</div>${item.note ? `<div class="product-detail"><strong>Ghi chú:</strong> ${item.note}</div>` : ""}</div>
             </div>
             <div class="price">${formatPrice(item.price)}</div>
             <div class="quantity"><button type="button" aria-label="Giảm số lượng" data-action="decrease">−</button><span>${item.quantity}</span><button type="button" aria-label="Tăng số lượng" data-action="increase">+</button></div>
@@ -62,7 +63,10 @@ function updateSummary() {
     document.getElementById("shipping").textContent = shippingFee ? formatPrice(shippingFee) : "Miễn phí";
     document.getElementById("discount").textContent = `-${formatPrice(discount)}`;
     document.getElementById("discount-row").hidden = discount === 0;
-    document.getElementById("total").textContent = formatPrice(Math.max(0, subtotal + shippingFee - discount));
+    const cardRow = document.getElementById("gift-card-row");
+    cardRow.hidden = giftCardFee === 0;
+    document.getElementById("gift-card-fee").textContent = formatPrice(giftCardFee);
+    document.getElementById("total").textContent = formatPrice(Math.max(0, subtotal + giftCardFee + shippingFee - discount));
     document.getElementById("checkout-btn").disabled = subtotal === 0;
 }
 
@@ -93,6 +97,15 @@ document.querySelectorAll('input[name="delivery"]').forEach((input) => {
     });
 });
 
+const giftCardCheckbox = document.getElementById("gift-card");
+const giftCardMessage = document.getElementById("gift-card-message");
+giftCardCheckbox.addEventListener("change", () => {
+    giftCardFee = giftCardCheckbox.checked ? 10000 : 0;
+    giftCardMessage.hidden = !giftCardCheckbox.checked;
+    if (!giftCardCheckbox.checked) giftCardMessage.value = "";
+    updateSummary();
+});
+
 document.getElementById("coupon-btn").addEventListener("click", () => {
     const message = document.getElementById("coupon-message");
     const code = document.getElementById("coupon-code").value.trim().toUpperCase();
@@ -111,6 +124,9 @@ document.getElementById("checkout-btn").addEventListener("click", () => {
     if (!getCart().length) return;
     localStorage.setItem("memoriCheckout", JSON.stringify({
         note: document.getElementById("shop-note").value,
+        giftCard: giftCardCheckbox.checked,
+        giftCardFee,
+        giftCardMessage: giftCardCheckbox.checked ? giftCardMessage.value.trim() : "",
         delivery: document.querySelector('input[name="delivery"]:checked').value,
         shippingFee,
         discount

@@ -37,8 +37,7 @@ const CATEGORY_LABELS = {
     "cupcake-tart": "Cupcake & Tart",
     "mousse-cheesecake": "Bánh Mousse & Cheesecakes",
     seasonal: "Bánh Theo Mùa / Tết",
-    "cookies-gift": "Cookies & Gift",
-    "slice-cake": "Slice Cake",
+    cookies: "Cookies",
     "bread-pastry": "Bread & Pastry"
 };
 
