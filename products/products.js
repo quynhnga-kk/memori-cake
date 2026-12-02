@@ -31,69 +31,68 @@ function toNumber(price) {
     return Number(String(price).replace(/\D/g, "")) || 0;
 }
 
-function getCardText(card) {
-    return card.textContent.toLowerCase();
-}
+const CATEGORY_LABELS = {
+    birthday: "Bánh sinh nhật",
+    mini: "Bánh Mini / Bento",
+    "cupcake-tart": "Cupcake & Tart",
+    "mousse-cheesecake": "Bánh Mousse & Cheesecakes",
+    seasonal: "Bánh Theo Mùa / Tết",
+    "cookies-gift": "Cookies & Gift",
+    "slice-cake": "Slice Cake",
+    "bread-pastry": "Bread & Pastry"
+};
 
-function getCategory(card) {
-    const text = getCardText(card);
-    if (/(bento|mini)/.test(text)) return "Bánh Mini / Bento";
-    if (/(cupcake|tart)/.test(text)) return "Cupcake & Tart";
-    if (/(mousse|cheesecake)/.test(text)) return "Bánh Mousse & Cheesecakes";
-    if (/(trung thu|tết|tet)/.test(text)) return "Bánh Theo Mùa / Tết";
-    if (/(cookie|gift)/.test(text)) return "Cookies & Gift";
-    if (/(slice)/.test(text)) return "Slice Cake";
-    if (/(bread|croissant|pastry|bánh mì)/.test(text)) return "Bread & Pastry";
-    return "Bánh sinh nhật";
-}
+const categoryFilter = document.querySelector("#categoryFilter");
+const priceFilter = document.querySelector("#priceFilter");
 
-function getSelectedCategoryValues() {
-    const inputs = Array.from(document.querySelectorAll(".filter-group:nth-of-type(2) input[type=\"checkbox\"]"));
-    const selected = inputs.filter((input) => input.checked).map((input) => input.parentElement.textContent.trim());
-    if (selected.length === 0 || selected.some((value) => value.startsWith("Tất cả"))) return null;
-    return selected.map((value) => value.replace(/\s*\(\d+\)\s*$/, "").trim());
-}
-
-function getPriceRange(card) {
-    const price = toNumber(card.querySelector(".price-current")?.textContent);
-    const selected = document.querySelector(".filter-group:nth-of-type(3) input[type=\"radio\"]:checked");
-    if (!selected) return true;
-    const label = selected.parentElement.textContent.trim();
-    if (label.includes("Dưới")) return price < 100000;
-    if (label.includes("100.000đ - 300.000đ")) return price >= 100000 && price <= 300000;
-    if (label.includes("300.000đ - 500.000đ")) return price > 300000 && price <= 500000;
-    if (label.includes("Trên")) return price > 500000;
-    return true;
-}
-
-function getSelectedSizes() {
-    return Array.from(document.querySelectorAll(".filter-group:nth-of-type(4) input[type=\"checkbox\"]:checked"))
-        .map((input) => input.parentElement.textContent.trim());
-}
-
-function matchesSize(card, selectedSizes) {
-    if (!selectedSizes.length) return true;
-    const text = getCardText(card);
-    return selectedSizes.some((size) => {
-        if (size.startsWith("Mini")) return text.includes("mini") || text.includes("tart") || text.includes("cupcake");
-        if (size.startsWith("Size S")) return toNumber(card.querySelector(".price-current")?.textContent) >= 100000;
-        if (size.startsWith("Size M")) return toNumber(card.querySelector(".price-current")?.textContent) >= 250000;
-        if (size.startsWith("Size L")) return toNumber(card.querySelector(".price-current")?.textContent) >= 300000;
-        return true;
+function buildCategoryFilters() {
+    const counts = new Map();
+    productCards.forEach((card) => {
+        const category = card.querySelector("h3")?.dataset.category;
+        if (!CATEGORY_LABELS[category]) {
+            console.error("Thiếu danh mục cho sản phẩm:", card.querySelector("h3")?.textContent.trim());
+            return;
+        }
+        counts.set(category, (counts.get(category) || 0) + 1);
     });
+
+    categoryFilter.innerHTML = `<li><label><input type="checkbox" value="all" checked> Tất cả bánh (${productCards.length})</label></li>`;
+    Object.entries(CATEGORY_LABELS).forEach(([category, label]) => {
+        const count = counts.get(category) || 0;
+        if (!count) return;
+        categoryFilter.insertAdjacentHTML(
+            "beforeend",
+            `<li><label><input type="checkbox" value="${category}"> ${label} (${count})</label></li>`
+        );
+    });
+}
+
+function getSelectedCategories() {
+    const selected = Array.from(categoryFilter.querySelectorAll("input:checked")).map((input) => input.value);
+    return selected.includes("all") ? [] : selected;
+}
+
+function matchesPrice(card) {
+    const range = priceFilter.querySelector("input:checked")?.value || "all";
+    const price = toNumber(card.querySelector(".price-current")?.textContent);
+    if (range === "under-100000") return price < 100000;
+    if (range === "100000-300000") return price >= 100000 && price < 300000;
+    if (range === "300000-500000") return price >= 300000 && price <= 500000;
+    if (range === "over-500000") return price > 500000;
+    return true;
 }
 
 function applyFilters() {
     const search = document.querySelector("#search")?.value.trim().toLowerCase() || "";
-    const categories = getSelectedCategoryValues();
-    const selectedSizes = getSelectedSizes();
+    const categories = getSelectedCategories();
 
     visibleCards = productCards.filter((card) => {
         const name = card.querySelector("h3")?.textContent.toLowerCase() || "";
         const desc = card.querySelector(".desc")?.textContent.toLowerCase() || "";
+        const category = card.querySelector("h3")?.dataset.category;
         const matchesSearch = !search || name.includes(search) || desc.includes(search);
-        const matchesCategory = !categories || categories.some((category) => getCategory(card) === category);
-        return matchesSearch && matchesCategory && getPriceRange(card) && matchesSize(card, selectedSizes);
+        const matchesCategory = !categories.length || categories.includes(category);
+        return matchesSearch && matchesCategory && matchesPrice(card);
     });
 
     applySorting();
@@ -106,20 +105,19 @@ function applySorting() {
     visibleCards.sort((a, b) => {
         const priceA = toNumber(a.querySelector(".price-current")?.textContent);
         const priceB = toNumber(b.querySelector(".price-current")?.textContent);
-        if (sortValue === "Giá: Thấp đến Cao") return priceA - priceB;
-        if (sortValue === "Giá: Cao đến Thấp") return priceB - priceA;
-        if (sortValue === "Bán chạy nhất") {
-            const soldA = Number(a.querySelector(".rating span")?.textContent.replace(/\D/g, "") || 0);
-            const soldB = Number(b.querySelector(".rating span")?.textContent.replace(/\D/g, "") || 0);
-            return soldB - soldA;
-        }
-        return productCards.indexOf(a) - productCards.indexOf(b);
+        const reviewsA = toNumber(a.querySelector(".rating span")?.textContent);
+        const reviewsB = toNumber(b.querySelector(".rating span")?.textContent);
+        let comparison = 0;
+        if (sortValue === "price-asc") comparison = priceA - priceB;
+        if (sortValue === "price-desc") comparison = priceB - priceA;
+        if (sortValue === "reviews-desc") comparison = reviewsB - reviewsA;
+        return comparison || productCards.indexOf(a) - productCards.indexOf(b);
     });
 }
 
 function renderPage() {
-    const totalPages = Math.max(1, Math.ceil(visibleCards.length / productsPerPage));
-    currentPage = Math.min(currentPage, totalPages);
+    const totalPages = Math.ceil(visibleCards.length / productsPerPage);
+    currentPage = totalPages ? Math.min(currentPage, totalPages) : 1;
     const start = (currentPage - 1) * productsPerPage;
     const end = start + productsPerPage;
 
@@ -131,7 +129,7 @@ function renderPage() {
         if (!visibleCards.length) {
             resultCount.innerHTML = "Không tìm thấy <strong>0</strong> sản phẩm";
         } else {
-            resultCount.innerHTML = `Hiển thị <strong>${start + 1}–${Math.min(end, visibleCards.length)}</strong> trên <strong>${visibleCards.length}</strong> sản phẩm`;
+            resultCount.innerHTML = `Hiển thị <strong>${start + 1}–${Math.min(end, visibleCards.length)}</strong> trên <strong>${visibleCards.length}</strong> sản phẩm phù hợp`;
         }
     }
 
@@ -153,21 +151,24 @@ function renderPage() {
 }
 
 document.querySelector("#search")?.addEventListener("input", applyFilters);
-document.querySelectorAll(".filter-options input").forEach((input) => {
-    input.addEventListener("change", () => {
-        if (input.type === "checkbox" && input.closest(".filter-group")?.querySelector(".filter-title")?.textContent === "Danh mục bánh") {
-            const allCheckbox = input.closest(".filter-options")?.querySelector("input");
-            if (allCheckbox && input !== allCheckbox && input.checked) allCheckbox.checked = false;
-            if (allCheckbox && input === allCheckbox && allCheckbox.checked) {
-                allCheckbox.closest(".filter-options").querySelectorAll("input").forEach((item) => {
-                    if (item !== allCheckbox) item.checked = false;
-                });
-            }
-        }
-        applyFilters();
-    });
+categoryFilter.addEventListener("change", (event) => {
+    const input = event.target;
+    const allCheckbox = categoryFilter.querySelector('input[value="all"]');
+    const categoryCheckboxes = Array.from(categoryFilter.querySelectorAll('input:not([value="all"])'));
+
+    if (input.value === "all" && input.checked) {
+        categoryCheckboxes.forEach((checkbox) => { checkbox.checked = false; });
+    } else if (input.checked) {
+        allCheckbox.checked = false;
+    } else if (!categoryCheckboxes.some((checkbox) => checkbox.checked)) {
+        allCheckbox.checked = true;
+    }
+    applyFilters();
 });
+priceFilter.addEventListener("change", applyFilters);
 document.querySelector("#sort")?.addEventListener("change", applyFilters);
+
+buildCategoryFilters();
 
 function createProductId(card) {
     const name = card.querySelector("h3")?.textContent.trim() || "san-pham";
@@ -250,4 +251,4 @@ document.querySelectorAll(".product-card").forEach((card) => {
 
 updateWishlistState();
 updateCartBadge();
-renderPage();
+applyFilters();
