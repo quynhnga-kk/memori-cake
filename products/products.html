@@ -7,10 +7,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="products.css">
+    <link rel="stylesheet" href="../shared-nav.css">
 </head>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="products.css">
 <body>
 
     <!-- HEADER -->
@@ -23,7 +24,15 @@
             <nav aria-label="Menu chính">
                 <ul>
                     <li><a href="../index.html">Trang chủ</a></li>
-                    <li><a href="products.html" aria-current="page">Sản phẩm</a></li>
+                    <li class="nav-dropdown is-current">
+                        <details>
+                            <summary>Sản phẩm</summary>
+                            <ul class="nav-submenu">
+                                <li><a href="products.html" aria-current="page">Bánh</a></li>
+                                <li><a href="../accessories/accessories.html">Phụ kiện</a></li>
+                            </ul>
+                        </details>
+                    </li>
                     <li><a href="../cart/cart.html">Liên hệ</a></li>
                     <li><a href="../login-register/login.html">Đăng nhập</a></li>
                     <li><a href="../cart/cart.html">🛒 Giỏ hàng <span class="cart-badge">0</span></a></li>
@@ -53,36 +62,17 @@
 
             <div class="filter-group">
                 <div class="filter-title">Danh mục bánh</div>
-                <ul class="filter-options">
-                    <li><label><input type="checkbox" checked> Tất cả bánh</label></li>
-                    <li><label><input type="checkbox"> Bánh sinh nhật (12)</label></li>
-                    <li><label><input type="checkbox"> Bánh Mini / Bento (10)</label></li>
-                    <li><label><input type="checkbox"> Cupcake &amp; Tart (10)</label></li>
-                    <li><label><input type="checkbox"> Bánh Mousse &amp; Cheesecakes (10)</label></li>
-                    <li><label><input type="checkbox"> Bánh Theo Mùa / Tết (4)</label></li>
-                    <li><label><input type="checkbox"> Cookies &amp; Gift (10)</label></li>
-                    <li><label><input type="checkbox"> Slice Cake (10)</label></li>
-                    <li><label><input type="checkbox"> Bread &amp; Pastry (10)</label></li>
-                </ul>
+                <ul class="filter-options" id="categoryFilter"></ul>
             </div>
 
             <div class="filter-group">
                 <div class="filter-title">Khoảng giá</div>
-                <ul class="filter-options">
-                    <li><label><input type="radio" name="price"> Dưới 100.000đ</label></li>
-                    <li><label><input type="radio" name="price"> 100.000đ - 300.000đ</label></li>
-                    <li><label><input type="radio" name="price"> 300.000đ - 500.000đ</label></li>
-                    <li><label><input type="radio" name="price"> Trên 500.000đ</label></li>
-                </ul>
-            </div>
-
-            <div class="filter-group">
-                <div class="filter-title">Kích thước (Size)</div>
-                <ul class="filter-options">
-                    <li><label><input type="checkbox"> Mini (10cm)</label></li>
-                    <li><label><input type="checkbox"> Size S (16cm)</label></li>
-                    <li><label><input type="checkbox"> Size M (20cm)</label></li>
-                    <li><label><input type="checkbox"> Size L (24cm)</label></li>
+                <ul class="filter-options" id="priceFilter">
+                    <li><label><input type="radio" name="price" value="all" checked> Tất cả mức giá</label></li>
+                    <li><label><input type="radio" name="price" value="under-100000"> Dưới 100.000đ</label></li>
+                    <li><label><input type="radio" name="price" value="100000-300000"> 100.000đ - dưới 300.000đ</label></li>
+                    <li><label><input type="radio" name="price" value="300000-500000"> 300.000đ - 500.000đ</label></li>
+                    <li><label><input type="radio" name="price" value="over-500000"> Trên 500.000đ</label></li>
                 </ul>
             </div>
         </aside>
@@ -90,14 +80,14 @@
         <!-- KHU VỰC SẢN PHẨM -->
         <main>
             <div class="toolbar">
-                <div class="result-count">Hiển thị <strong>1–9</strong> trên <strong>36</strong> sản phẩm</div>
+                <div class="result-count" id="resultCount"></div>
                 <div class="sort-wrap">
                     <label for="sort">Sắp xếp theo</label>
                     <select id="sort" class="sort-select">
-                        <option>Nổi bật nhất</option>
-                        <option>Giá: Thấp đến Cao</option>
-                        <option>Giá: Cao đến Thấp</option>
-                        <option>Bán chạy nhất</option>
+                        <option value="featured">Nổi bật nhất</option>
+                        <option value="price-asc">Giá: Thấp đến Cao</option>
+                        <option value="price-desc">Giá: Cao đến Thấp</option>
+                        <option value="reviews-desc">Nhiều đánh giá nhất</option>
                     </select>
                 </div>
             </div>
@@ -112,7 +102,7 @@
                         <img src="../images/Images/strawberrycloudcake.jpg" alt="Strawberry Cloud Cake">
                     </div>
                     <div class="card-body">
-                        <h3>Strawberry Cloud</h3>
+                        <h3 data-category="birthday">Strawberry Cloud</h3>
                         <div class="rating">★★★★★ <span>(24)</span></div>
                         <p class="desc">Bánh kem dâu tây mềm mịn, lớp kem tươi ít ngọt dịu nhẹ.</p>
                         <div class="price-box">
@@ -134,7 +124,7 @@
                         <img src="../images/Images/chocolate dream.jpg" alt="Chocolate Dream Cake">
                     </div>
                     <div class="card-body">
-                        <h3>Chocolate Dream</h3>
+                        <h3 data-category="birthday">Chocolate Dream</h3>
                         <div class="rating">★★★★★ <span>(42)</span></div>
                         <p class="desc">Bánh chocolate Bỉ đậm đà kết hợp lớp ganache béo ngậy.</p>
                         <div class="price-box">
@@ -155,7 +145,7 @@
                         <img src="../images/Images/blueberry memory.jpg" alt="Blueberry Memory Cake">
                     </div>
                     <div class="card-body">
-                        <h3>Blueberry Memory</h3>
+                        <h3 data-category="birthday">Blueberry Memory</h3>
                         <div class="rating">★★★★☆ <span>(18)</span></div>
                         <p class="desc">Sốt việt quất chua ngọt tự nhiên hòa quyện cốt bánh kem.</p>
                         <div class="price-box">
@@ -175,7 +165,7 @@
                         <img src="../images/Images/matcha love.jpg" alt="Matcha Love Cake">
                     </div>
                     <div class="card-body">
-                        <h3>Matcha Love</h3>
+                        <h3 data-category="birthday">Matcha Love</h3>
                         <div class="rating">★★★★★ <span>(30)</span></div>
                         <p class="desc">Trà xanh Uji Nhật Bản thanh mát kết hợp đậu đỏ ngọt nhẹ.</p>
                         <div class="price-box">
@@ -196,7 +186,7 @@
                         <img src="../images/Images/mango bento.jpg" alt="Mango Passion Bento">
                     </div>
                     <div class="card-body">
-                        <h3>Mango Bento Cake</h3>
+                        <h3 data-category="mini">Mango Bento Cake</h3>
                         <div class="rating">★★★★☆ <span>(15)</span></div>
                         <p class="desc">Bánh mini size 10cm vị xoài chanh dây tươi mát thích hợp làm quà.</p>
                         <div class="price-box">
@@ -217,7 +207,7 @@
                         <img src="../images/Images/redvelvet.jpg" alt="Red Velvet Cupcake">
                     </div>
                     <div class="card-body">
-                        <h3>Red Velvet Set (4)</h3>
+                        <h3 data-category="cupcake-tart">Red Velvet Set (4)</h3>
                         <div class="rating">★★★★★ <span>(50)</span></div>
                         <p class="desc">Set 4 bánh cupcake nhung đỏ kết hợp kem phô mai béo ngậy.</p>
                         <div class="price-box">
@@ -238,7 +228,7 @@
                         <img src="../images/Images/tiramisu.jpg" alt="Tiramisu Classic">
                     </div>
                     <div class="card-body">
-                        <h3>Tiramisu Classic</h3>
+                        <h3 data-category="birthday">Tiramisu Classic</h3>
                         <div class="rating">★★★★★ <span>(65)</span></div>
                         <p class="desc">Hương vị cà phê Espresso thơm lừng cùng phô mai Mascapone.</p>
                         <div class="price-box">
@@ -259,7 +249,7 @@
                         <img src="../images/Images/fruit tart.jpg" alt="Fruit Tart Box">
                     </div>
                     <div class="card-body">
-                        <h3>Fruit Tart</h3>
+                        <h3 data-category="cupcake-tart">Fruit Tart</h3>
                         <div class="rating">★★★★☆ <span>(9)</span></div>
                         <p class="desc">Đế tart giòn rụm phủ đầy trái cây tươi theo mùa ngọt thanh.</p>
                         <div class="price-box">
@@ -278,7 +268,7 @@
                     <div class="img-placeholder"><img src="../images/Images/tart trứng.jpg"
                         alt="Bánh Tart Trứng"></div>
                     <div class="card-body">
-                    <h3> Tart Trứng </h3>
+                    <h3 data-category="cupcake-tart">Tart Trứng</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Giòn tan ngoài vỏ – béo ngậy trong lòng!”.</p>
                     <div class="price-box">
@@ -297,7 +287,7 @@
                     <div class="img-placeholder"><img src="../images/Images/tart táo.jpg"
                         alt="Bánh Tart Táo"></div>
                     <div class="card-body">
-                    <h3> Tart Táo </h3>
+                    <h3 data-category="cupcake-tart">Tart Táo</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Giòn vỡ vỏ ngoài – Tròn vị táo say!”.</p>
                     <div class="price-box">
@@ -316,7 +306,7 @@
                     <div class="img-placeholder"><img src="../images/Images/cheese tart.jpg"
                         alt="Cheese Tart"></div>
                     <div class="card-body">
-                    <h3> Cheese Tart </h3>
+                    <h3 data-category="cupcake-tart">Cheese Tart</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Ngoài thơm vỏ giòn – Trong mịn béo tròn!”.</p>
                     <div class="price-box">
@@ -335,7 +325,7 @@
                     <div class="img-placeholder"><img src="../images/Images/tart chanh.jpg"
                         alt="Tart Chanh"></div>
                     <div class="card-body">
-                    <h3> Tart chanh </h3>
+                    <h3 data-category="cupcake-tart">Tart Chanh</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Thơm hương chanh mới – Tan chảy vị giác!”.</p>
                     <div class="price-box">
@@ -354,7 +344,7 @@
                     <div class="img-placeholder"><img src="../images/Images/tart dừa.jpg"
                         alt="Tart Dừa"></div>
                     <div class="card-body">
-                    <h3> Tart dừa </h3>
+                    <h3 data-category="cupcake-tart">Tart Dừa</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Dừa vàng thơm ngậy - Trọn vị tự nhiên”.</p>
                     <div class="price-box">
@@ -373,7 +363,7 @@
                     <div class="img-placeholder"><img src="../images/Images/red velvet cupcake.jpg"
                         alt="Red Velvet Cupcake"></div>
                     <div class="card-body">
-                    <h3> Red Velvet Cupcake </h3>
+                    <h3 data-category="cupcake-tart">Red Velvet Cupcake</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Đỏ nhung kiêu kỳ – Cắn là mê ly!”.</p>
                     <div class="price-box">
@@ -392,7 +382,7 @@
                     <div class="img-placeholder"><img src="../images/Images/chocolate cupcake.jpg "
                         alt="Chocolate cupcake"></div>
                     <div class="card-body">
-                    <h3> Chocolate cupcake </h3>
+                    <h3 data-category="cupcake-tart">Chocolate Cupcake</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Đắng nhẹ đơm môi – Ngọt ngào ngập lối!”.</p>
                     <div class="price-box">
@@ -411,7 +401,7 @@
                     <div class="img-placeholder"><img src="../images/Images/Cupcake bông lan trứng muối.jpg "
                         alt="Cupcake bông lan trứng muối"></div>
                     <div class="card-body">
-                    <h3> Cupcake bông lan trứng muối </h3>
+                    <h3 data-category="cupcake-tart">Cupcake Bông Lan Trứng Muối</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Mềm xốp cốt bông – Bùi ngậy trứng muối!”.</p>
                     <div class="price-box">
@@ -430,7 +420,7 @@
                     <div class="img-placeholder"><img src="../images/Images/matcha cupcake.jpg "
                         alt="matcha cupcake"></div>
                     <div class="card-body">
-                    <h3> matcha cupcake </h3>
+                    <h3 data-category="cupcake-tart">Matcha Cupcake</h3>
                     <div class="rating">★★★★☆ <span>(45)</span></div>
                     <p class="desc">“Thơm đắng vị trà – Ngọt ngào thanh mát!”.</p>
                     <div class="price-box">
@@ -451,7 +441,7 @@
                         <img src="../images/Images/trungthu.jpg" alt="Bánh Trung thu">
                     </div>
                     <div class="card-body">
-                        <h3>Bánh Trung Thu 2026</h3>
+                        <h3 data-category="seasonal">Bánh Trung Thu 2026</h3>
                         <div class="rating">★★★★★ <span>(21)</span></div>
                         <p class="desc">Vỏ bánh nướng vàng óng với hương bột mì thơm ngậy.</p>
                         <div class="price-box">
@@ -472,7 +462,7 @@
                         <img src="../images/Images/trungthu đậu đỏ trứng muối.jpg" alt="Đậu đỏ trứng muối">
                     </div>
                     <div class="card-body">
-                        <h3> Bánh Trung Thu Đậu Đỏ Trứng Muối</h3>
+                        <h3 data-category="seasonal">Bánh Trung Thu Đậu Đỏ Trứng Muối</h3>
                         <div class="rating">★★★★★ <span>(58)</span></div>
                         <p class="desc">Vỏ bánh nướngôm trọn nhân đậu đỏ dẻo mịn cùng trứng muối béo ngậy.</p>
                         <div class="price-box">
@@ -493,7 +483,7 @@
                         <img src="../images/Images/Black Diamond Blackberry Cake.jpg" alt="blackberry cake">
                     </div>
                     <div class="card-body">
-                        <h3> Black Diamond Blackberry Cake</h3>
+                        <h3 data-category="birthday">Black Diamond Blackberry Cake</h3>
                         <div class="rating">★★★★☆ <span>(17)</span></div>
                         <p class="desc">Bánh kem phô mai hai tầng phủ kem tím dẻo mịn, trang trí quả mâm xôi đen tươi mọng đầy cuốn hút.</p>
                         <div class="price-box">
@@ -514,7 +504,7 @@
                         <img src="../images/Images/Cute Duckling Matcha Cake.jpg" alt="Cute Duckling Matcha Cake">
                     </div>
                     <div class="card-body">
-                        <h3>Cute Duckling Matcha Cake</h3>
+                        <h3 data-category="birthday">Cute Duckling Matcha Cake</h3>
                         <div class="rating">★★★★★ <span>(39)</span></div>
                         <p class="desc">Bánh kem hai tầng kết hợp matcha xanh thanh mát, được trang trí những chú vịt đáng yêu.</p>
                         <div class="price-box">
@@ -535,7 +525,7 @@
                         <img src="../images/Images/Raspberry Matcha Basque Cheesecake.jpg" alt="Raspberry Matcha Basque Cheesecake">
                     </div>
                     <div class="card-body">
-                        <h3>Raspberry Matcha Basque Cheesecake</h3>
+                        <h3 data-category="mousse-cheesecake">Raspberry Matcha Basque Cheesecake</h3>
                         <div class="rating">★★★★★ <span>(27)</span></div>
                         <p class="desc">Bánh phô mai Matcha nướng cháy kết hợp lớp kem dâu hồng mịn màng cùng quả mâm xôi tươi.</p>
                         <div class="price-box">
@@ -556,7 +546,7 @@
                         <img src="../images/Images/Red Bayberry Jam Crepe Cake.jpg" alt="Red Bayberry Jam Crepe Cake">
                     </div>
                     <div class="card-body">
-                        <h3>Red Bayberry Jam Crepe Cake</h3>
+                        <h3 data-category="birthday">Red Bayberry Jam Crepe Cake</h3>
                         <div class="rating">★★★★☆ <span>(33)</span></div>
                         <p class="desc">Bánh kem nhiều lớp hòa quyện cùng mứt thanh mai ngọt dịu và trang trí quả tươi bắt mắt.</p>
                         <div class="price-box">
@@ -576,7 +566,7 @@
                         <img src="../images/Images/Matcha Strawberry Crepe Cake.jpg" alt="Matcha Strawberry Crepe Cake">
                     </div>
                     <div class="card-body">
-                        <h3> Matcha Strawberry Crepe Cake </h3>
+                        <h3 data-category="birthday">Matcha Strawberry Crepe Cake</h3>
                         <div class="rating">★★★★★ <span>(46)</span></div>
                         <p class="desc">Bánh crepe matcha phủ bột trà xanh mịn màng cùng dâu tây đỏ mọng.</p>
                         <div class="price-box">
@@ -597,7 +587,7 @@
                         <img src="../images/Images/Salted Caramel Coffee Roll Cake.jpg" alt="Salted Caramel Coffee Roll Cake">
                     </div>
                     <div class="card-body">
-                        <h3>Salted Caramel Coffee Roll Cake</h3>
+                        <h3 data-category="bread-pastry">Salted Caramel Coffee Roll Cake</h3>
                         <div class="rating">★★★★☆ <span>(19)</span></div>
                         <p class="desc">Bánh cuộn bông lan cà phê mềm mịn ôm trọn lớp kem béo ngậy, bánh quy giòn cùng hạt điều thơm bùi hấp dẫn.</p>
                         <div class="price-box">
@@ -619,7 +609,7 @@
                         <img src="../images/Images/Charcoal Cherry Bear Towel Roll Cake.jpg" alt="Charcoal Cherry Bear Towel Roll Cake">
                     </div>
                     <div class="card-body">
-                        <h3>Charcoal Cherry Bear Towel Roll Cake</h3>
+                        <h3 data-category="bread-pastry">Charcoal Cherry Bear Towel Roll Cake</h3>
                         <div class="rating">★★★★☆ <span>(19)</span></div>
                         <p class="desc">Bánh cuộn tinh than tre xoắn lớp kem hồng mềm mịn, trang trí quả cherry đỏ mọng.</p>
                         <div class="price-box">
@@ -641,7 +631,7 @@
                         <img src="../images/Images/Santa Matcha Forest.jpg" alt="Santa Matcha Forest">
                     </div>
                     <div class="card-body">
-                        <h3>Santa Matcha Forest</h3>
+                        <h3 data-category="seasonal">Santa Matcha Forest</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Cốt bánh matcha thơm dịu, điểm kem tươi mềm mịn trong tạo hình khu rừng Giáng Sinh.</p>
                         <div class="price-box"><span class="price-current">385.000đ</span></div>
@@ -659,7 +649,7 @@
                         <img src="../images/Images/Santa Matcha Berry.jpg" alt="Santa Matcha Berry">
                     </div>
                     <div class="card-body">
-                        <h3>Santa Matcha Berry</h3>
+                        <h3 data-category="seasonal">Santa Matcha Berry</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Vị matcha thanh nhẹ kết hợp kem tươi và quả mọng chua ngọt, trang trí phong cách Giáng Sinh.</p>
                         <div class="price-box"><span class="price-current">395.000đ</span></div>
@@ -677,7 +667,7 @@
                         <img src="../images/Images/Choco Berry Puppy.jpg" alt="Choco Berry Puppy">
                     </div>
                     <div class="card-body">
-                        <h3>Choco Berry Puppy</h3>
+                        <h3 data-category="birthday">Choco Berry Puppy</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Bánh chocolate mềm ẩm phủ ganache, kết hợp dâu tây tươi và tạo hình cún con đáng yêu.</p>
                         <div class="price-box"><span class="price-current">365.000đ</span></div>
@@ -695,7 +685,7 @@
                         <img src="../images/Images/Earl Grey Teddy Pudding.jpg" alt="Earl Grey Teddy Pudding">
                     </div>
                     <div class="card-body">
-                        <h3>Earl Grey Teddy Pudding</h3>
+                        <h3 data-category="bread-pastry">Earl Grey Teddy Pudding</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Pudding trà Earl Grey béo mịn, thơm hương trà bergamot với tạo hình gấu nhỏ xinh.</p>
                         <div class="price-box"><span class="price-current">85.000đ</span></div>
@@ -713,7 +703,7 @@
                         <img src="../images/Images/Chocolate Berry.jpg" alt="Choco Strawberry Crepe">
                     </div>
                     <div class="card-body">
-                        <h3>Choco Strawberry Crepe</h3>
+                        <h3 data-category="birthday">Choco Strawberry Crepe</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Bánh crepe chocolate nhiều lớp xen kem tươi và dâu tây, hài hòa vị cacao đậm cùng vị quả mọng.</p>
                         <div class="price-box"><span class="price-current">330.000đ</span></div>
@@ -731,7 +721,7 @@
                         <img src="../images/Images/Berry Bear Basque Cheesecake.jpg" alt="Berry Bear Basque Cheesecake">
                     </div>
                     <div class="card-body">
-                        <h3>Berry Bear Basque Cheesecake</h3>
+                        <h3 data-category="mousse-cheesecake">Berry Bear Basque Cheesecake</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Cheesecake Basque nướng mềm béo, phủ vị quả mọng chua ngọt và tạo hình gấu dễ thương.</p>
                         <div class="price-box"><span class="price-current">320.000đ</span></div>
@@ -749,7 +739,7 @@
                         <img src="../images/Images/Puppy Roll.jpg" alt="Puppy Roll">
                     </div>
                     <div class="card-body">
-                        <h3>Puppy Roll</h3>
+                        <h3 data-category="bread-pastry">Puppy Roll</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Bánh bông lan cuộn mềm xốp cùng lớp kem tươi nhẹ, tạo hình cún con ngộ nghĩnh.</p>
                         <div class="price-box"><span class="price-current">150.000đ</span></div>
@@ -767,7 +757,7 @@
                         <img src="../images/Images/Earl Grey Teddy Roll.jpg" alt="Earl Grey Teddy Roll">
                     </div>
                     <div class="card-body">
-                        <h3>Earl Grey Teddy Roll</h3>
+                        <h3 data-category="bread-pastry">Earl Grey Teddy Roll</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Bánh cuộn trà Earl Grey thơm dịu, ôm lớp kem mịn và trang trí gấu teddy đáng yêu.</p>
                         <div class="price-box"><span class="price-current">155.000đ</span></div>
@@ -785,7 +775,7 @@
                         <img src="../images/Images/Mango Bear Cream Bun.jpg" alt="Mango Bear Cream Bun">
                     </div>
                     <div class="card-body">
-                        <h3>Mango Bear Cream Bun</h3>
+                        <h3 data-category="bread-pastry">Mango Bear Cream Bun</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Bánh mì mềm thơm nhân kem xoài ngọt mát, tạo hình chú gấu nhỏ vui mắt.</p>
                         <div class="price-box"><span class="price-current">55.000đ</span></div>
@@ -803,7 +793,7 @@
                         <img src="../images/Images/Bear Shouffle Pancake.jpg" alt="Bear Souffle Pancake">
                     </div>
                     <div class="card-body">
-                        <h3>Bear Souffle Pancake</h3>
+                        <h3 data-category="bread-pastry">Bear Souffle Pancake</h3>
                         <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
                         <p class="desc">Pancake soufflé bông xốp, mềm nhẹ, dùng kèm bơ và si-rô cùng tạo hình gấu xinh xắn.</p>
                         <div class="price-box"><span class="price-current">135.000đ</span></div>
@@ -813,15 +803,462 @@
                         </div>
                     </div>
                 </article>
+
+                <!-- BÁNH MỚI BỔ SUNG -->
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Assorted Craquelin Choux.jpg" alt="Assorted Craquelin Choux">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cupcake-tart">Assorted Craquelin Choux</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Set bánh su giòn phủ craquelin nhiều vị, nhân kem béo mịn và trang trí bắt mắt.</p>
+                        <div class="price-box"><span class="price-current">150.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Birthday Candle Fatcaron.jpg" alt="Birthday Candle Fatcaron">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cookies">Birthday Candle Fatcaron</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Fatcaron macaron size lớn với nhân kem thơm béo và tạo hình nến sinh nhật vui mắt.</p>
+                        <div class="price-box"><span class="price-current">45.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Biscoff S'mores Cookie.jpg" alt="Biscoff S'mores Cookie">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cookies">Biscoff S'mores Cookie</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Cookie mềm dẻo vị Biscoff, kẹp marshmallow và chocolate sô-cô-la béo ngậy.</p>
+                        <div class="price-box"><span class="price-current">35.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Caramel Donut.jpg" alt="Caramel Donut">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Caramel Donut</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Donut nướng mềm phủ sốt caramel thơm bùi và trang trí ngọt ngào.</p>
+                        <div class="price-box"><span class="price-current">35.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Cute Kitty Cinnamon Roll.jpg" alt="Cute Kitty Cinnamon Roll">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Cute Kitty Cinnamon Roll</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Bánh cuộn quế mềm thơm tạo hình mèo đáng yêu với kem icing ngọt dịu.</p>
+                        <div class="price-box"><span class="price-current">55.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Dark Choco Crookie Roll.jpg" alt="Dark Choco Crookie Roll">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Dark Choco Crookie Roll</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Bánh cuộn crookie đen dịu đắng, điểm cookie giòn cùng kem chocolate béo mềm.</p>
+                        <div class="price-box"><span class="price-current">155.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Fresh Strawberry Custard Tart.jpg" alt="Fresh Strawberry Custard Tart">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cupcake-tart">Fresh Strawberry Custard Tart</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Tart dâu tây tươi với custard béo mịn, đế bánh giòn và trang trí quả mọng.</p>
+                        <div class="price-box"><span class="price-current">95.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Matcha Pistachio Bear Cupcake.jpg" alt="Matcha Pistachio Bear Cupcake">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cupcake-tart">Matcha Pistachio Bear Cupcake</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Cupcake matcha phủ kem tươi và hạt pistachio giòn bùi, trang trí hình gấu ngọt ngào.</p>
+                        <div class="price-box"><span class="price-current">55.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Oreo White Choco Croissant.jpg" alt="Oreo White Choco Croissant">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Oreo White Choco Croissant</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Croissant bơ giòn rụm với vụn Oreo và lớp chocolate trắng béo dịu.</p>
+                        <div class="price-box"><span class="price-current">55.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Pastel Assorted Macarons.png" alt="Pastel Assorted Macarons">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cookies">Pastel Assorted Macarons</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Hộp macarons nhiều màu pastel với nhiều hương nhân trái cây và chocolate.</p>
+                        <div class="price-box"><span class="price-current">180.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Pistachio Strawberry Bomboloni.jpg" alt="Pistachio Strawberry Bomboloni">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Pistachio Strawberry Bomboloni</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Bomboloni mềm nhân kem pistachio và mứt dâu tây, rắc hạt dẻ cười thơm giòn.</p>
+                        <div class="price-box"><span class="price-current">35.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Raspberry Bunny Cinnamon Roll.jpg" alt="Raspberry Bunny Cinnamon Roll">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Raspberry Bunny Cinnamon Roll</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Cinnamon roll quế hồng, xen mứt mâm xôi chua ngọt và trang trí hình chú thỏ đáng yêu.</p>
+                        <div class="price-box"><span class="price-current">145.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Red Velvet Cream Cheese Roll.jpg" alt="Red Velvet Cream Cheese Roll">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Red Velvet Cream Cheese Roll</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Bánh cuộn red velvet mềm xốp, cuộn kem phô mai béo ngậy và trang trí tinh tế.</p>
+                        <div class="price-box"><span class="price-current">145.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Signature Bomboloni Box.jpg" alt="Signature Bomboloni Box">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Signature Bomboloni Box</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Hộp bomboloni phiên bản signature với nhiều nhân kem, chocolate và trái cây.</p>
+                        <div class="price-box"><span class="price-current">320.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Silly Monster Glazed Donut.jpg" alt="Silly Monster Glazed Donut">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Silly Monster Glazed Donut</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Donut phủ glaze nhiều màu, trang trí kiểu quái vật vui nhộn dành cho bữa tráng miệng.</p>
+                        <div class="price-box"><span class="price-current">40.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Strawberry Cream Croissant.jpg" alt="Strawberry Cream Croissant">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Strawberry Cream Croissant</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Croissant giòn bơ nhồi kem tươi và dâu tây tươi, vị ngọt thanh dễ chịu.</p>
+                        <div class="price-box"><span class="price-current">55.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BÁNH MỚI VỪA BỔ SUNG -->
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Choco Cherry Bear Roll.jpg" alt="Choco Cherry Bear Roll">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="bread-pastry">Choco Cherry Bear Roll</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Bánh cuộn chocolate mềm mịn xen kem cherry và trang trí hình gấu đáng yêu.</p>
+                        <div class="price-box"><span class="price-current">155.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Daisy Matcha Mini Cake.jpg" alt="Daisy Matcha Mini Cake">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="mini">Daisy Matcha Mini Cake</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Bánh mini matcha cốt mềm, kem tươi dịu và trang trí hoa cúc tinh tế.</p>
+                        <div class="price-box"><span class="price-current">145.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Green Grape Puppy Cupcake.jpg" alt="Green Grape Puppy Cupcake">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cupcake-tart">Green Grape Puppy Cupcake</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Cupcake kem tươi nhẹ, topping nho xanh giòn ngọt và hình cún con ngộ nghĩnh.</p>
+                        <div class="price-box"><span class="price-current">55.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Matcha Berry Christmas Tree.jpg" alt="Matcha Berry Christmas Tree">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="seasonal">Matcha Berry Christmas Tree</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Bánh hình cây Giáng Sinh với matcha thanh mát, kem tươi và quả mọng đỏ.</p>
+                        <div class="price-box"><span class="price-current">385.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Matcha Melon Bear Mousse.jpg" alt="Matcha Melon Bear Mousse">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="mousse-cheesecake">Matcha Melon Bear Mousse</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Mousse matcha mát dịu kết hợp dưa lưới ngọt thanh và tạo hình gấu dễ thương.</p>
+                        <div class="price-box"><span class="price-current">95.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Pink Loopy Beaver Cupcake.jpg" alt="Pink Loopy Beaver Cupcake">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cupcake-tart">Pink Loopy Beaver Cupcake</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Cupcake kem hồng mềm mịn, trang trí hình hải ly Loopy đáng yêu.</p>
+                        <div class="price-box"><span class="price-current">55.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Red Velvet Cream Cheese Cookie.jpg" alt="Red Velvet Cream Cheese Cookie">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cookies">Red Velvet Cream Cheese Cookie</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Cookie red velvet mềm ẩm nhân cream cheese béo mịn, vị cacao nhẹ nhàng.</p>
+                        <div class="price-box"><span class="price-current">35.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Snowman Raspberry Basque Cheesecake.jpg" alt="Snowman Raspberry Basque Cheesecake">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="mousse-cheesecake">Snowman Raspberry Basque Cheesecake</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Basque cheesecake nướng mềm béo, phủ mâm xôi chua ngọt và trang trí người tuyết.</p>
+                        <div class="price-box"><span class="price-current">320.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <span class="badge new">Mới</span>
+                    <button class="btn-wishlist" aria-label="Yêu thích">♥</button>
+                    <div class="img-placeholder">
+                        <img src="../images/Images/Strawberry Matcha Teddy Cup.jpg" alt="Strawberry Matcha Teddy Cup">
+                    </div>
+                    <div class="card-body">
+                        <h3 data-category="cupcake-tart">Strawberry Matcha Teddy Cup</h3>
+                        <div class="rating">☆☆☆☆☆ <span>(0)</span></div>
+                        <p class="desc">Cupcake matcha cùng dâu tây tươi, kem nhẹ và trang trí gấu teddy xinh xắn.</p>
+                        <div class="price-box"><span class="price-current">65.000đ</span></div>
+                        <div class="card-actions">
+                            <a href="../product-detail/product-detail.html" class="btn-detail">Chi tiết</a>
+                            <button class="btn-add-cart">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </article>
                 </div>
 
             <!-- PHÂN TRANG -->
-            <div class="pagination" aria-label="Phân trang">
-                <button class="active">1</button>
-                <button>2</button>
-                <button>3</button>
-                <button aria-label="Trang sau">&raquo;</button>
-            </div>
+            <div class="pagination" id="pagination" aria-label="Phân trang"></div>
         </main>
 
     </div>

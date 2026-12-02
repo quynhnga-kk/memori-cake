@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="../shared-nav.css">
 </head>
 <body>
     <header>
@@ -15,7 +16,15 @@
             <a href="../index.html" aria-label="Memori Cake - Trang chủ"><img src="../images/Images/logo_memoricake.png" alt="Memori Cake" class="logo"></a>
             <nav aria-label="Menu chính"><ul>
                 <li><a href="../index.html">Trang chủ</a></li>
-                <li><a href="../products/products.html">Sản phẩm</a></li>
+                <li class="nav-dropdown">
+                    <details>
+                        <summary>Sản phẩm</summary>
+                        <ul class="nav-submenu">
+                            <li><a href="../products/products.html">Bánh</a></li>
+                            <li><a href="../accessories/accessories.html">Phụ kiện</a></li>
+                        </ul>
+                    </details>
+                </li>
                 <li><a href="../cart/cart.html">Giỏ hàng <span class="cart-badge" id="cart-count">0</span></a></li>
                 <li><a href="contact.html" aria-current="page">Liên hệ</a></li>
                 <li><a href="../login-register/login.html" class="nav-cta">Đăng nhập / Đăng ký</a></li>
@@ -61,7 +70,20 @@
                 </section>
             </aside>
         </div>
-        <div class="wrap map-card card"><p class="eyebrow">Find us</p><h2>Đường đến Memori</h2><iframe src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d14897.783808370627!2d105.81554282857293!3d21.01483512073566" title="Bản đồ đến Memori Cake" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="wrap map-card card">
+            <p class="eyebrow">Find us</p>
+            <div class="map-heading">
+                <h2>Đường đến Memori</h2>
+                <a class="map-directions" href="https://www.google.com/maps/dir/?api=1&destination=120+Chua+Boc,+Kim+Lien,+Ha+Noi,+Vietnam" target="_blank" rel="noopener noreferrer">Chỉ đường bằng Google Maps ↗</a>
+            </div>
+            <iframe
+                src="https://www.google.com/maps?q=120%20Chua%20Boc%2C%20Phuong%20Kim%20Lien%2C%20Ha%20Noi%2C%20Vietnam&z=17&output=embed"
+                title="Bản đồ đến Memori Cake tại 120 Chùa Bộc"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
     </main>
     <footer>
         <div class="wrap footer-content">

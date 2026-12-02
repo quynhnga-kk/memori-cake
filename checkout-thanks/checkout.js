@@ -6,6 +6,7 @@ let shippingFee = Number.isFinite(Number(checkoutInfo.shippingFee))
     ? Number(checkoutInfo.shippingFee)
     : DELIVERY_FEE;
 let discountPercent = Number(checkoutInfo.discount) > 0 ? 10 : 0;
+let giftCardFee = checkoutInfo.giftCard ? Number(checkoutInfo.giftCardFee || 10000) : 0;
 
 function readStorageJson(key, fallback) {
     try {
@@ -50,9 +51,12 @@ function updateSummary() {
     const discount = getDiscount();
     document.getElementById("subtotal").textContent = formatPrice(subtotal);
     document.getElementById("shipping").textContent = shippingFee ? formatPrice(shippingFee) : "Miễn phí";
+    const giftCardRow = document.getElementById("gift-card-row");
+    if (giftCardRow) giftCardRow.style.display = giftCardFee ? "flex" : "none";
+    if (document.getElementById("gift-card-fee")) document.getElementById("gift-card-fee").textContent = formatPrice(giftCardFee);
     document.getElementById("discount").textContent = `-${formatPrice(discount)}`;
     document.getElementById("discount-row").style.display = discount ? "flex" : "none";
-    document.getElementById("total").textContent = formatPrice(subtotal + shippingFee - discount);
+    document.getElementById("total").textContent = formatPrice(subtotal + giftCardFee + shippingFee - discount);
 }
 
 function renderCart() {
