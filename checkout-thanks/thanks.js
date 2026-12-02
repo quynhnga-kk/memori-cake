@@ -23,12 +23,12 @@ function formatPrice(num) {
         const customer = order.customer || {};
         const cart = order.cart || [];
         const checkoutInfo = order.checkoutInfo || {};
-        const discountPercent = order.discountPercent || 0;
-
-        // Tính toán
+        // Tính toán (đơn cũ chỉ lưu phần trăm giảm, đơn mới lưu sẵn số tiền giảm)
         const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
         const shipping = checkoutInfo.shippingFee || 0;
-        const discountAmount = Math.round(subtotal * discountPercent / 100);
+        const discountAmount = Number.isFinite(Number(checkoutInfo.discountAmount))
+            ? Number(checkoutInfo.discountAmount)
+            : Math.round(subtotal * (order.discountPercent || 0) / 100);
         const total = subtotal + shipping - discountAmount;
 
         // Phương thức thanh toán
