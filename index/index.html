@@ -115,13 +115,14 @@
         </section>
         <!-- KHÁM PHÁ DANH MỤC BÁNH -->
         <section class="cake-categories">
-            <div class="section-head center">
+            <div class="section-head center" data-reveal-group>
                 <p class="section-eyebrow">Chọn vị bánh bạn yêu</p>
                 <h2>Khám phá vị ngọt</h2>
+                <span class="section-divider" aria-hidden="true"><i>✧</i></span>
                 <p class="section-intro">Mỗi chiếc bánh, một khoảnh khắc đáng nhớ.</p>
             </div>
 
-            <div class="category-list">
+            <div class="category-list" data-reveal-group>
                 <a href="../products/products.html" class="category-card">
                     <img src="../images/Images/1.png" alt="Birthday Cake">
                     <span>Birthday Cake</span>
@@ -153,13 +154,14 @@
         <!-- SẢN PHẨM NỔI BẬT -->
         <section class="block featured-products">
             <div class="wrap">
-                <div class="section-head center">
+                <div class="section-head center" data-reveal-group>
                     <p class="section-eyebrow">Gợi ý từ Memori</p>
                     <h2>Sản phẩm nổi bật</h2>
+                    <span class="section-divider" aria-hidden="true"><i>✧</i></span>
                     <p class="section-intro">Những hương vị được yêu thích tại Memori Cake.</p>
                 </div>
 
-                <div class="products-grid">
+                <div class="products-grid" data-reveal-group>
                     <article class="product-card">
                         <div class="product-img">
                             <img src="../images/Images/bánh dâu.jpg" alt="Bánh dâu tây">
@@ -206,136 +208,141 @@
         <!-- ƯU ĐÃI DÀNH CHO BẠN -->
         <section class="memori-coupons" aria-labelledby="coupons-title">
             <div class="wrap">
-                <div class="section-head center">
+                <div class="section-head center" data-reveal-group>
                     <p class="section-eyebrow">Ưu đãi ngọt ngào từ Memori Cake</p>
                     <h2 id="coupons-title">Mã giảm giá dành cho bạn</h2>
-                    <p class="section-intro">Chọn ưu đãi yêu thích, sao chép mã và áp dụng tại giỏ hàng nhé.</p>
+                    <span class="section-divider" aria-hidden="true"><i>✧</i></span>
+                    <p class="section-intro">Sao chép bao nhiêu mã cũng được — tất cả được lưu vào ví, ở giỏ hàng bạn chọn 1 mã có lợi nhất cho đơn.</p>
                 </div>
 
-                <div class="coupon-carousel">
-                    <button class="coupon-arrow" type="button" data-coupon-scroll="previous" aria-label="Xem các mã ưu đãi trước" aria-controls="coupon-viewport" disabled>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                    </button>
-                    <div class="coupon-viewport" id="coupon-viewport" role="region" aria-label="Các mã giảm giá của Memori Cake" tabindex="0">
-                        <div class="coupon-track" id="coupon-track">
-                    <article class="coupon-card">
-                        <div class="coupon-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h32v5a5 5 0 0 0 0 10v5H8v-5a5 5 0 0 0 0-10v-5Z"/><path d="m19 29 10-10M20 21h.02M28 29h.02"/><path d="M18 11c-3-4 2-8 5-3 2-6 8-3 5 2"/></svg></div>
+                <!-- Xếp theo giá trị đơn tối thiểu, từ thấp đến cao -->
+                <ul class="coupon-grid">
+                    <li class="coupon-card">
+                        <p class="coupon-value" aria-hidden="true"><strong>10%</strong><span>Giảm giá</span></p>
                         <div class="coupon-details">
                             <h3>MEMORI10</h3>
                             <p>Giảm 10% cho đơn từ 300.000đ</p>
                             <span class="coupon-note">Giảm tối đa 100.000đ</span>
-                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI10">Sao chép mã</button>
+                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI10" aria-label="Sao chép mã MEMORI10">Sao chép mã</button>
                         </div>
-                    </article>
-                    <article class="coupon-card">
-                        <div class="coupon-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h32v5a5 5 0 0 0 0 10v5H8v-5a5 5 0 0 0 0-10v-5Z"/><path d="m19 29 10-10M20 21h.02M28 29h.02"/><path d="M18 11c-3-4 2-8 5-3 2-6 8-3 5 2"/></svg></div>
-                        <div class="coupon-details">
-                            <h3>MEMORI50</h3>
-                            <p>Giảm ngay 50.000đ</p>
-                            <span class="coupon-note">Cho đơn hàng từ 500.000đ</span>
-                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI50">Sao chép mã</button>
-                        </div>
-                    </article>
-                    <article class="coupon-card">
-                        <div class="coupon-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h32v5a5 5 0 0 0 0 10v5H8v-5a5 5 0 0 0 0-10v-5Z"/><path d="m19 29 10-10M20 21h.02M28 29h.02"/><path d="M18 11c-3-4 2-8 5-3 2-6 8-3 5 2"/></svg></div>
+                    </li>
+                    <li class="coupon-card">
+                        <p class="coupon-value" aria-hidden="true"><strong>0đ</strong><span>Phí ship</span></p>
                         <div class="coupon-details">
                             <h3>MEMORISHIP</h3>
                             <p>Miễn phí giao hàng</p>
-                            <span class="coupon-note">Cho đơn hàng từ 300.000đ</span>
-                            <button class="coupon-copy" type="button" data-coupon-code="MEMORISHIP">Sao chép mã</button>
+                            <span class="coupon-note">Cho đơn giao tận nơi từ 300.000đ</span>
+                            <button class="coupon-copy" type="button" data-coupon-code="MEMORISHIP" aria-label="Sao chép mã MEMORISHIP">Sao chép mã</button>
                         </div>
-                    </article>
-                    <article class="coupon-card">
+                    </li>
+                    <li class="coupon-card">
                         <span class="coupon-badge">Mã mới</span>
-                        <div class="coupon-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h32v5a5 5 0 0 0 0 10v5H8v-5a5 5 0 0 0 0-10v-5Z"/><path d="M24 19v16M19 27h10"/><path d="M18 11c-3-4 2-8 5-3 2-6 8-3 5 2"/></svg></div>
+                        <p class="coupon-value" aria-hidden="true"><strong>30K</strong><span>Giảm ngay</span></p>
                         <div class="coupon-details">
                             <h3>MEMORI30</h3>
                             <p>Giảm ngay 30.000đ</p>
                             <span class="coupon-note">Cho đơn hàng từ 350.000đ</span>
-                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI30">Sao chép mã</button>
+                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI30" aria-label="Sao chép mã MEMORI30">Sao chép mã</button>
                         </div>
-                    </article>
-                    <article class="coupon-card">
+                    </li>
+                    <li class="coupon-card">
+                        <p class="coupon-value" aria-hidden="true"><strong>50K</strong><span>Giảm ngay</span></p>
+                        <div class="coupon-details">
+                            <h3>MEMORI50</h3>
+                            <p>Giảm ngay 50.000đ</p>
+                            <span class="coupon-note">Cho đơn hàng từ 500.000đ</span>
+                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI50" aria-label="Sao chép mã MEMORI50">Sao chép mã</button>
+                        </div>
+                    </li>
+                    <li class="coupon-card">
                         <span class="coupon-badge">Mã mới</span>
-                        <div class="coupon-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h32v5a5 5 0 0 0 0 10v5H8v-5a5 5 0 0 0 0-10v-5Z"/><path d="m24 20 2 5 5 .5-4 3.5 1.2 5L24 31.5 19.8 34l1.2-5-4-3.5 5-.5 2-5Z"/><path d="M18 11c-3-4 2-8 5-3 2-6 8-3 5 2"/></svg></div>
+                        <p class="coupon-value" aria-hidden="true"><strong>15%</strong><span>Giảm giá</span></p>
                         <div class="coupon-details">
                             <h3>MEMORI15</h3>
-                            <p>Giảm 15% cho đơn hàng</p>
-                            <span class="coupon-note">Từ 800.000đ · tối đa 150.000đ</span>
-                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI15">Sao chép mã</button>
+                            <p>Giảm 15% cho đơn từ 800.000đ</p>
+                            <span class="coupon-note">Giảm tối đa 150.000đ</span>
+                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI15" aria-label="Sao chép mã MEMORI15">Sao chép mã</button>
                         </div>
-                    </article>
-                    <article class="coupon-card">
+                    </li>
+                    <li class="coupon-card">
                         <span class="coupon-badge">Mã mới</span>
-                        <div class="coupon-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h32v5a5 5 0 0 0 0 10v5H8v-5a5 5 0 0 0 0-10v-5Z"/><path d="M18 27h12M24 21v12"/><path d="M18 11c-3-4 2-8 5-3 2-6 8-3 5 2"/></svg></div>
+                        <p class="coupon-value" aria-hidden="true"><strong>100K</strong><span>Giảm ngay</span></p>
                         <div class="coupon-details">
                             <h3>MEMORI100</h3>
                             <p>Giảm ngay 100.000đ</p>
                             <span class="coupon-note">Cho đơn hàng từ 1.000.000đ</span>
-                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI100">Sao chép mã</button>
+                            <button class="coupon-copy" type="button" data-coupon-code="MEMORI100" aria-label="Sao chép mã MEMORI100">Sao chép mã</button>
                         </div>
-                    </article>
-                        </div>
-                    </div>
-                    <button class="coupon-arrow" type="button" data-coupon-scroll="next" aria-label="Xem thêm mã ưu đãi" aria-controls="coupon-viewport">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                    </button>
+                    </li>
+                </ul>
+
+                <div class="coupon-footer">
+                    <p class="coupon-live-status" id="coupon-copy-status" role="status" aria-live="polite"></p>
+                    <a class="text-link" href="../cart/cart.html">Đến giỏ hàng để chọn mã <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
                 </div>
-                <p class="coupon-live-status" id="coupon-copy-status" role="status" aria-live="polite"></p>
             </div>
         </section>
+
         <!-- KHOẢNH KHẮC CÙNG MEMORI -->
         <section class="memori-moments" id="moments" aria-labelledby="moments-title">
             <div class="wrap">
-                <div class="section-head center moments-heading">
+                <div class="section-head center moments-heading" data-reveal-group>
                     <p class="section-eyebrow">Một chiếc bánh, một miền ký ức</p>
                     <h2 id="moments-title">Khoảnh khắc cùng Memori</h2>
                     <span class="moments-divider" aria-hidden="true"><i>✧</i></span>
                     <p class="section-intro">Sinh nhật, một buổi hẹn hay món quà bất ngờ — những điều giản dị cũng có thể trở thành kỷ niệm ngọt ngào.</p>
                 </div>
 
-                <div class="moments-film-card">
-                    <div class="moments-film-meta">
-                        <span>Memori · cuộn phim ký ức</span>
-                        <span>Những điều nhỏ xinh, nhớ thật lâu</span>
-                    </div>
+                <!-- Dây ảnh polaroid: bấm vào ảnh để xem lớn -->
+                <div class="moments-wall">
+                    <svg class="moments-string" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q500 66 1000 6"/></svg>
 
-                    <div class="moment-film" role="group" aria-label="Chọn một khoảnh khắc trong album">
-                        <div class="moment-film-track">
-                            <button class="moment-frame is-active" type="button" data-moment-select aria-pressed="true" data-title="Chậm lại, ngọt ngào hơn" data-occasion="Những buổi gặp gỡ" data-description="Một miếng bánh, một tách trà và những câu chuyện chẳng muốn kết thúc." data-image-alt="Nhiều món bánh được bày trên bàn cho buổi gặp gỡ thân mật" aria-label="Chọn khoảnh khắc 1: Chậm lại, ngọt ngào hơn">
+                    <ol class="moments-list">
+                        <li class="moment-polaroid">
+                            <button class="moment-photo" type="button" data-moment-open data-image-alt="Những phần bánh nhiều hương vị được bày trên bàn cho buổi gặp gỡ" aria-haspopup="dialog" aria-label="Xem ảnh lớn: Chậm lại, ngọt ngào hơn">
                                 <img src="../images/Images/hero.png" alt="" loading="lazy" decoding="async" width="1672" height="941">
-                                <span class="moment-frame-number">01</span>
+                                <span class="moment-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
                             </button>
-                            <button class="moment-frame" type="button" data-moment-select aria-pressed="false" data-title="Thắp nến, gửi một điều ước" data-occasion="Mừng sinh nhật" data-description="Một chiếc bánh ở giữa, những người thương ở bên — đủ để một ngày trở nên đặc biệt." data-image-alt="Thắp nến bên bánh sinh nhật và những chiếc cupcake" aria-label="Chọn khoảnh khắc 2: Thắp nến, gửi một điều ước">
+                            <div class="moment-caption">
+                                <p class="moment-occasion"><span class="moment-number">01</span> Những buổi gặp gỡ</p>
+                                <h3 class="moment-title">Chậm lại, ngọt ngào hơn</h3>
+                                <p class="moment-description">Một miếng bánh, một tách trà và những câu chuyện chẳng muốn kết thúc.</p>
+                            </div>
+                        </li>
+                        <li class="moment-polaroid">
+                            <button class="moment-photo" type="button" data-moment-open data-image-alt="Thắp nến bên bánh sinh nhật và những chiếc cupcake" aria-haspopup="dialog" aria-label="Xem ảnh lớn: Thắp nến, gửi một điều ước">
                                 <img src="../images/Images/Về memori1.png" alt="" loading="lazy" decoding="async" width="736" height="981">
-                                <span class="moment-frame-number">02</span>
+                                <span class="moment-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
                             </button>
-                            <button class="moment-frame" type="button" data-moment-select aria-pressed="false" data-title="Thay lời muốn nói" data-occasion="Trao gửi yêu thương" data-description="Dành một chút ngọt ngào cho lời cảm ơn, lời chúc hay một người bạn đang nhớ." data-image-alt="Hộp bánh quy được chuẩn bị làm món quà ngọt ngào" aria-label="Chọn khoảnh khắc 3: Thay lời muốn nói">
+                            <div class="moment-caption">
+                                <p class="moment-occasion"><span class="moment-number">02</span> Mừng sinh nhật</p>
+                                <h3 class="moment-title">Thắp nến, gửi một điều ước</h3>
+                                <p class="moment-description">Một chiếc bánh ở giữa, những người thương ở bên — đủ để một ngày trở nên đặc biệt.</p>
+                            </div>
+                        </li>
+                        <li class="moment-polaroid">
+                            <button class="moment-photo" type="button" data-moment-open data-image-alt="Hộp bánh quy được chuẩn bị làm món quà ngọt ngào" aria-haspopup="dialog" aria-label="Xem ảnh lớn: Thay lời muốn nói">
                                 <img src="../images/Images/3.png" alt="" loading="lazy" decoding="async" width="720" height="865">
-                                <span class="moment-frame-number">03</span>
+                                <span class="moment-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
                             </button>
-                            <button class="moment-frame" type="button" data-moment-select aria-pressed="false" data-title="Từ căn bếp đầy thương mến" data-occasion="Chuyện ở căn bếp" data-description="Từng mẻ bánh được chăm chút bằng đôi tay khéo léo, để niềm vui bắt đầu từ những điều thật giản dị." data-image-alt="Người thợ Memori chăm chút những chiếc bánh trong căn bếp ấm áp" aria-label="Chọn khoảnh khắc 4: Từ căn bếp đầy thương mến">
-                                <img src="../images/Images/Về memori.png" alt="" loading="lazy" decoding="async" width="736" height="981">
-                                <span class="moment-frame-number">04</span>
+                            <div class="moment-caption">
+                                <p class="moment-occasion"><span class="moment-number">03</span> Trao gửi yêu thương</p>
+                                <h3 class="moment-title">Thay lời muốn nói</h3>
+                                <p class="moment-description">Dành một chút ngọt ngào cho lời cảm ơn, lời chúc hay một người bạn đang nhớ.</p>
+                            </div>
+                        </li>
+                        <li class="moment-polaroid">
+                            <button class="moment-photo" type="button" data-moment-open data-image-alt="Người thợ Memori chăm chút những chiếc bánh trong căn bếp ấm áp" aria-haspopup="dialog" aria-label="Xem ảnh lớn: Từ căn bếp đầy thương mến">
+                                <img src="../images/Images/Về memori.png" alt="" loading="lazy" decoding="async" width="736" height="1307">
+                                <span class="moment-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span>
                             </button>
-                        </div>
-                    </div>
-
-                    <div class="moment-story" aria-live="polite">
-                        <div class="moment-story-copy">
-                            <p class="moment-occasion" id="moment-story-occasion">Những buổi gặp gỡ</p>
-                            <h3 id="moment-story-title">Chậm lại, ngọt ngào hơn</h3>
-                            <p class="moment-description" id="moment-story-description">Một miếng bánh, một tách trà và những câu chuyện chẳng muốn kết thúc.</p>
-                            <button class="moment-open-current" type="button" data-moment-open>
-                                Xem ảnh lớn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
-                            </button>
-                        </div>
-                        <div class="moment-story-controls" role="group" aria-label="Điều hướng khoảnh khắc">
-                            <button class="moment-step" type="button" data-moment-prev aria-label="Khoảnh khắc trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                            <span class="moment-counter"><span id="moment-current-number">01</span><i>/</i>04</span>
-                            <button class="moment-step" type="button" data-moment-next aria-label="Khoảnh khắc tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-                        </div>
-                    </div>
+                            <div class="moment-caption">
+                                <p class="moment-occasion"><span class="moment-number">04</span> Chuyện ở căn bếp</p>
+                                <h3 class="moment-title">Từ căn bếp đầy thương mến</h3>
+                                <p class="moment-description">Từng mẻ bánh được chăm chút bằng đôi tay khéo léo, để niềm vui bắt đầu từ những điều thật giản dị.</p>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
 
                 <p class="moments-signoff"><span aria-hidden="true">♡</span> Lưu lại vị ngọt, nhớ mãi những khoảnh khắc bên nhau.</p>
@@ -345,55 +352,95 @@
         <dialog class="moment-dialog" aria-labelledby="moment-dialog-title" aria-describedby="moment-dialog-description">
             <button class="moment-dialog-close" type="button" aria-label="Đóng ảnh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
             <img class="moment-dialog-image" src="../images/Images/hero.png" alt="Những phần bánh nhiều hương vị được bày trên bàn cho buổi gặp gỡ" width="1672" height="941">
-            <div class="moment-dialog-caption">
-                <h3 id="moment-dialog-title">Chậm lại, ngọt ngào hơn</h3>
-                <p id="moment-dialog-description">Một miếng bánh, một tách trà và những câu chuyện chẳng muốn kết thúc.</p>
+            <div class="moment-dialog-footer">
+                <div class="moment-dialog-caption">
+                    <p class="moment-dialog-occasion" id="moment-dialog-occasion">Những buổi gặp gỡ</p>
+                    <h3 id="moment-dialog-title">Chậm lại, ngọt ngào hơn</h3>
+                    <p id="moment-dialog-description">Một miếng bánh, một tách trà và những câu chuyện chẳng muốn kết thúc.</p>
+                </div>
+                <div class="moment-dialog-nav" role="group" aria-label="Điều hướng khoảnh khắc">
+                    <button class="moment-step" type="button" data-moment-prev aria-label="Khoảnh khắc trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <span class="moment-counter"><span id="moment-current-number">01</span><i>/</i>04</span>
+                    <button class="moment-step" type="button" data-moment-next aria-label="Khoảnh khắc tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
             </div>
         </dialog>
 
         <!-- VÌ SAO CHỌN MEMORI -->
         <section class="memori-why" aria-labelledby="why-title">
             <div class="wrap">
-                <div class="section-head center why-heading">
+                <div class="section-head center why-heading" data-reveal-group>
                     <p class="section-eyebrow">Từ chiếc bánh nhỏ đến niềm vui lớn</p>
                     <h2 id="why-title">Vì sao chọn Memori Cake?</h2>
-                    <span class="why-divider" aria-hidden="true"><i>✧</i></span>
+                    <span class="section-divider" aria-hidden="true"><i>✧</i></span>
                     <p class="section-intro">Mỗi chiếc bánh được gửi trao bằng sự chỉn chu, để những khoảnh khắc bên nhau thêm ngọt ngào.</p>
                 </div>
 
-                <div class="reasons-layout">
-                    <div class="reason-list reason-list--left">
-                        <article class="reason-card">
-                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40V23"/><path d="M24 28C13 28 8 21 8 10c11 0 16 6 16 18Z"/><path d="M24 22c0-9 5-14 16-14 0 11-5 17-16 17"/><path d="m14 17 10 10m16-12L24 28"/></svg></div>
-                            <div><h3>Nguyên liệu chọn lọc</h3><p>Ưu tiên thành phần phù hợp để giữ trọn hương vị cho mỗi chiếc bánh.</p></div>
-                        </article>
-                        <article class="reason-card">
-                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m24 5 3.7 11.3L39 20l-11.3 3.7L24 35l-3.7-11.3L9 20l11.3-3.7L24 5Z"/><path d="m38 29 2.2 6.8L47 38l-6.8 2.2L38 47l-2.2-6.8L29 38l6.8-2.2L38 29Z"/></svg></div>
-                            <div><h3>Chăm chút từng lớp bánh</h3><p>Từ cốt bánh đến lớp kem, từng công đoạn đều được hoàn thiện cẩn thận.</p></div>
-                        </article>
-                        <article class="reason-card">
-                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m24 5 5.8 11.7L43 18.6l-9.5 9.3 2.2 13.1L24 34.8l-11.7 6.2 2.2-13.1L5 18.6l13.2-1.9L24 5Z"/><path d="m20 25 3 3 6-7"/></svg></div>
-                            <div><h3>Hương vị hài hòa</h3><p>Nhiều lựa chọn thơm ngon để bạn tìm thấy vị bánh yêu thích.</p></div>
-                        </article>
-                    </div>
+                <!-- Ảnh bánh bên trái, 6 lý do bên phải -->
+                <div class="why-layout">
+                    <figure class="why-photo">
+                        <img src="../images/lydochon.png" alt="Hộp bánh kem nhiều hương vị được chuẩn bị cho buổi gặp gỡ" width="736" height="763" loading="lazy" decoding="async">
+                        <figcaption>Mỗi lát bánh, một niềm vui</figcaption>
+                    </figure>
 
-                    <div class="reasons-image">
-                        <img src="../images/lydochon.png" alt="Hộp bánh kem nhiều hương vị được chuẩn bị cho buổi gặp gỡ" width="736" height="736" loading="lazy" decoding="async">
-                    </div>
+                    <ol class="reason-grid" data-reveal-group>
+                        <li class="reason-item">
+                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40V23"/><path d="M24 28C13 28 8 21 8 10c11 0 16 6 16 18Z"/><path d="M24 22c0-9 5-14 16-14 0 11-5 17-16 17"/><path d="m14 17 10 10m16-12L24 28"/></svg></div>
+                            <div class="reason-copy">
+                                <span class="reason-index" aria-hidden="true">01</span>
+                                <h3>Nguyên liệu chọn lọc</h3>
+                                <p>Ưu tiên thành phần phù hợp để giữ trọn hương vị cho mỗi chiếc bánh.</p>
+                            </div>
+                        </li>
+                        <li class="reason-item">
+                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m24 5 3.7 11.3L39 20l-11.3 3.7L24 35l-3.7-11.3L9 20l11.3-3.7L24 5Z"/><path d="m38 29 2.2 6.8L47 38l-6.8 2.2L38 47l-2.2-6.8L29 38l6.8-2.2L38 29Z"/></svg></div>
+                            <div class="reason-copy">
+                                <span class="reason-index" aria-hidden="true">02</span>
+                                <h3>Chăm chút từng lớp bánh</h3>
+                                <p>Từ cốt bánh đến lớp kem, từng công đoạn đều được hoàn thiện cẩn thận.</p>
+                            </div>
+                        </li>
+                        <li class="reason-item">
+                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m24 5 5.8 11.7L43 18.6l-9.5 9.3 2.2 13.1L24 34.8l-11.7 6.2 2.2-13.1L5 18.6l13.2-1.9L24 5Z"/><path d="m20 25 3 3 6-7"/></svg></div>
+                            <div class="reason-copy">
+                                <span class="reason-index" aria-hidden="true">03</span>
+                                <h3>Hương vị hài hòa</h3>
+                                <p>Nhiều lựa chọn thơm ngon để bạn tìm thấy vị bánh yêu thích.</p>
+                            </div>
+                        </li>
+                        <li class="reason-item">
+                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20 24 9l17 11v21H7V20Z"/><path d="M17 41V27h14v14M19 9V5h10v10M12 22h24"/><path d="m24 18 2 2 3-3"/></svg></div>
+                            <div class="reason-copy">
+                                <span class="reason-index" aria-hidden="true">04</span>
+                                <h3>Bánh cho dịp đặc biệt</h3>
+                                <p>Từ sinh nhật đến buổi gặp gỡ, luôn có chiếc bánh hợp câu chuyện của bạn.</p>
+                            </div>
+                        </li>
+                        <li class="reason-item">
+                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h25v22H4zM29 22h8l7 8v6H29z"/><circle cx="13" cy="38" r="4"/><circle cx="36" cy="38" r="4"/><path d="M9 20h14m-14 6h9"/></svg></div>
+                            <div class="reason-copy">
+                                <span class="reason-index" aria-hidden="true">05</span>
+                                <h3>Giao nhận chu đáo</h3>
+                                <p>Đóng gói cẩn thận, sắp xếp giao nhận theo thời gian bạn chọn.</p>
+                            </div>
+                        </li>
+                        <li class="reason-item">
+                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h34v25H21L11 42v-8H7V9Z"/><path d="M16 18h16M16 25h11"/><path d="m33 29 3 3 6-7"/></svg></div>
+                            <div class="reason-copy">
+                                <span class="reason-index" aria-hidden="true">06</span>
+                                <h3>Luôn lắng nghe bạn</h3>
+                                <p>Memori sẵn lòng tư vấn để bạn chọn được chiếc bánh vừa ý.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
 
-                    <div class="reason-list reason-list--right">
-                        <article class="reason-card">
-                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20 24 9l17 11v21H7V20Z"/><path d="M17 41V27h14v14M19 9V5h10v10M12 22h24"/><path d="m24 18 2 2 3-3"/></svg></div>
-                            <div><h3>Bánh cho dịp đặc biệt</h3><p>Từ sinh nhật đến buổi gặp gỡ, luôn có chiếc bánh hợp câu chuyện của bạn.</p></div>
-                        </article>
-                        <article class="reason-card">
-                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h25v22H4zM29 22h8l7 8v6H29z"/><circle cx="13" cy="38" r="4"/><circle cx="36" cy="38" r="4"/><path d="M9 20h14m-14 6h9"/></svg></div>
-                            <div><h3>Giao nhận chu đáo</h3><p>Đóng gói cẩn thận, sắp xếp giao nhận theo thời gian bạn chọn.</p></div>
-                        </article>
-                        <article class="reason-card">
-                            <div class="reason-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h34v25H21L11 42v-8H7V9Z"/><path d="M16 18h16M16 25h11"/><path d="m33 29 3 3 6-7"/></svg></div>
-                            <div><h3>Luôn lắng nghe bạn</h3><p>Memori sẵn lòng tư vấn để bạn chọn được chiếc bánh vừa ý.</p></div>
-                        </article>
+                <!-- Lời mời đặt bánh, cùng kiểu thanh cảm ơn của phần dấu ấn -->
+                <div class="why-footer">
+                    <p class="why-footer-text"><span aria-hidden="true">✧</span>Sẵn sàng chọn chiếc bánh cho dịp sắp tới của bạn?</p>
+                    <div class="why-footer-actions">
+                        <a class="text-link" href="../contact/contact.html">Cần tư vấn? Nhắn cho Memori <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+                        <a class="btn btn-sm" href="../products/products.html">Chọn bánh ngay</a>
                     </div>
                 </div>
             </div>
@@ -402,10 +449,10 @@
         <!-- NHỮNG DẤU ẤN CỦA MEMORI -->
         <section class="memori-achievements" aria-labelledby="achievements-title">
             <div class="wrap">
-                <div class="section-head center achievement-heading">
+                <div class="section-head center achievement-heading" data-reveal-group>
                     <p class="section-eyebrow">Hành trình cùng Memori</p>
                     <h2 id="achievements-title">Những dấu ấn ngọt ngào</h2>
-                    <span class="achievement-divider" aria-hidden="true"><i>✧</i></span>
+                    <span class="section-divider" aria-hidden="true"><i>✧</i></span>
                     <p class="section-intro">Mỗi dấu mốc được góp lại từ niềm vui, những lời sẻ chia và sự tin yêu dành cho Memori.</p>
                 </div>
 

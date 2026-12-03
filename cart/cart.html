@@ -92,9 +92,13 @@
                     <div class="summary-row"><span>Tạm tính</span><strong id="subtotal">0đ</strong></div>
                     <div class="summary-row" id="gift-card-row" hidden><span>Viết thiệp</span><strong id="gift-card-fee">0đ</strong></div>
                     <div class="summary-row"><span>Phí giao hàng</span><strong id="shipping">30.000đ</strong></div>
-                    <div class="summary-row discount-row" id="discount-row" hidden><span>Ưu đãi MEMORI10</span><strong id="discount">-0đ</strong></div>
+                    <div class="summary-row discount-row" id="discount-row" hidden><span id="discount-label">Ưu đãi</span><strong id="discount">-0đ</strong></div>
                     <div class="summary-row total"><span>Tổng cộng</span><strong id="total">0đ</strong></div>
-                    <div class="coupon"><input type="text" id="coupon-code" placeholder="Mã giảm giá"><button type="button" id="coupon-btn">Áp dụng</button></div>
+                    <div class="coupon-wallet" id="coupon-wallet" hidden>
+                        <p class="coupon-wallet-title" id="coupon-wallet-title">Mã đã lưu <span>· mỗi đơn dùng 1 mã</span></p>
+                        <div class="coupon-options" id="coupon-options" role="radiogroup" aria-labelledby="coupon-wallet-title"></div>
+                    </div>
+                    <div class="coupon"><input type="text" id="coupon-code" placeholder="Nhập mã giảm giá" aria-label="Mã giảm giá" autocomplete="off"><button type="button" id="coupon-btn">Áp dụng</button></div>
                     <p class="coupon-message" id="coupon-message" role="status"></p>
                     <button class="checkout-btn" id="checkout-btn" type="button">Tiến hành thanh toán <span>→</span></button>
                 </aside>
