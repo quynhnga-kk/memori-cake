@@ -1,12 +1,24 @@
 const DELIVERY_FEE = 30000;
+const GIFT_CARD_FEE = 10000;
 const CART_KEY = "memoriCart";
+const PENDING_COUPON_KEY = "memoriPendingCoupon";
+const SAVED_COUPONS_KEY = "memoriSavedCoupons";
+
+// Danh sách mã giảm giá trên trang chủ — giữ giống hệt bản trong cart/cart.js.
+const COUPONS = {
+    MEMORI10: { type: "percent", value: 10, minOrder: 300000, maxDiscount: 100000 },
+    MEMORISHIP: { type: "shipping", minOrder: 300000 },
+    MEMORI30: { type: "amount", value: 30000, minOrder: 350000 },
+    MEMORI50: { type: "amount", value: 50000, minOrder: 500000 },
+    MEMORI15: { type: "percent", value: 15, minOrder: 800000, maxDiscount: 150000 },
+    MEMORI100: { type: "amount", value: 100000, minOrder: 1000000 }
+};
+
 let cart = readCart();
 let checkoutInfo = readCheckoutInfo();
-let shippingFee = Number.isFinite(Number(checkoutInfo.shippingFee))
-    ? Number(checkoutInfo.shippingFee)
-    : DELIVERY_FEE;
-let discountPercent = Number(checkoutInfo.discount) > 0 ? 10 : 0;
-let giftCardFee = checkoutInfo.giftCard ? Number(checkoutInfo.giftCardFee || 10000) : 0;
+let deliveryFee = getDeliveryFee(checkoutInfo);
+let couponCode = getSavedCouponCode(checkoutInfo);
+let giftCardFee = checkoutInfo.giftCard ? Number(checkoutInfo.giftCardFee || GIFT_CARD_FEE) : 0;
 
 function readStorageJson(key, fallback) {
     try {
@@ -29,9 +41,30 @@ function readCart() {
     }));
 }
 
+// Mã đã dùng cho đơn thì bỏ khỏi ví mã.
+function removeSavedCoupon(code) {
+    const saved = readStorageJson(SAVED_COUPONS_KEY, []);
+    if (!Array.isArray(saved) || !code) return;
+    localStorage.setItem(SAVED_COUPONS_KEY, JSON.stringify(saved.filter((item) => item !== code)));
+}
+
 function readCheckoutInfo() {
     const stored = readStorageJson("memoriCheckout", {});
     return stored && typeof stored === "object" ? stored : {};
+}
+
+// Phí giao gốc theo cách nhận hàng đã chọn ở giỏ (trước khi trừ mã miễn phí giao hàng).
+function getDeliveryFee(info) {
+    if (info.delivery === "pickup") return 0;
+    if (info.delivery === "delivery") return DELIVERY_FEE;
+    return Number(info.shippingFee) === 0 ? 0 : DELIVERY_FEE;
+}
+
+// Dữ liệu cũ chỉ lưu số tiền giảm (luôn là MEMORI10), chưa lưu mã.
+function getSavedCouponCode(info) {
+    const code = String(info.couponCode || "").trim().toUpperCase();
+    if (code) return code;
+    return Number(info.discount) > 0 ? "MEMORI10" : "";
 }
 
 function formatPrice(value) {
@@ -42,21 +75,57 @@ function getSubtotal() {
     return cart.reduce((total, item) => total + item.price * item.quantity, 0);
 }
 
-function getDiscount() {
-    return Math.round(getSubtotal() * discountPercent / 100);
+// Tính ưu đãi của một mã cho đơn hiện tại — giữ giống hệt bản trong cart/cart.js.
+function getCouponResult(code, subtotal, shippingFee) {
+    const coupon = COUPONS[code];
+    const noDiscount = { applied: false, discount: 0, shippingFee, isError: false, message: "" };
+
+    if (!code) return noDiscount;
+    if (!coupon) return { ...noDiscount, isError: true, message: "Mã giảm giá chưa hợp lệ." };
+    if (subtotal < coupon.minOrder) {
+        return {
+            ...noDiscount,
+            message: `Mã ${code} dùng cho đơn từ ${formatPrice(coupon.minOrder)}. Mua thêm ${formatPrice(coupon.minOrder - subtotal)} để nhận ưu đãi.`
+        };
+    }
+
+    if (coupon.type === "shipping") {
+        if (!shippingFee) return { ...noDiscount, message: `Mã ${code} chỉ áp dụng khi giao tận nơi.` };
+        return { ...noDiscount, applied: true, shippingFee: 0, message: `Đã áp dụng ${code}: miễn phí giao hàng.` };
+    }
+
+    const amount = coupon.type === "percent" ? Math.round(subtotal * coupon.value / 100) : coupon.value;
+    const discount = Math.min(amount, coupon.maxDiscount ?? amount, subtotal);
+    return { ...noDiscount, applied: true, discount, message: `Đã áp dụng ${code}: giảm ${formatPrice(discount)}.` };
+}
+
+function getOrderSummary() {
+    const subtotal = getSubtotal();
+    const coupon = getCouponResult(couponCode, subtotal, deliveryFee);
+    return {
+        subtotal,
+        coupon,
+        giftCardFee,
+        shippingFee: coupon.shippingFee,
+        discount: coupon.discount,
+        total: Math.max(0, subtotal + giftCardFee + coupon.shippingFee - coupon.discount)
+    };
 }
 
 function updateSummary() {
-    const subtotal = getSubtotal();
-    const discount = getDiscount();
-    document.getElementById("subtotal").textContent = formatPrice(subtotal);
-    document.getElementById("shipping").textContent = shippingFee ? formatPrice(shippingFee) : "Miễn phí";
-    const giftCardRow = document.getElementById("gift-card-row");
-    if (giftCardRow) giftCardRow.style.display = giftCardFee ? "flex" : "none";
-    if (document.getElementById("gift-card-fee")) document.getElementById("gift-card-fee").textContent = formatPrice(giftCardFee);
-    document.getElementById("discount").textContent = `-${formatPrice(discount)}`;
-    document.getElementById("discount-row").style.display = discount ? "flex" : "none";
-    document.getElementById("total").textContent = formatPrice(subtotal + giftCardFee + shippingFee - discount);
+    const summary = getOrderSummary();
+    const message = document.getElementById("coupon-message");
+
+    document.getElementById("subtotal").textContent = formatPrice(summary.subtotal);
+    document.getElementById("gift-card-row").style.display = summary.giftCardFee ? "flex" : "none";
+    document.getElementById("gift-card-fee").textContent = formatPrice(summary.giftCardFee);
+    document.getElementById("shipping").textContent = summary.shippingFee ? formatPrice(summary.shippingFee) : "Miễn phí";
+    document.getElementById("discount").textContent = `-${formatPrice(summary.discount)}`;
+    document.getElementById("discount-row").style.display = summary.discount ? "flex" : "none";
+    document.getElementById("total").textContent = formatPrice(summary.total);
+
+    message.textContent = summary.coupon.message;
+    message.classList.toggle("error", summary.coupon.isError);
 }
 
 function renderCart() {
@@ -129,20 +198,16 @@ function setPaymentDisplay() {
 }
 
 function applyCoupon() {
-    const codeInput = document.getElementById("coupon-code");
-    const message = document.getElementById("coupon-message");
-    const code = codeInput.value.trim().toUpperCase();
-    message.classList.remove("error");
+    const input = document.getElementById("coupon-code");
+    couponCode = input.value.trim().toUpperCase();
+    input.value = couponCode;
+    updateSummary();
 
-    if (code === "MEMORI10" && cart.length) {
-        discountPercent = 10;
-        message.textContent = "Đã áp dụng ưu đãi 10%.";
-    } else {
-        discountPercent = 0;
-        message.textContent = code ? "Mã giảm giá chưa hợp lệ." : "Vui lòng nhập mã giảm giá.";
+    if (!couponCode) {
+        const message = document.getElementById("coupon-message");
+        message.textContent = "Vui lòng nhập mã giảm giá.";
         message.classList.add("error");
     }
-    updateSummary();
 }
 
 function confirmOrder() {
@@ -168,16 +233,17 @@ function confirmOrder() {
         time: document.getElementById("time").value,
         email: document.getElementById("email").value.trim()
     };
+    const summary = getOrderSummary();
     const order = {
         customer,
         cart,
         payment: payment.value,
-        discountPercent,
         checkoutInfo: {
             ...checkoutInfo,
             note: document.getElementById("note").value.trim(),
-            shippingFee,
-            discountAmount: getDiscount()
+            couponCode: summary.coupon.applied ? couponCode : "",
+            shippingFee: summary.shippingFee,
+            discountAmount: summary.discount
         }
     };
 
@@ -185,6 +251,8 @@ function confirmOrder() {
         localStorage.setItem("memoriLastOrder", JSON.stringify(order));
         localStorage.removeItem(CART_KEY);
         localStorage.removeItem("memoriCheckout");
+        localStorage.removeItem(PENDING_COUPON_KEY);
+        removeSavedCoupon(order.checkoutInfo.couponCode);
     } catch (error) {
         console.error("Không thể lưu đơn hàng:", error);
         window.alert("Không thể lưu đơn hàng. Vui lòng kiểm tra dung lượng trình duyệt và thử lại.");
@@ -206,10 +274,7 @@ document.getElementById("coupon-code").addEventListener("keydown", (event) => {
 document.getElementById("confirm-btn").addEventListener("click", confirmOrder);
 
 document.getElementById("note").value = checkoutInfo.note || "";
-if (Number(checkoutInfo.discount) > 0) {
-    document.getElementById("coupon-code").value = "MEMORI10";
-    document.getElementById("coupon-message").textContent = "Đã áp dụng ưu đãi 10%.";
-}
+document.getElementById("coupon-code").value = couponCode;
 
 const dateInput = document.getElementById("date");
 const today = new Date();
