@@ -29,7 +29,8 @@ function formatPrice(num) {
         const discountAmount = Number.isFinite(Number(checkoutInfo.discountAmount))
             ? Number(checkoutInfo.discountAmount)
             : Math.round(subtotal * (order.discountPercent || 0) / 100);
-        const total = subtotal + shipping - discountAmount;
+        const giftCardFee = checkoutInfo.giftCard ? Number(checkoutInfo.giftCardFee) || 0 : 0;
+        const total = subtotal + giftCardFee + shipping - discountAmount;
 
         // Phương thức thanh toán
         const paymentMap = {

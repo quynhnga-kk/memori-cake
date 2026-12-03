@@ -1,4 +1,5 @@
 const DELIVERY_FEE = 30000;
+const GIFT_CARD_FEE = 10000;
 const PENDING_COUPON_KEY = "memoriPendingCoupon";
 const SAVED_COUPONS_KEY = "memoriSavedCoupons";
 
@@ -14,6 +15,7 @@ const COUPONS = {
 
 let deliveryFee = DELIVERY_FEE;
 let couponCode = readPendingCoupon();
+let giftCardFee = 0;
 
 function getCart() {
     try {
@@ -75,7 +77,7 @@ function getSubtotal() {
     return getCart().reduce((total, item) => total + item.price * item.quantity, 0);
 }
 
-// Tính ưu đãi của một mã cho đơn hiện tại — giữ giống hệt bản trong checkout-thanks/checkout.js.
+// Tính ưu đãi của một mã cho đơn hiện tại (điều kiện mã chỉ xét tiền bánh, không tính phí thiệp) — giữ giống hệt bản trong checkout-thanks/checkout.js.
 function getCouponResult(code, subtotal, shippingFee) {
     const coupon = COUPONS[code];
     const noDiscount = { applied: false, discount: 0, shippingFee, isError: false, message: "" };
@@ -105,9 +107,10 @@ function getOrderSummary() {
     return {
         subtotal,
         coupon,
+        giftCardFee,
         shippingFee: coupon.shippingFee,
         discount: coupon.discount,
-        total: Math.max(0, subtotal + coupon.shippingFee - coupon.discount)
+        total: Math.max(0, subtotal + giftCardFee + coupon.shippingFee - coupon.discount)
     };
 }
 
@@ -157,7 +160,7 @@ function renderCart() {
         <div class="cart-item" data-id="${item.id}">
             <div class="product-info">
                 <div class="product-image">${item.image ? `<img src="${item.image}" alt="${item.name}">` : "Ảnh bánh"}</div>
-                <div><div class="product-name">${item.name}</div><div class="product-detail">${item.detail || "Bánh Memori Cake"}</div></div>
+                <div><div class="product-name">${item.name}</div><div class="product-detail">${item.detail || "Bánh Memori Cake"}</div>${item.note ? `<div class="product-detail"><strong>Ghi chú:</strong> ${item.note}</div>` : ""}</div>
             </div>
             <div class="price">${formatPrice(item.price)}</div>
             <div class="quantity"><button type="button" aria-label="Giảm số lượng" data-action="decrease">−</button><span>${item.quantity}</span><button type="button" aria-label="Tăng số lượng" data-action="increase">+</button></div>
@@ -173,6 +176,8 @@ function updateSummary() {
     const message = document.getElementById("coupon-message");
 
     document.getElementById("subtotal").textContent = formatPrice(summary.subtotal);
+    document.getElementById("gift-card-row").hidden = summary.giftCardFee === 0;
+    document.getElementById("gift-card-fee").textContent = formatPrice(summary.giftCardFee);
     document.getElementById("shipping").textContent = summary.shippingFee ? formatPrice(summary.shippingFee) : "Miễn phí";
     document.getElementById("discount-label").textContent = `Ưu đãi ${couponCode}`;
     document.getElementById("discount").textContent = `-${formatPrice(summary.discount)}`;
@@ -267,11 +272,25 @@ function applyCoupon() {
     }
 }
 
+// Viết thiệp cho đơn: thêm phí thiệp và hiện ô nhập lời chúc.
+function toggleGiftCard() {
+    const checked = document.getElementById("gift-card").checked;
+    const message = document.getElementById("gift-card-message");
+    giftCardFee = checked ? GIFT_CARD_FEE : 0;
+    message.hidden = !checked;
+    if (!checked) message.value = "";
+    updateSummary();
+}
+
 function goToCheckout() {
     if (!getCart().length) return;
     const summary = getOrderSummary();
+    const giftCard = giftCardFee > 0;
     localStorage.setItem("memoriCheckout", JSON.stringify({
         note: document.getElementById("shop-note").value,
+        giftCard,
+        giftCardFee,
+        giftCardMessage: giftCard ? document.getElementById("gift-card-message").value.trim() : "",
         delivery: document.querySelector('input[name="delivery"]:checked').value,
         couponCode: COUPONS[couponCode] ? couponCode : "",
         shippingFee: summary.shippingFee,
@@ -297,6 +316,8 @@ document.querySelectorAll('input[name="delivery"]').forEach((input) => {
         updateSummary();
     });
 });
+
+document.getElementById("gift-card").addEventListener("change", toggleGiftCard);
 
 // Chọn mã trong ví; giao diện được vẽ lại nên trả focus về đúng nút vừa chọn.
 document.getElementById("coupon-options").addEventListener("change", (event) => {
