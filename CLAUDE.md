@@ -28,7 +28,7 @@ There is no backend. Pages pass state through localStorage, and helper functions
 |---|---|---|---|
 | `memoriCart` | `[{ id, name, detail, image, price: number, quantity }]` | products, product-detail | cart, contact (badge), checkout |
 | `memoriProduct` | product clicked for "Xem chi tiết" (`price` is a string) | index, products | product-detail |
-| `memoriCheckout` | `{ note, delivery, couponCode, shippingFee, discount }` (amounts after the coupon) | cart | checkout |
+| `memoriCheckout` | `{ note, giftCard, giftCardFee, giftCardMessage, delivery, couponCode, shippingFee, discount }` (amounts after the coupon; gift card adds 10.000đ to the total, not to the coupon minimum) | cart | checkout |
 | `memoriLastOrder` | `{ customer, cart, payment, checkoutInfo: { …, couponCode, shippingFee, discountAmount } }` | checkout | thanks |
 | `memoriWishlist` | array of product ids | products | products |
 | `memoriSavedCoupons` | array of coupon codes copied on the home page ("coupon wallet") | index, cart | cart (lists them as radio options, eligible codes first, biggest saving first); checkout removes the code used in the order |

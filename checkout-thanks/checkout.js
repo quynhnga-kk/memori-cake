@@ -1,4 +1,5 @@
 const DELIVERY_FEE = 30000;
+const GIFT_CARD_FEE = 10000;
 const CART_KEY = "memoriCart";
 const PENDING_COUPON_KEY = "memoriPendingCoupon";
 const SAVED_COUPONS_KEY = "memoriSavedCoupons";
@@ -17,6 +18,7 @@ let cart = readCart();
 let checkoutInfo = readCheckoutInfo();
 let deliveryFee = getDeliveryFee(checkoutInfo);
 let couponCode = getSavedCouponCode(checkoutInfo);
+let giftCardFee = checkoutInfo.giftCard ? Number(checkoutInfo.giftCardFee || GIFT_CARD_FEE) : 0;
 
 function readStorageJson(key, fallback) {
     try {
@@ -103,9 +105,10 @@ function getOrderSummary() {
     return {
         subtotal,
         coupon,
+        giftCardFee,
         shippingFee: coupon.shippingFee,
         discount: coupon.discount,
-        total: Math.max(0, subtotal + coupon.shippingFee - coupon.discount)
+        total: Math.max(0, subtotal + giftCardFee + coupon.shippingFee - coupon.discount)
     };
 }
 
@@ -114,6 +117,8 @@ function updateSummary() {
     const message = document.getElementById("coupon-message");
 
     document.getElementById("subtotal").textContent = formatPrice(summary.subtotal);
+    document.getElementById("gift-card-row").style.display = summary.giftCardFee ? "flex" : "none";
+    document.getElementById("gift-card-fee").textContent = formatPrice(summary.giftCardFee);
     document.getElementById("shipping").textContent = summary.shippingFee ? formatPrice(summary.shippingFee) : "Miễn phí";
     document.getElementById("discount").textContent = `-${formatPrice(summary.discount)}`;
     document.getElementById("discount-row").style.display = summary.discount ? "flex" : "none";
