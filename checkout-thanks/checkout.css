@@ -222,21 +222,13 @@ textarea { min-height: 92px; resize: vertical; }
 }
 .qr-box[hidden] { display: none; }
 .qr-content { display: flex; align-items: center; gap: 16px; }
-.payment-placeholder {
-    display: grid;
+.payment-qr {
     width: 120px;
     height: 120px;
     flex: 0 0 120px;
-    place-content: center;
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: var(--blush);
-    color: var(--berry);
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.1;
-    text-align: center;
+    object-fit: contain;
 }
 .qr-info { color: var(--muted); font-size: 13px; line-height: 1.8; }
 .qr-info strong { color: var(--berry); }
@@ -346,6 +338,6 @@ footer {
     .section-title, .right-title { font-size: 20px; }
     .form-row { grid-template-columns: 1fr; gap: 0; }
     .qr-content { align-items: flex-start; }
-    .payment-placeholder { width: 92px; height: 92px; flex-basis: 92px; font-size: 19px; }
+    .payment-qr { width: 92px; height: 92px; flex-basis: 92px; }
     .footer-content { grid-template-columns: 1fr; gap: 22px; }
 }
