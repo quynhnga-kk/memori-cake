@@ -6,7 +6,7 @@
 const IMG = "../images/Images/";
 const CATS = {
     decor: "Trang trí phông nền", balloon: "Bóng bay", photo: "Chụp ảnh & hóa trang",
-    cake: "Phụ kiện bánh kem", gift: "Quà tặng", tools: "Dụng cụ hỗ trợ"
+    cake: "Phụ kiện bánh kem", tools: "Dụng cụ hỗ trợ"
 };
 
 /* ui: "thumbs" = chọn bằng ảnh | "swatch" = chọn bằng ô màu | "chips" = nút chữ | "none" = chỉ 1 lựa chọn
@@ -17,22 +17,22 @@ const PRODUCTS = {
         name: "Set Trang Trí Sinh Nhật", cat: "decor", emoji: "🎀", stars: 5, reviews: 31, ui: "thumbs", label: "Chọn mẫu set",
         desc: "Set trang trí trọn gói gồm rèm kim tuyến, bóng bay và dây chữ đồng bộ tông màu. Chỉ cần treo lên là có góc chụp ảnh xinh.",
         options: [
-            { id: "set-01", name: "Set 01 – Hồng bạc",        price: 180000, img: "Set 01.jpg", inc: "Gồm: rèm kim tuyến bạc, dây cờ Happy Birthday hồng, 5 bóng tim hồng & bạc." },
-            { id: "set-02", name: "Set 02 – Bạc đen",         price: 220000, img: "Set 02.jpg", inc: "Gồm: rèm bạc, bóng chữ Happy Birthday bạc, bóng tim bạc, nơ đen." },
-            { id: "set-03", name: "Set 03 – Pastel xanh",     price: 190000, img: "Set 03.jpg", inc: "Gồm: rèm xanh pastel, bóng macaron, dây cờ trắng." },
-            { id: "set-04", name: "Set 04 – Vàng gold",       price: 210000, img: "Set 04.jpg", inc: "Gồm: rèm vàng gold, bóng chữ vàng, bóng số vàng." },
-            { id: "set-05", name: "Set 05 – Trắng tinh khôi", price: 170000, img: "Set 05.jpg", inc: "Gồm: rèm trắng ngọc trai, bóng trắng, dây đèn LED." },
-            { id: "set-06", name: "Set 06 – Hồng pastel",     price: 185000, img: "Set 06.jpg", inc: "Gồm: backdrop hồng pastel, bóng tim, dây cờ ren." },
-            { id: "set-07", name: "Set 07", price: 180000, img: "Set 07.jpg", inc: "Bộ trang trí theo mẫu Set 07." },
-            { id: "set-08", name: "Set 08", price: 180000, img: "Set 08.jpg", inc: "Bộ trang trí theo mẫu Set 08." },
-            { id: "set-09", name: "Set 09", price: 180000, img: "Set 09.jpg", inc: "Bộ trang trí theo mẫu Set 09." },
-            { id: "set-10", name: "Set 10", price: 180000, img: "Set 10.jpg", inc: "Bộ trang trí theo mẫu Set 10." },
-            { id: "set-11", name: "Set 11", price: 180000, img: "Set 11.jpg", inc: "Bộ trang trí theo mẫu Set 11." },
-            { id: "set-12", name: "Set 12", price: 180000, img: "Set 12.jpg", inc: "Bộ trang trí theo mẫu Set 12." },
-            { id: "set-13", name: "Set 13", price: 180000, img: "Set 13.jpg", inc: "Bộ trang trí theo mẫu Set 13." },
-            { id: "set-14", name: "Set 14", price: 180000, img: "Set 14.jpg", inc: "Bộ trang trí theo mẫu Set 14." },
-            { id: "set-15", name: "Set 15", price: 180000, img: "Set 15.jpg", inc: "Bộ trang trí theo mẫu Set 15." },
-            { id: "set-16", name: "Set 16", price: 180000, img: "Set 16.jpg", inc: "Bộ trang trí theo mẫu Set 16." }
+            { id: "set-01", name: "Set 01", price: 125000, img: "Set 01.jpg", inc: "Bộ trang trí theo mẫu Set 01." },
+            { id: "set-02", name: "Set 02", price: 125000, img: "Set 02.jpg", inc: "Bộ trang trí theo mẫu Set 02." },
+            { id: "set-03", name: "Set 03", price: 115000, img: "Set 03.jpg", inc: "Bộ trang trí theo mẫu Set 03." },
+            { id: "set-04", name: "Set 04", price: 125000, img: "Set 04.jpg", inc: "Bộ trang trí theo mẫu Set 04." },
+            { id: "set-05", name: "Set 05", price: 105000, img: "Set 05.jpg", inc: "Bộ trang trí theo mẫu Set 05." },
+            { id: "set-06", name: "Set 06", price: 115000, img: "Set 06.jpg", inc: "Bộ trang trí theo mẫu Set 06." },
+            { id: "set-07", name: "Set 07", price: 90000, img: "Set 07.jpg", inc: "Bộ trang trí theo mẫu Set 07." },
+            { id: "set-08", name: "Set 08", price: 95000, img: "Set 08.jpg", inc: "Bộ trang trí theo mẫu Set 08." },
+            { id: "set-09", name: "Set 09", price: 100000, img: "Set 09.jpg", inc: "Bộ trang trí theo mẫu Set 09." },
+            { id: "set-10", name: "Set 10", price: 105000, img: "Set 10.jpg", inc: "Bộ trang trí theo mẫu Set 10." },
+            { id: "set-11", name: "Set 11", price: 110000, img: "Set 11.jpg", inc: "Bộ trang trí theo mẫu Set 11." },
+            { id: "set-12", name: "Set 12", price: 115000, img: "Set 12.jpg", inc: "Bộ trang trí theo mẫu Set 12." },
+            { id: "set-13", name: "Set 13", price: 120000, img: "Set 13.jpg", inc: "Bộ trang trí theo mẫu Set 13." },
+            { id: "set-14", name: "Set 14", price: 125000, img: "Set 14.jpg", inc: "Bộ trang trí theo mẫu Set 14." },
+            { id: "set-15", name: "Set 15", price: 100000, img: "Set 15.jpg", inc: "Bộ trang trí theo mẫu Set 15." },
+            { id: "set-16", name: "Set 16", price: 95000, img: "Set 16.jpg", inc: "Bộ trang trí theo mẫu Set 16." }
         ]
     },
     "day-chu": {
@@ -95,97 +95,72 @@ const PRODUCTS = {
             { id: "do", name: "Đỏ", price: 40000, color: "linear-gradient(135deg,#ff6b6b,#a4141a)", img: "Bóng số-Đỏ.jpg", digits: true }
         ]
     },
-    "mu-sinh-nhat": {
-        name: "Mũ Sinh Nhật", cat: "photo", emoji: "🎉", stars: 4, reviews: 40, ui: "thumbs", label: "Chọn kiểu mũ",
-        desc: "Mũ giấy in họa tiết, set nhiều chiếc, vừa đầu cả bé và người lớn.",
+    "mu-vuong-mien": {
+        name: "Mũ & Vương Miện Sinh Nhật", cat: "photo", emoji: "🎉", stars: 5, reviews: 92, ui: "thumbs", label: "Chọn loại phụ kiện",
+        desc: "Sản phẩm chung gồm mũ sinh nhật và vương miện. Mã sản phẩm được đặt đúng theo tên ảnh.",
         options: [
-            { id: "kieu-01", name: "Kiểu 01 – Pastel",    price: 30000, img: "acc-mu-01.jpg" },
-            { id: "kieu-02", name: "Kiểu 02 – Vàng gold", price: 32000, img: "acc-mu-02.jpg" },
-            { id: "kieu-03", name: "Kiểu 03 – Hoạt hình", price: 30000, img: "acc-mu-03.jpg" },
-            { id: "kieu-04", name: "Kiểu 04 – Đen trắng", price: 30000, img: "acc-mu-04.jpg" }
-        ]
-    },
-    "vuong-mien": {
-        name: "Vương Miện", cat: "photo", emoji: "👑", stars: 5, reviews: 52, ui: "swatch", label: "Chọn màu vương miện",
-        desc: "Vương miện ánh kim cho bé và cả người lớn, nhẹ và có thể chỉnh vòng đầu.",
-        options: [
-            { id: "gold", name: "Vàng gold", price: 35000, color: "linear-gradient(135deg,#f3dc8c,#c9962b)", img: "acc-vuong-mien-gold.jpg" },
-            { id: "bac",  name: "Bạc",       price: 35000, color: "linear-gradient(135deg,#f2f2f2,#9a9a9a)", img: "acc-vuong-mien-bac.jpg" },
-            { id: "hong", name: "Hồng",      price: 35000, color: "linear-gradient(135deg,#f9c0cf,#e0708c)", img: "acc-vuong-mien-hong.jpg" },
-            { id: "pha-le", name: "Đính đá pha lê", price: 55000, color: "linear-gradient(135deg,#fff,#cfe3ff)", img: "acc-vuong-mien-phale.jpg" }
-        ]
-    },
-    "kinh-vui-nhon": {
-        name: "Kính Vui Nhộn", cat: "photo", emoji: "🕶️", stars: 4, reviews: 21, ui: "thumbs", label: "Chọn kiểu kính",
-        desc: "Kính nhựa nhiều hình dáng, nhẹ và an toàn, chụp ảnh cực vui.",
-        options: [
-            { id: "ngoi-sao", name: "Ngôi sao",  price: 32000, img: "acc-kinh-01.jpg" },
-            { id: "trai-tim", name: "Trái tim",  price: 32000, img: "acc-kinh-02.jpg" },
-            { id: "tron",     name: "Tròn to",   price: 32000, img: "acc-kinh-03.jpg" },
-            { id: "so-tuoi",  name: "Số tuổi",   price: 38000, img: "acc-kinh-04.jpg" }
-        ]
-    },
-    "hashtag": {
-        name: "Hashtag Cầm Tay", cat: "photo", emoji: "🪧", stars: 5, reviews: 33, ui: "thumbs", label: "Chọn mẫu bảng",
-        desc: "Bảng chụp ảnh in sẵn câu chúc, kèm que cầm.",
-        options: [
-            { id: "kieu-01", name: "Kiểu 01 – Happy Birthday", price: 22000, img: "acc-hashtag-01.jpg" },
-            { id: "kieu-02", name: "Kiểu 02 – Queen of the day", price: 22000, img: "acc-hashtag-02.jpg" },
-            { id: "kieu-03", name: "Kiểu 03 – #Memori", price: 22000, img: "acc-hashtag-03.jpg" },
-            { id: "kieu-04", name: "Kiểu 04 – Tự viết (bảng trắng)", price: 25000, img: "acc-hashtag-04.jpg" }
+            { id: "Mũ 01", name: "Mũ 01", price: 30000, img: "Mũ 01.jpg" },
+            { id: "Mũ 02", name: "Mũ 02", price: 32000, img: "Mũ 02.jpg" },
+            { id: "Mũ 03", name: "Mũ 03", price: 34000, img: "Mũ 03.jpg" },
+            { id: "Mũ 04", name: "Mũ 04", price: 36000, img: "Mũ 04.jpg" },
+            { id: "Mũ 05", name: "Mũ 05", price: 38000, img: "Mũ 05.jpg" },
+            { id: "Mũ 06", name: "Mũ 06", price: 40000, img: "Mũ 06.jpg" },
+            { id: "Mũ 07", name: "Mũ 07", price: 42000, img: "Mũ 07.jpg" },
+            { id: "Mũ 08", name: "Mũ 08", price: 45000, img: "Mũ 08.jpg" },
+            { id: "Vương miện 01", name: "Vương miện 01", price: 30000, img: "Vương miện 01.jpg" },
+            { id: "Vương miện 02", name: "Vương miện 02", price: 32000, img: "Vương miện 02.jpg" },
+            { id: "Vương miện 03", name: "Vương miện 03", price: 34000, img: "Vương miện 03.jpg" },
+            { id: "Vương miện 04", name: "Vương miện 04", price: 36000, img: "Vương miện 04.jpg" },
+            { id: "Vương miện 05", name: "Vương miện 05", price: 38000, img: "Vương miện 05.jpg" },
+            { id: "Vương miện 06", name: "Vương miện 06", price: 40000, img: "Vương miện 06.jpg" },
+            { id: "Vương miện 07", name: "Vương miện 07", price: 42000, img: "Vương miện 07.jpg" },
+            { id: "Vương miện 08", name: "Vương miện 08", price: 45000, img: "Vương miện 08.jpg" }
         ]
     },
     "nen-so": {
-        name: "Nến Số / Nến Kiểu", cat: "cake", emoji: "🕯️", stars: 5, reviews: 88, ui: "thumbs", label: "Chọn loại nến",
-        desc: "Nến cắm bánh nhiều kiểu. Chọn \"Nến số\" rồi bấm chữ số để ghép tuổi, giá tính theo số chữ số.",
+        name: "Nến Số", cat: "cake", emoji: "🕯️", stars: 5, reviews: 88, ui: "thumbs", label: "Chọn mã nến số",
+        desc: "Chọn mã nến số theo tên ảnh, sau đó chọn đúng 2 chữ số để ghép tuổi. Hai chữ số sẽ được ghi vào ghi chú đơn hàng.",
         options: [
-            { id: "so-hong",  name: "Nến số – Hồng",       price: 15000, img: "acc-nen-so-hong.jpg",  digits: true },
-            { id: "so-gold",  name: "Nến số – Vàng gold",  price: 15000, img: "acc-nen-so-gold.jpg",  digits: true },
-            { id: "so-xanh",  name: "Nến số – Xanh",       price: 15000, img: "acc-nen-so-xanh.jpg",  digits: true },
-            { id: "kieu-sao", name: "Nến kiểu – Ngôi sao", price: 18000, img: "acc-nen-kieu-sao.jpg" },
-            { id: "kieu-tim", name: "Nến kiểu – Trái tim", price: 18000, img: "acc-nen-kieu-tim.jpg" },
-            { id: "kieu-hb",  name: "Nến chữ Happy Birthday", price: 35000, img: "acc-nen-kieu-hb.jpg" }
+            { id: "Nến số-Bạc", name: "Nến số-Bạc", price: 15000, img: "Nến số-Bạc.jpg", digits: true, digitLimit: 2 },
+            { id: "Nến số-Đỏ", name: "Nến số-Đỏ", price: 15000, img: "Nến số-Đỏ.jpg", digits: true, digitLimit: 2 },
+            { id: "Nến số-Hồng", name: "Nến số-Hồng", price: 15000, img: "Nến số-Hồng.jpg", digits: true, digitLimit: 2 },
+            { id: "Nến số-Pastel", name: "Nến số-Pastel", price: 15000, img: "Nến số-Pastel.jpg", digits: true, digitLimit: 2 },
+            { id: "Nến số-Vàng", name: "Nến số-Vàng", price: 15000, img: "Nến số-Vàng.jpg", digits: true, digitLimit: 2 },
+            { id: "Nến số-Xanh dương", name: "Nến số-Xanh dương", price: 15000, img: "Nến số-Xanh dương.jpg", digits: true, digitLimit: 2 }
+        ]
+    },
+    "nen-kieu": {
+        name: "Nến Kiểu", cat: "cake", emoji: "🕯️", stars: 5, reviews: 36, ui: "thumbs", label: "Chọn mã nến kiểu",
+        desc: "Chọn nến theo đúng mã tên ảnh để trang trí bánh.",
+        options: [
+            { id: "Nến con vịt", name: "Nến con vịt", price: 18000, img: "Nến con vịt.jpg" },
+            { id: "Nến gấu", name: "Nến gấu", price: 18000, img: "Nến gấu.jpg" },
+            { id: "Nến mix hồng", name: "Nến mix hồng", price: 18000, img: "Nến mix hồng.jpg" },
+            { id: "Nến quả bóng", name: "Nến quả bóng", price: 18000, img: "Nến quả bóng.jpg" },
+            { id: "Nến trái dâu", name: "Nến trái dâu", price: 18000, img: "Nến trái dâu.jpg" },
+            { id: "Nến xoắn bạc", name: "Nến xoắn bạc", price: 18000, img: "Nến xoắn bạc.jpg" },
+            { id: "Nến xoắn hồng", name: "Nến xoắn hồng", price: 18000, img: "Nến xoắn hồng.png" }
         ]
     },
     "nen-phut": {
-        name: "Nến Phụt Pháo Hoa", cat: "cake", emoji: "🎆", stars: 4, reviews: 29, ui: "none",
+        name: "Nến Phụt Sinh Nhật", cat: "cake", emoji: "🎆", stars: 4, reviews: 29, ui: "none",
         desc: "Nến phụt tia lấp lánh tạo khoảnh khắc thổi nến ấn tượng. Dùng ngoài trời hoặc nơi thoáng, tránh xa vật dễ cháy và người dùng cần có người lớn giám sát.",
-        options: [{ id: "mac-dinh", name: "Nến phụt (cặp)", price: 45000, img: "acc-nen-phut.jpg" }]
+        options: [{ id: "Nến phụt", name: "Nến phụt", price: 22000, img: "Nến phụt.jpg" }]
     },
     "phao-bong": {
         name: "Pháo Bông", cat: "cake", emoji: "🎇", stars: 4, reviews: 12, ui: "none",
         desc: "Pháo bông cầm tay lấp lánh cho khoảnh khắc thổi nến. Dùng nơi thoáng, tránh xa vật dễ cháy và có người lớn giám sát.",
-        options: [{ id: "mac-dinh", name: "Pháo bông (hộp)", price: 38000, img: "acc-phao-bong.jpg" }]
-    },
-    "topper": {
-        name: "Topper Cắm Bánh", cat: "cake", emoji: "🎂", stars: 5, reviews: 64, ui: "thumbs", label: "Chọn mẫu topper",
-        desc: "Topper cắm bánh nhiều mẫu, dùng giấy cứng in nhũ.",
-        options: [
-            { id: "hb-gold", name: "Happy Birthday – Vàng gold", price: 20000, img: "acc-topper-01.jpg" },
-            { id: "hb-hong", name: "Happy Birthday – Hồng",      price: 20000, img: "acc-topper-02.jpg" },
-            { id: "ngo-nghinh", name: "Hình ngộ nghĩnh",         price: 25000, img: "acc-topper-03.jpg" },
-            { id: "tuy-chinh", name: "Chữ tên theo yêu cầu",     price: 35000, img: "acc-topper-04.jpg" }
-        ]
-    },
-    "thiep": {
-        name: "Thiệp Trưng Bày", cat: "gift", emoji: "💌", stars: 5, reviews: 41, ui: "thumbs", label: "Chọn mẫu thiệp",
-        desc: "Thiệp gập kèm phong bì, đứng được trên bàn tiệc, có chỗ viết lời chúc.",
-        options: [
-            { id: "kieu-01", name: "Kiểu 01 – Hồng",  price: 10000, img: "acc-thiep-01.jpg" },
-            { id: "kieu-02", name: "Kiểu 02 – Kem",   price: 10000, img: "acc-thiep-02.jpg" },
-            { id: "kieu-03", name: "Kiểu 03 – Hoa",   price: 12000, img: "acc-thiep-03.jpg" },
-            { id: "kieu-04", name: "Kiểu 04 – Vàng gold", price: 12000, img: "acc-thiep-04.jpg" }
-        ]
+        options: [{ id: "Pháo bông", name: "Pháo bông", price: 20000, img: "Pháo bông.jpg" }]
     },
     "bom-bong": {
         name: "Bơm Bóng Mini", cat: "tools", emoji: "💨", stars: 4, reviews: 38, ui: "none",
         desc: "Bơm điện mini, bơm bóng nhanh gọn, tiết kiệm sức khi bơm nhiều bóng.",
-        options: [{ id: "mac-dinh", name: "Bơm bóng mini", price: 70000, img: "acc-bom-bong.jpg" }]
+        options: [{ id: "Bơm bóng mini", name: "Bơm bóng mini", price: 25000, img: "Bơm bóng mini.webp" }]
     },
     "keo-dan-bong": {
         name: "Keo Dán Bóng", cat: "tools", emoji: "🧷", stars: 4, reviews: 16, ui: "none",
         desc: "Keo dán bóng dạng chấm, dính chắc lên tường và trần, không để lại vết.",
-        options: [{ id: "mac-dinh", name: "Keo dán bóng", price: 15000, img: "acc-keo-dan-bong.jpg" }]
+        options: [{ id: "Keo dán bóng", name: "Keo dán bóng", price: 10000, img: "Keo dán bóng.webp" }]
     }
 };
 
@@ -250,7 +225,14 @@ function selectOption(i, push = true) {
     document.querySelectorAll("#thumbs .ad-thumb").forEach((el, idx) => el.classList.toggle("active", idx === i));
 
     $("digitGroup").hidden = !o.digits;
-    if (!o.digits) state.digits = [];
+    if (o.digits) {
+        state.digits = [];
+        $("digitLabel").textContent = o.digitLimit === 2
+            ? "Chọn đúng 2 chữ số"
+            : "Chọn số (tối đa 3 chữ số)";
+    } else {
+        state.digits = [];
+    }
 
     if (push && product.options.length > 1) {
         history.replaceState(null, "", `?id=${pid}&opt=${o.id}`);
@@ -288,15 +270,13 @@ function buildOptions() {
         th.type = "button";
         th.className = "ad-thumb";
         th.title = o.name;
-        th.innerHTML = `<img src="${IMG + o.img}" alt="${o.name}"><span>${shortName(o.name)}</span>`;
+        th.innerHTML = `<img src="${IMG + o.img}" alt="${o.name}"><span>${o.name}</span>`;
         guardImg(th.querySelector("img"));
         th.addEventListener("click", () => selectOption(i));
         thumbs.appendChild(th);
     });
     if (product.options.length < 2) thumbs.hidden = true;
 }
-/* "Set 01 – Hồng bạc" -> "Set 01" */
-const shortName = n => n.split(" – ")[0];
 
 /* ---------- Bàn phím chọn số ---------- */
 function buildDigits() {
@@ -307,7 +287,8 @@ function buildDigits() {
         b.className = "ad-digit";
         b.textContent = d;
         b.addEventListener("click", () => {
-            if (state.digits.length >= 3) return toast("Tối đa 3 chữ số");
+            const limit = currentOpt().digitLimit || 3;
+            if (state.digits.length >= limit) return toast(`Chỉ được chọn ${limit} chữ số`);
             state.digits.push(d);
             updateSummary();
         });
@@ -323,18 +304,18 @@ function setQty(n) {
     updateSummary();
 }
 
-/* ---------- Giỏ hàng ----------
-   Lưu vào localStorage key "cart". Nếu cart.js của bạn dùng key/định dạng khác
-   thì chỉnh lại hàm này cho khớp. */
-function readCart() { try { return JSON.parse(localStorage.getItem("cart")) || []; } catch { return []; } }
-function cartCount() { return readCart().reduce((s, i) => s + i.qty, 0); }
+/* ---------- Giỏ hàng ---------- */
+function readCart() { try { return JSON.parse(localStorage.getItem("memoriCart")) || []; } catch { return []; } }
+function cartCount() { return readCart().reduce((s, i) => s + Number(i.quantity ?? i.qty ?? 0), 0); }
 function refreshBadge() { $("cartBadge").textContent = cartCount(); }
 
 function addToCart() {
     const o = currentOpt();
     const err = $("adError");
-    if (o.digits && !state.digits.length) {
-        err.textContent = "Vui lòng chọn số trước khi thêm vào giỏ.";
+    if (o.digits && state.digits.length !== (o.digitLimit || 3)) {
+        err.textContent = o.digitLimit === 2
+            ? "Vui lòng chọn đúng 2 chữ số cho nến số."
+            : "Vui lòng chọn số trước khi thêm vào giỏ.";
         err.hidden = false;
         return false;
     }
@@ -344,13 +325,18 @@ function addToCart() {
     const key = `${pid}:${o.id}${num ? ":" + num : ""}`;
     const cart = readCart();
     const found = cart.find(i => i.key === key);
-    if (found) found.qty += state.qty;
+    if (found) found.quantity = Number(found.quantity ?? found.qty ?? 0) + state.qty;
     else cart.push({
-        key, id: pid, name: product.name,
-        variant: o.name + (num ? ` (số ${num})` : ""),
-        price: unitPrice(), qty: state.qty, img: IMG + o.img
+        key,
+        id: key,
+        name: product.name,
+        detail: o.name + (num ? ` – Số nến: ${num}` : ""),
+        note: num ? `Số nến: ${num}` : "",
+        image: IMG + o.img,
+        price: unitPrice(),
+        quantity: state.qty
     });
-    try { localStorage.setItem("cart", JSON.stringify(cart)); } catch {}
+    try { localStorage.setItem("memoriCart", JSON.stringify(cart)); } catch {}
     refreshBadge();
     toast("Đã thêm vào giỏ: " + product.name + " – " + o.name);
     return true;
