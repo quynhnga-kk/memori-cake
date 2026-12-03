@@ -86,3 +86,88 @@ nav ul.nav-submenu a:focus-visible {
     outline: 3px solid var(--rose, #bd6b78);
     outline-offset: 2px;
 }
+
+/* ==================== MENU TÀI KHOẢN ==================== */
+/* Thay nút "Đăng nhập" sau khi khách đăng nhập (do shared-auth.js tạo) */
+
+.nav-account summary {
+    gap: 8px;
+    padding: 3px 0;
+}
+
+.nav-account-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--rose, #bd6b78);
+    border-radius: 50%;
+}
+
+.nav-account-name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Menu bám mép phải vì mục tài khoản nằm cuối thanh menu */
+nav ul.nav-account-menu {
+    right: 0;
+    left: auto;
+    min-width: 220px;
+}
+
+.nav-account-info {
+    display: grid;
+    gap: 2px;
+    padding: 8px 12px 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--line, #f0dcdf);
+}
+
+.nav-account-info strong {
+    color: var(--cocoa, #3b2427);
+    font-size: 14px;
+}
+
+.nav-account-info span {
+    overflow: hidden;
+    color: var(--muted, #8a6f73);
+    font-size: 12px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-account-logout {
+    width: 100%;
+    padding: 8px 12px;
+    color: var(--rose-dark, #9c4856);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.nav-account-logout:hover {
+    background: var(--blush, #fbe9ec);
+}
+
+.nav-account-logout:focus-visible {
+    outline: 3px solid var(--rose, #bd6b78);
+    outline-offset: 2px;
+}
+
+/* Màn hẹp: chỉ giữ chữ cái đầu cho gọn thanh menu */
+@media (max-width: 560px) {
+    .nav-account-name {
+        display: none;
+    }
+}
