@@ -85,6 +85,114 @@ products.forEach((product, index) => {
         'bear souffle pancake': {
             ingredients: 'Trứng, sữa, bột mì, đường, bơ và si-rô dùng kèm',
             storage: 'Dùng ngon nhất ngay sau khi chế biến.'
+        },
+        'assorted craquelin choux': {
+            ingredients: 'Bột mì, trứng, bơ, sữa, kem tươi, đường và các hương nhân tùy chọn',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'birthday candle fatcaron': {
+            ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường, kem tươi và trang trí thực phẩm',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'biscoff s\'mores cookie': {
+            ingredients: 'Bột mì, bơ, bánh quy Biscoff, marshmallow, chocolate và đường',
+            storage: 'Bảo quản nơi khô ráo, kín hộp và dùng trong 3–5 ngày.'
+        },
+        'caramel donut': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, men nở, đường và sốt caramel',
+            storage: 'Bảo quản nơi khô ráo, dùng ngon nhất trong ngày.'
+        },
+        'cute kitty cinnamon roll': {
+            ingredients: 'Bột mì, bơ, sữa, men nở, quế, đường và kem icing',
+            storage: 'Bảo quản kín ở nhiệt độ mát, dùng trong 1–2 ngày.'
+        },
+        'dark choco crookie roll': {
+            ingredients: 'Bột mì, chocolate đen, cacao, trứng, bơ, sữa và bột cookie',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2–3 ngày.'
+        },
+        'fresh strawberry custard tart': {
+            ingredients: 'Bột mì, bơ, trứng, sữa, kem, đường và dâu tây tươi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'matcha pistachio bear cupcake': {
+            ingredients: 'Bột mì, trứng, bơ, sữa, bột matcha, kem tươi và hạt pistachio',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'oreo white choco croissant': {
+            ingredients: 'Bột mì, bơ, men nở, sữa, bánh Oreo và chocolate trắng',
+            storage: 'Bảo quản nơi khô ráo, dùng ngon nhất trong ngày.'
+        },
+        'pastel assorted macarons': {
+            ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường và nhân kem nhiều hương',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 3–5 ngày.'
+        },
+        'pistachio strawberry bomboloni': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, men nở, kem pistachio và mứt dâu',
+            storage: 'Bảo quản ngăn mát, dùng ngon nhất trong ngày.'
+        },
+        'raspberry bunny cinnamon roll': {
+            ingredients: 'Bột mì, bơ, sữa, men nở, quế, đường, mâm xôi và kem icing',
+            storage: 'Bảo quản kín ở nhiệt độ mát, dùng trong 1–2 ngày.'
+        },
+        'red velvet cream cheese roll': {
+            ingredients: 'Bột mì, trứng, cacao, bơ, sữa, cream cheese và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'signature bomboloni box': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, men nở, kem tươi, chocolate và nhân trái cây',
+            storage: 'Bảo quản ngăn mát, dùng trong 1–2 ngày.'
+        },
+        'silly monster glazed donut': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, men nở, đường và glaze trang trí',
+            storage: 'Bảo quản nơi khô ráo, dùng ngon nhất trong ngày.'
+        },
+        'strawberry cream croissant': {
+            ingredients: 'Bột mì, bơ, men nở, kem tươi, dâu tây tươi và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'blackberry choco layer cup': {
+            ingredients: 'Chocolate, cacao, kem tươi, sữa, bột bánh và mâm xôi đen',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'choco cherry bear roll': {
+            ingredients: 'Bột mì, trứng, bơ, chocolate, kem tươi và cherry',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'daisy matcha mini cake': {
+            ingredients: 'Bột mì, trứng, sữa, matcha, kem tươi và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'green grape puppy cupcake': {
+            ingredients: 'Bột mì, trứng, bơ, sữa, kem tươi và nho xanh',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'matcha berry christmas tree': {
+            ingredients: 'Bột matcha, bột mì, trứng, kem tươi, sữa, đường và quả mọng',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'matcha melon bear mousse': {
+            ingredients: 'Matcha, kem tươi, sữa, dưa lưới, gelatin hoặc bột tạo gel và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'pink loopy beaver cupcake': {
+            ingredients: 'Bột mì, trứng, bơ, sữa, kem tươi và màu thực phẩm',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'red velvet cream cheese cookie': {
+            ingredients: 'Bột mì, cacao, bơ, trứng, cream cheese và đường',
+            storage: 'Bảo quản kín nơi khô mát, dùng trong 3–5 ngày.'
+        },
+        'snowman raspberry basque cheesecake': {
+            ingredients: 'Phô mai kem, kem tươi, trứng, đường và mâm xôi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2–3 ngày.'
+        },
+        'strawberry coconut layer cup': {
+            ingredients: 'Dừa tươi, kem, sữa, dâu tây, bột bánh và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'strawberry matcha teddy cup': {
+            ingredients: 'Bột matcha, bột mì, trứng, kem tươi, dâu tây và sữa',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
         }
     };
 
