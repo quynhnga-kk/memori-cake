@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khách hàng | Memori Cake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="customer.css">
+    <link rel="stylesheet" href="../shared-nav.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="wrap header-inner">
+            <a href="../index.html" aria-label="Memori Cake - Trang chủ"><img src="../images/Images/logo_memoricake.png" alt="Memori Cake" class="logo"></a>
+            <nav aria-label="Menu chính"><ul>
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li class="nav-dropdown">
+                    <details>
+                        <summary>Sản phẩm</summary>
+                        <ul class="nav-submenu">
+                            <li><a href="../products/products.html">Bánh</a></li>
+                            <li><a href="../accessories/accessories.html">Phụ kiện</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="../cart/cart.html">Giỏ hàng <span class="cart-badge" id="cart-count">0</span></a></li>
+                <li><a href="../contact/contact.html">Liên hệ</a></li>
+                <li><a href="customer.html" aria-current="page">Khách hàng</a></li>
+                <li><a href="../login-register/login.html" class="nav-cta">Đăng nhập / Đăng ký</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- MỞ ĐẦU -->
+        <section class="page-hero">
+            <!-- Bộ icon bánh kẹo cho hiệu ứng rơi; customer.js đổi --c1 (màu chính) và --c2 (màu phụ) cho từng icon -->
+            <svg class="sweets-sprite" width="0" height="0" aria-hidden="true">
+                <symbol id="sweet-cupcake" viewBox="0 0 48 48">
+                    <path d="M12 26h24l-3.5 16h-17z" style="fill: var(--c1)"/>
+                    <path d="M19 26l1.5 16M24 26v16M29 26l-1.5 16" style="fill: none"/>
+                    <path d="M11 26c-3-5 1-9 6-8c1-5 6-7 10-5c4-2 9 1 8 6c5 1 6 6 2 7z" style="fill: var(--c2)"/>
+                    <circle cx="26" cy="9" r="3.5" style="fill: #ff4d6d"/>
+                    <path d="M27 5.5q2-3 5-3" style="fill: none"/>
+                </symbol>
+                <symbol id="sweet-macaron" viewBox="0 0 48 48">
+                    <path d="M8 20c0-9 32-9 32 0z" style="fill: var(--c1)"/>
+                    <rect x="7" y="21" width="34" height="5" rx="2.5" style="fill: #fff7ea"/>
+                    <path d="M8 27h32c0 8-32 8-32 0z" style="fill: var(--c1)"/>
+                </symbol>
+                <symbol id="sweet-donut" viewBox="0 0 48 48">
+                    <path d="M24 8a16 16 0 1 0 0 32a16 16 0 1 0 0-32zm0 11a5 5 0 1 1 0 10a5 5 0 1 1 0-10z" fill-rule="evenodd" style="fill: #e9b77a"/>
+                    <path d="M24 11a13 13 0 0 1 12.5 9.5c-2 3-4 1-5.5 3c-1.5 3-4 1-6 3a5 5 0 0 1-6.5-6c-2-1-5 2-6.5-1a13 13 0 0 1 12-8.5z" style="fill: var(--c1)"/>
+                    <path d="M18 15l2 1.5M28 14l-1 2.5M32 19.5l-2.5.5M15 21h2.5" style="fill: none; stroke: var(--c2); stroke-width: 2.6"/>
+                </symbol>
+                <symbol id="sweet-slice" viewBox="0 0 48 48">
+                    <path d="M6 38h36V20L6 28z" style="fill: var(--c1)"/>
+                    <path d="M6 33h36" style="fill: none; stroke: #fff7ea; stroke-width: 3"/>
+                    <path d="M33 17c-3-4 1-8 4-6c3-2 7 2 4 6l-4 4z" style="fill: #ff4d6d"/>
+                </symbol>
+                <symbol id="sweet-candy" viewBox="0 0 48 48">
+                    <path d="M6 15l11 9-11 9z" style="fill: var(--c2)"/>
+                    <path d="M42 15l-11 9 11 9z" style="fill: var(--c2)"/>
+                    <circle cx="24" cy="24" r="9.5" style="fill: var(--c1)"/>
+                    <path d="M19 18.5q5 5.5 0 11M26 15q5 9 0 18" style="fill: none; stroke: #fff7ea; stroke-width: 2"/>
+                </symbol>
+                <symbol id="sweet-lollipop" viewBox="0 0 48 48">
+                    <path d="M24 30v15" style="fill: none"/>
+                    <circle cx="24" cy="18" r="13" style="fill: var(--c1)"/>
+                    <path d="M24 18a3 3 0 1 1 3 3a6 6 0 1 1-6-6a9 9 0 1 1 9 9" style="fill: none; stroke: var(--c2); stroke-width: 2.6"/>
+                </symbol>
+                <symbol id="sweet-strawberry" viewBox="0 0 48 48">
+                    <path d="M24 42c-9-5-14-14-11-21c2-5 8-6 11-3c3-3 9-2 11 3c3 7-2 16-11 21z" style="fill: #ff5c7a"/>
+                    <path d="M16 15l8 4 8-4-8-3z" style="fill: #6cc26f"/>
+                    <path d="M24 12V7" style="fill: none"/>
+                    <path d="M20 25h.01M28 25h.01M24 30h.01M19 33h.01M29 33h.01" style="fill: none; stroke: #ffe17d; stroke-width: 3"/>
+                </symbol>
+                <symbol id="sweet-cookie" viewBox="0 0 48 48">
+                    <path d="M40 24a16 16 0 1 1-12-15.5a5 5 0 0 0 6 6a5 5 0 0 0 6 9.5z" style="fill: #e0a868"/>
+                    <path d="M18 19h.01M27 21h.01M30 30h.01M19 30h.01M24 35h.01" style="fill: none; stroke: #6b3e26; stroke-width: 4"/>
+                </symbol>
+            </svg>
+
+            <div class="wrap">
+                <p class="eyebrow">Những lời nhắn ngọt ngào</p>
+                <h1 id="reviews-title">Khoảnh khắc khách hàng chia sẻ</h1>
+                <p class="hero-intro">Câu chuyện thật, vị bánh thật – lắng nghe những người đã nếm thử Memori</p>
+                <p class="reviews-rating"><span aria-hidden="true">★</span> 4,95/5 · 5.030 đánh giá từ khách hàng của Memori</p>
+            </div>
+        </section>
+
+        <!-- ĐÁNH GIÁ CỦA KHÁCH HÀNG -->
+        <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+            <!-- Lọc theo số sao: customer.js điền số lượng và ẩn / hiện thẻ -->
+            <div class="wrap review-filter" role="group" aria-label="Lọc đánh giá theo số sao">
+                <button type="button" data-filter="all" aria-pressed="true">Tất cả <span data-count="all">0</span></button>
+                <button type="button" data-filter="5" aria-pressed="false">5 <span aria-hidden="true">★</span> <span data-count="5">0</span></button>
+                <button type="button" data-filter="4" aria-pressed="false">4 <span aria-hidden="true">★</span> <span data-count="4">0</span></button>
+                <button type="button" data-filter="3" aria-pressed="false">3 <span aria-hidden="true">★</span> <span data-count="3">0</span></button>
+                <button type="button" data-filter="2" aria-pressed="false">2 <span aria-hidden="true">★</span> <span data-count="2">0</span></button>
+                <button type="button" data-filter="1" aria-pressed="false">1 <span aria-hidden="true">★</span> <span data-count="1">0</span></button>
+            </div>
+
+            <!-- Băng trượt: hiện 1 đánh giá ở giữa, hai bên ló thẻ kế bên; bấm mũi tên hoặc vuốt để xem thêm. customer.js thêm đánh giá khách vừa gửi vào đầu băng -->
+            <div class="review-slider">
+                <button class="slider-btn slider-btn--prev" type="button" data-slide="-1" aria-label="Xem đánh giá trước" aria-controls="review-track">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                </button>
+
+                <ul class="review-track" id="review-track" tabindex="0" aria-label="Đánh giá của khách hàng, trượt ngang để xem thêm" data-reveal-group>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback0.png" alt="Bánh kem nhỏ thắp nến đặt cạnh bó hoa trong buổi sinh nhật" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Minh Thư</h3>
+                                    <span class="review-tag">Sinh nhật bạn thân</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Chiếc bánh nhỏ xinh mà tinh tế đến từng bông kem. Vị kem tươi mềm, ngọt dịu, cả nhóm ăn hết mà không ai thấy ngấy. Khoảnh khắc thắp nến cho bạn thân năm nay thật trọn vẹn nhờ Memori.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback1.png" alt="Hộp bánh mix nhiều vị với dâu, việt quất và matcha" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Hoàng Yến</h3>
+                                    <span class="review-tag">Quà tặng văn phòng</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Hộp bánh mix vị đẹp như một bức tranh: dâu tươi, việt quất, matcha vị nào cũng thơm và không quá ngọt. Mình đặt làm quà cho cả phòng, ai mở hộp ra cũng xuýt xoa hỏi mua ở đâu.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback2.png" alt="Bánh tart trứng vỏ giòn trong hộp giấy đỏ" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Đức Huy</h3>
+                                    <span class="review-tag">Tiệc trà cuối tuần</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Tart trứng vỏ giòn rụm, nhân mềm mịn thơm mùi bơ sữa, ăn lúc còn ấm là ngon nhất. Bánh giao đúng giờ, hộp đóng gói chắc chắn nên chiếc nào cũng còn nguyên vẹn. Chắc chắn sẽ đặt lại.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo review-photo--right" src="../images/Images/feedback3.png" alt="Lát bánh chocolate thắp nến cạnh điện thoại hiện lời chúc sinh nhật" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Quốc Bảo</h3>
+                                    <span class="review-tag">Bất ngờ nửa đêm</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Bánh tới vừa kịp để thổi nến lúc nửa đêm. Lớp chocolate đậm vị mà vẫn nhẹ nhàng, ăn kèm lời chúc nhỏ xíu khiến người ấy bất ngờ thật sự. Cảm ơn Memori đã giữ giúp mình khoảnh khắc này.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback4.png" alt="Hộp bốn chiếc donut phủ glaze trắng cắm nến và que chữ Happy Birthday" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Thảo Vy</h3>
+                                    <span class="review-tag">Sinh nhật kiểu mới</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Thay vì bánh kem truyền thống, mình đặt hộp donut kèm que chữ Happy Birthday và nến sặc sỡ. Lớp glaze trắng mịn, rắc cốm nhiều màu, vừa xinh vừa dễ chia cho cả nhóm.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback5.png" alt="Nhiều người cùng dùng nĩa ăn chung đĩa bánh chocolate viết chữ Happy Birthday" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Gia Khánh</h3>
+                                    <span class="review-tag">Tiệc cùng hội bạn</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Bánh chocolate chữ Happy Birthday vừa ra đĩa đã bị cả hội xúm vào ăn. Cốt bánh ẩm, lớp ganache đậm mà không gắt, đến miếng cuối vẫn còn tranh nhau.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback6.png" alt="Hộp macaron hồng, xanh và nâu cắm nến sinh nhật" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Bảo Ngọc</h3>
+                                    <span class="review-tag">Sinh nhật tại nhà</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Hộp macaron ba vị dâu, pistachio, caramel cắm nến nhỏ thay bánh kem, đúng gu mình. Vỏ giòn, ruột dẻo, nhân không quá ngọt, hộp hồng đóng gói cực kỳ chỉn chu.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="4">
+                        <img class="review-photo" src="../images/Images/feedback7.png" alt="Cô gái vui vẻ ăn bánh kem trắng viền hồng bên bóng bay hồng và vàng" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Khánh Linh</h3>
+                                    <span class="review-tag">Tiệc sinh nhật tông hồng</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="4 trên 5 sao">★★★★</span>
+                                    <span>Hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Bánh kem viền hồng hợp tông bữa tiệc, cốt bánh mềm, khách đến ai cũng khen đẹp. Riêng phần kem hơi ngọt với mình, lần sau mình sẽ dặn shop giảm đường một chút.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback8.png" alt="Hộp bánh ngọt nhiều loại mở giữa nhóm bạn đang chụp ảnh" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Phương Anh</h3>
+                                    <span class="review-tag">Hội ngộ cuối tuần</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Tối hội bạn tụ tập, mình đặt hộp bánh mix gồm tart trứng, bánh kem bơ và bánh phủ đường. Bánh còn mềm thơm lúc mở hộp, cả nhóm vừa ăn vừa chụp ảnh không ngừng.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback9.png" alt="Hộp bốn lát bánh: shortcake dâu, mont blanc hạt dẻ, cheesecake và bánh thạch nho xanh" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Ngọc Hân</h3>
+                                    <span class="review-tag">Tráng miệng cuối tuần</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Hộp bốn lát bánh mỗi vị một vẻ: shortcake dâu, mont blanc hạt dẻ, cheesecake chanh và thạch nho xanh. Bánh nằm trong cốc giấy riêng nên không lẫn mùi, cả nhà mỗi người một vị là vừa đẹp.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="4">
+                        <img class="review-photo" src="../images/Images/feedback10.png" alt="Hộp mochi phủ bột cacao, một chiếc cắn dở lộ nhân pistachio xanh" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Minh Tú</h3>
+                                    <span class="review-tag">Quà biếu bạn bè</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="4 trên 5 sao">★★★★</span>
+                                    <span>Hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Mochi phủ cacao mềm dẻo, nhân pistachio thơm bùi rất lạ miệng. Có điều nhân hơi ngọt so với khẩu vị của mình, giảm đường một chút nữa là hoàn hảo.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback11.png" alt="Hộp cookie chocolate chip, double chocolate và matcha xếp hàng trong giấy gói" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Tuấn Kiệt</h3>
+                                    <span class="review-tag">Ăn vặt buổi tối</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Cookie to bản, viền giòn mà ruột vẫn dẻo. Vị matcha chocolate trắng là chân ái, double chocolate thì đậm đà. Mỗi chiếc gói giấy riêng, để qua hôm sau hâm lại vẫn ngon.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="4">
+                        <img class="review-photo" src="../images/Images/feedback12.png" alt="Chiếc macaron đỏ hình trái tim có mặt cười trong túi nilon" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Hà My</h3>
+                                    <span class="review-tag">Quà Valentine</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="4 trên 5 sao">★★★★</span>
+                                    <span>Hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Macaron trái tim mặt cười dễ thương xỉu, người yêu mình cầm mãi không nỡ ăn. Vỏ giòn, nhân kem bơ mịn, chỉ là vị hơi ngọt nên mình phải ăn kèm trà cho cân.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback13.png" alt="Hộp bánh danish phủ dâu tây, việt quất và croissant kem caramel" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Lan Chi</h3>
+                                    <span class="review-tag">Bữa sáng bên hiên nhà</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Bánh danish nhiều lớp giòn tan, phủ dâu tây và việt quất tươi, thêm chiếc croissant kem caramel hạt dẻ. Bơ thơm mà không ngấy, sáng nắng nhâm nhi cùng cà phê thì hết ý.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="4">
+                        <img class="review-photo" src="../images/Images/feedback14.png" alt="Túi quà gồm hộp dâu tây tươi và hộp chocolate thắt nơ hồng" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Đăng Khoa</h3>
+                                    <span class="review-tag">Quà kỷ niệm</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="4 trên 5 sao">★★★★</span>
+                                    <span>Hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Set dâu phủ chocolate kèm hộp dâu tươi, thắt nơ rất chỉn chu, bạn gái mình thích lắm. Bánh ngon, chỉ là giao trễ khoảng 15 phút so với giờ hẹn nên mình hơi cuống.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                    <li class="review-card" data-rating="5">
+                        <img class="review-photo" src="../images/Images/feedback15.png" alt="Hộp dâu tây nhúng chocolate sữa, hồng và trắng có lá vàng trang trí" width="320" height="400" loading="lazy" decoding="async">
+                        <div class="review-content">
+                            <div class="review-top">
+                                <div class="review-author">
+                                    <h3>Thu Trang</h3>
+                                    <span class="review-tag">Tiệc độc thân</span>
+                                </div>
+                                <div class="review-score">
+                                    <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
+                                    <span>Rất hài lòng</span>
+                                </div>
+                            </div>
+                            <blockquote>
+                                <p>“Hộp dâu nhúng chocolate ba màu sữa, hồng, trắng, có cả lá vàng trang trí, nhìn sang như tiệm lớn. Dâu ngọt mọng, lớp chocolate mỏng giòn, cả hội chụp ảnh xong mới dám ăn.”</p>
+                            </blockquote>
+                        </div>
+                    </li>
+                </ul>
+
+                <button class="slider-btn slider-btn--next" type="button" data-slide="1" aria-label="Xem đánh giá tiếp theo" aria-controls="review-track">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+                </button>
+            </div>
+
+            <p class="wrap review-empty" id="review-empty" role="status" hidden>Chưa có đánh giá nào ở mức sao này.</p>
+        </section>
+
+        <!-- GỬI ĐÁNH GIÁ -->
+        <section class="review-form-section" aria-labelledby="review-form-title">
+            <div class="wrap">
+                <div class="review-form-panel">
+                    <div class="review-form-head">
+                        <h2 id="review-form-title">Gửi đánh giá của bạn</h2>
+                        <p>Ý kiến của bạn giúp Memori hoàn thiện hơn mỗi ngày</p>
+                    </div>
+
+                    <form class="review-form" id="review-form" novalidate>
+                        <h3>Bảng đánh giá</h3>
+                        <div class="form-row">
+                            <label>Họ và tên
+                                <input type="text" name="name" placeholder="Nhập họ và tên" autocomplete="name" required>
+                            </label>
+                            <label>Email
+                                <input type="email" name="email" placeholder="example@email.com" autocomplete="email" required>
+                            </label>
+                        </div>
+                        <div class="form-row">
+                            <label>Loại phản hồi
+                                <select name="type" required>
+                                    <option value="">-- Chọn loại phản hồi --</option>
+                                    <option>Chất lượng bánh</option>
+                                    <option>Đóng gói &amp; giao hàng</option>
+                                    <option>Dịch vụ tư vấn</option>
+                                    <option>Góp ý khác</option>
+                                </select>
+                            </label>
+                            <label>Mức độ hài lòng
+                                <select name="rating" required>
+                                    <option value="">-- Chọn số sao --</option>
+                                    <option value="5">★★★★★ Rất hài lòng</option>
+                                    <option value="4">★★★★ Hài lòng</option>
+                                    <option value="3">★★★ Bình thường</option>
+                                    <option value="2">★★ Chưa hài lòng</option>
+                                    <option value="1">★ Không hài lòng</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label>Nội dung đánh giá
+                            <textarea name="content" rows="5" placeholder="Hãy chia sẻ trải nghiệm của bạn về sản phẩm hoặc dịch vụ của Memori..." required></textarea>
+                        </label>
+                        <div class="photo-field">
+                            <span class="photo-label">Ảnh kèm đánh giá <small>(không bắt buộc)</small></span>
+                            <label class="photo-drop" id="photo-drop">
+                                <input class="photo-input" type="file" name="photo" accept="image/*">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/></svg>
+                                <span><strong>Bấm để chọn ảnh</strong> từ máy của bạn<br><small>JPG, PNG hoặc WEBP, tối đa 10MB</small></span>
+                            </label>
+                            <div class="photo-preview" id="photo-preview" hidden>
+                                <img id="photo-preview-img" alt="Ảnh bạn đã chọn để gửi kèm">
+                                <button class="photo-remove" type="button" id="photo-remove">Bỏ ảnh này</button>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn" type="submit">
+                                Gửi đánh giá
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.4 2.6a1 1 0 0 0-1.05-.23l-17 6.5a1 1 0 0 0-.04 1.85l7.1 3.04 3.04 7.1a1 1 0 0 0 1.85-.04l6.5-17a1 1 0 0 0-.4-1.22ZM14.3 17.6l-1.9-4.4 3.5-3.5-1.4-1.4-3.5 3.5-4.4-1.9 11.4-4.4Z"/></svg>
+                            </button>
+                            <p class="form-message" id="review-form-message" role="status"></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- LỜI MỜI ĐẶT BÁNH -->
+        <section class="reviews-cta">
+            <div class="wrap">
+                <p class="eyebrow">Đến lượt bạn</p>
+                <h2>Cùng Memori tạo nên khoảnh khắc ngọt ngào tiếp theo</h2>
+                <div class="cta-actions">
+                    <a class="btn" href="../products/products.html">Chọn bánh ngay <span aria-hidden="true">→</span></a>
+                    <a class="btn btn-line" href="../contact/contact.html">Gửi lời nhắn cho Memori</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wrap footer-content">
+            <div class="footer-col">
+                <h3>Memori Cake</h3>
+                <p>Lưu giữ khoảnh khắc bằng những chiếc bánh ngọt.</p>
+                <p>Mỗi chiếc bánh là một kỷ niệm đáng nhớ.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Liên kết nhanh</h4>
+                <ul>
+                    <li><a href="../index.html">Trang chủ</a></li>
+                    <li><a href="../products/products.html">Sản phẩm</a></li>
+                    <li><a href="../cart/cart.html">Giỏ hàng</a></li>
+                    <li><a href="../contact/contact.html">Liên hệ</a></li>
+                    <li><a href="customer.html">Khách hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ trợ</h4>
+                <ul>
+                    <li><a href="../support/chinh-sach-giao-hang.html">Chính sách giao hàng</a></li>
+                    <li><a href="../support/huong-dan-dat-banh.html">Hướng dẫn đặt bánh</a></li>
+                    <li><a href="../support/chinh-sach-doi-tra.html">Chính sách đổi trả</a></li>
+                    <li><a href="../login-register/login.html">Tài khoản</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liên hệ</h4>
+                <p>📍 120 Chùa Bộc, Phường Kim Liên, TP.Hà Nội</p>
+                <p>📞 0901 234 567</p>
+                <p>✉️ tiembanh@memoricake.vn</p>
+                <div class="social">
+                    <a href="https://web.facebook.com/profile.php?id=61584459725669">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Memori Cake. All rights reserved.</div>
+    </footer>
+
+    <script src="../shared-auth.js"></script>
+    <script src="customer.js"></script>
+</body>
+</html>

@@ -33,6 +33,7 @@ There is no backend. Pages pass state through localStorage, and helper functions
 | `memoriWishlist` | array of product ids | products | products |
 | `memoriSavedCoupons` | array of coupon codes copied on the home page ("coupon wallet") | index, cart | cart (lists them as radio options, eligible codes first, biggest saving first); checkout removes the code used in the order |
 | `memoriPendingCoupon` | the one code selected for the order in the cart (only valid codes) | cart | cart (preselects it); removed after an order |
+| `memoriReviews` | `[{ id, name, email, type, rating: number, content, photo: data URL or null, createdAt }]` reviews sent from the form on the customer page (photo resized to 900px JPEG; the sender can delete their own) | customer | customer (appended to the end of the review slider, newest last; counted in the star filter) |
 
 Gotchas:
 - `accessories-detail.js` writes to a **different key, `"cart"`**, with a different item shape (`{ key, id, name, variant, price, qty, img }`), so accessories never reach the cart page. Reconcile with `memoriCart` if touching that flow.
