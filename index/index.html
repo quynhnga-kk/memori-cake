@@ -36,6 +36,7 @@
                     </li>
                     <li><a href="../cart/cart.html">Giỏ hàng</a></li>
                     <li><a href="../contact/contact.html">Liên hệ</a></li>
+                    <li><a href="../customer/customer.html">Khách hàng</a></li>
                     <li><a href="../login-register/login.html" class="nav-cta">Đăng nhập / Đăng ký</a></li>
                 </ul>
             </nav>
@@ -45,6 +46,47 @@
     <main>
         <!-- HERO -->
         <section class="mh-hero" id="home">
+            <!-- Bộ icon bánh ngọt nét mảnh; index.js lấy ngẫu nhiên để rơi xuống khi mở trang -->
+            <svg class="mh-sweets-sprite" width="0" height="0" aria-hidden="true">
+                <symbol id="sweet-cupcake" viewBox="0 0 48 48">
+                    <path d="M12 26h24l-3.5 16h-17z"/>
+                    <path d="M19 26l1.5 16M24 26v16M29 26l-1.5 16"/>
+                    <path d="M11 26c-3-5 1-9 6-8c1-5 6-7 10-5c4-2 9 1 8 6c5 1 6 6 2 7"/>
+                    <circle cx="26" cy="9" r="3"/>
+                    <path d="M27 6q2-3 5-3"/>
+                </symbol>
+                <symbol id="sweet-macaron" viewBox="0 0 48 48">
+                    <path d="M8 20c0-9 32-9 32 0z"/>
+                    <rect x="7" y="21" width="34" height="5" rx="2.5"/>
+                    <path d="M8 27h32c0 8-32 8-32 0z"/>
+                </symbol>
+                <symbol id="sweet-donut" viewBox="0 0 48 48">
+                    <circle cx="24" cy="24" r="16"/>
+                    <circle cx="24" cy="24" r="5"/>
+                    <path d="M16 15l2 2M31 13l-1 3M35 25l-3 1M13 29h3M21 36l2-2M30 33l2 2"/>
+                </symbol>
+                <symbol id="sweet-slice" viewBox="0 0 48 48">
+                    <path d="M6 38h36V20L6 28z"/>
+                    <path d="M6 33h36"/>
+                    <path d="M33 17c-3-4 1-8 4-6c3-2 7 2 4 6l-4 4z"/>
+                </symbol>
+                <symbol id="sweet-strawberry" viewBox="0 0 48 48">
+                    <path d="M24 42c-9-5-14-14-11-21c2-5 8-6 11-3c3-3 9-2 11 3c3 7-2 16-11 21z"/>
+                    <path d="M17 15l7 3 7-3M24 18V9"/>
+                    <path d="M20 25h.01M28 25h.01M24 30h.01M19 33h.01M29 33h.01"/>
+                </symbol>
+                <symbol id="sweet-cherry" viewBox="0 0 48 48">
+                    <circle cx="16" cy="35" r="6"/>
+                    <circle cx="32" cy="37" r="6"/>
+                    <path d="M16 29C18 19 24 13 30 8M32 31C30 23 30 15 30 8"/>
+                    <path d="M30 8c4-3 9-2 11 1c-4 3-9 2-11-1z"/>
+                </symbol>
+                <symbol id="sweet-cookie" viewBox="0 0 48 48">
+                    <path d="M40 24a16 16 0 1 1-12-15.5a5 5 0 0 0 6 6a5 5 0 0 0 6 9.5z"/>
+                    <path d="M18 19h.01M27 21h.01M30 30h.01M19 30h.01M24 35h.01"/>
+                </symbol>
+            </svg>
+
             <div class="mh-hero__content">
                 <svg class="mh-cake" viewBox="0 0 220 90" fill="none" stroke="currentColor"
                      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -366,72 +408,6 @@
             </div>
         </dialog>
 
-        <!-- KHÁCH HÀNG NÓI GÌ VỀ MEMORI -->
-        <section class="memori-reviews" aria-labelledby="reviews-title">
-            <div class="wrap">
-                <div class="section-head center reviews-heading" data-reveal-group>
-                    <p class="section-eyebrow">Những lời nhắn ngọt ngào</p>
-                    <h2 id="reviews-title">Khách hàng nói gì về Memori</h2>
-                    <span class="section-divider" aria-hidden="true"><i>✧</i></span>
-                    <p class="section-intro">Mỗi lời nhắn là một khoảnh khắc khách hàng đã chia sẻ cùng Memori — cũng là động lực để tiệm làm những chiếc bánh tiếp theo thật chỉn chu.</p>
-                </div>
-
-                <!-- Một đánh giá nổi bật trên ảnh lớn, ba đánh giá dạng thẻ bên cạnh -->
-                <div class="review-layout" data-reveal-group>
-                    <figure class="review-feature">
-                        <img src="../images/Images/feedback0.png" alt="Bánh kem nhỏ thắp nến đặt cạnh bó hoa trong buổi sinh nhật" width="828" height="1460" loading="lazy" decoding="async">
-                        <p class="review-rating"><span aria-hidden="true">★</span> 4,9/5 · Đánh giá từ khách hàng</p>
-                        <figcaption class="review-feature-body">
-                            <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
-                            <blockquote>
-                                <p>Chiếc bánh nhỏ xinh mà tinh tế lắm, kem tươi mềm và không hề ngấy. Thắp nến lên là cả bàn tiệc cùng trầm trồ — sinh nhật năm nay có Memori thật trọn vẹn.</p>
-                            </blockquote>
-                            <p class="review-author"><strong>Minh Thư</strong><span>Sinh nhật bạn thân</span></p>
-                        </figcaption>
-                    </figure>
-
-                    <ul class="review-list">
-                        <li class="review-card">
-                            <div class="review-photo">
-                                <img src="../images/Images/feedback1.png" alt="Hộp bánh mix nhiều vị với dâu, việt quất và matcha" width="736" height="920" loading="lazy" decoding="async">
-                            </div>
-                            <div class="review-body">
-                                <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
-                                <blockquote>
-                                    <p>Hộp bánh mix vị đẹp như tranh, vị nào cũng ngon mà không quá ngọt. Đặt tặng đồng nghiệp, ai cũng hỏi mua ở đâu.</p>
-                                </blockquote>
-                                <p class="review-author"><strong>Hoàng Yến</strong><span>Quà tặng văn phòng</span></p>
-                            </div>
-                        </li>
-                        <li class="review-card">
-                            <div class="review-photo">
-                                <img src="../images/Images/feedback2.png" alt="Bánh tart trứng vỏ giòn trong hộp giấy đỏ" width="736" height="981" loading="lazy" decoding="async">
-                            </div>
-                            <div class="review-body">
-                                <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
-                                <blockquote>
-                                    <p>Tart trứng vỏ giòn rụm, nhân mềm thơm bơ. Giao đúng giờ, hộp đóng gói chắc chắn nên bánh vẫn nguyên vẹn.</p>
-                                </blockquote>
-                                <p class="review-author"><strong>Đức Huy</strong><span>Tiệc trà cuối tuần</span></p>
-                            </div>
-                        </li>
-                        <li class="review-card">
-                            <div class="review-photo">
-                                <img class="review-photo--right" src="../images/Images/feedback3.png" alt="Lát bánh chocolate thắp nến cạnh điện thoại hiện lời chúc sinh nhật" width="720" height="974" loading="lazy" decoding="async">
-                            </div>
-                            <div class="review-body">
-                                <span class="review-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
-                                <blockquote>
-                                    <p>Bánh tới đúng lúc để thổi nến lúc nửa đêm, vị chocolate đậm mà vẫn nhẹ nhàng. Cảm ơn Memori đã giúp mình tạo bất ngờ!</p>
-                                </blockquote>
-                                <p class="review-author"><strong>Quốc Bảo</strong><span>Sinh nhật người thương</span></p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
         <!-- VÌ SAO CHỌN MEMORI -->
         <section class="memori-why" aria-labelledby="why-title">
             <div class="wrap">
@@ -445,7 +421,7 @@
                 <!-- Ảnh bánh bên trái, 6 lý do bên phải -->
                 <div class="why-layout">
                     <figure class="why-photo">
-                        <img src="../images/lydochon.png" alt="Hộp bánh kem nhiều hương vị được chuẩn bị cho buổi gặp gỡ" width="736" height="763" loading="lazy" decoding="async">
+                        <img src="../images/Images/Lydochon.png" alt="Tủ kính bày nhiều loại bánh ngọt: bánh chocolate cam, tart kem dâu và bánh su nhân kem" width="736" height="981" loading="lazy" decoding="async">
                         <figcaption>Mỗi lát bánh, một niềm vui</figcaption>
                     </figure>
 
@@ -557,6 +533,85 @@
 
         </section>
 
+        <!-- CAM KẾT CỦA CHÚNG TÔI -->
+        <section class="memori-promises" aria-labelledby="promises-title">
+            <div class="wrap">
+                <div class="section-head center promise-heading" data-reveal-group>
+                    <p class="section-eyebrow">Lời hứa từ Memori</p>
+                    <h2 id="promises-title">Cam kết của chúng tôi</h2>
+                    <span class="section-divider" aria-hidden="true"><i>✧</i></span>
+                    <p class="section-intro">Ba điều Memori luôn giữ trọn trong từng đơn bánh gửi đến bạn.</p>
+                </div>
+
+                <div class="promise-grid">
+                    <article class="promise-card">
+                        <span class="promise-index" aria-hidden="true">01</span>
+                        <div class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 2h4.2l2.6 5.3-3.1 1.8Z"/><path d="M18.5 2h-4.2l-2.6 5.3 3.1 1.8Z"/><circle cx="12" cy="15" r="6.8"/><path fill="#fffdf9" d="m12 11.3 1.1 2.3 2.5.3-1.8 1.7.5 2.5L12 16.9l-2.3 1.2.5-2.5-1.8-1.7 2.5-.3Z"/></svg></div>
+                        <h3>Chất lượng hàng đầu</h3>
+                        <p>Sử dụng nguyên liệu cao cấp và quy trình làm bánh nghiêm ngặt trong từng mẻ.</p>
+                    </article>
+                    <article class="promise-card">
+                        <span class="promise-index" aria-hidden="true">02</span>
+                        <div class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h10.5a1 1 0 0 1 1 1v2h3.2l3.3 4.2V16a1 1 0 0 1-1 1h-.6a3 3 0 0 0-5.8 0H9.4a3 3 0 0 0-5.8 0H3V9h4.5a.75.75 0 0 0 0-1.5H3V6a1 1 0 0 1 1-1Zm11.5 4.5V12h4.6l-2-2.5h-2.6ZM0 10.2h6a.75.75 0 0 1 0 1.5H0Zm1 2.8h4a.75.75 0 0 1 0 1.5H1Z"/><circle cx="6.5" cy="17.5" r="2.2"/><circle cx="17.5" cy="17.5" r="2.2"/></svg></div>
+                        <h3>Giao hàng toàn quốc</h3>
+                        <p>Vận chuyển nhanh chóng, đóng gói an toàn để bánh đến tay bạn vẫn nguyên vẹn.</p>
+                    </article>
+                    <article class="promise-card">
+                        <span class="promise-index" aria-hidden="true">03</span>
+                        <div class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9 9 0 0 0-9 9v4.5A2.5 2.5 0 0 0 5.5 18H7a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5a7 7 0 0 1 14 0h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2v.5a2 2 0 0 1-2 2h-3.3a1.8 1.8 0 1 0 0 1.5H17a3.5 3.5 0 0 0 3.5-3.5v-1.3A2.5 2.5 0 0 0 21 15.5V11a9 9 0 0 0-9-9Z"/></svg></div>
+                        <h3>Hỗ trợ 24/7</h3>
+                        <p>Đội ngũ chăm sóc khách hàng luôn sẵn sàng lắng nghe và hỗ trợ bạn.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ĐỘI NGŨ LÃNH ĐẠO -->
+        <section class="memori-team" aria-labelledby="team-title">
+            <div class="wrap">
+                <div class="section-head center team-heading" data-reveal-group>
+                    <p class="section-eyebrow">Những người làm nên Memori</p>
+                    <h2 id="team-title">Đội ngũ lãnh đạo</h2>
+                    <span class="section-divider" aria-hidden="true"><i>✧</i></span>
+                    <p class="section-intro">Bốn nhà sáng lập, gửi gắm tâm huyết vào từng chiếc bánh của Memori.</p>
+                </div>
+
+                <!-- --x / --y: điểm khuôn mặt trong ảnh; --zoom: phóng to để mặt nằm giữa khung tròn -->
+                <ul class="team-grid">
+                    <li class="team-member">
+                        <div class="team-photo" style="--x: 46%; --y: 46%; --zoom: 1.5">
+                            <img src="../images/Images/founder1.png" alt="Chân dung Nguyễn Như Quỳnh" width="2560" height="1792" loading="lazy" decoding="async">
+                        </div>
+                        <h3>Phạm Quỳnh Nga</h3>
+                        <p>Giám đốc điều hành</p>
+                    </li>
+                    <li class="team-member">
+                        <div class="team-photo" style="--x: 42%; --y: 48%; --zoom: 1.5">
+                            <img src="../images/Images/founder2.png" alt="Chân dung Phạm Kim Ngân" width="2560" height="1706" loading="lazy" decoding="async">
+                        </div>
+                        <h3>Nguyễn Thị Thu Huyền</h3>
+                        <p>Giám đốc nghệ thuật</p>
+                    </li>
+                    <li class="team-member">
+                        <div class="team-photo" style="--x: 53%; --y: 48%; --zoom: 1.3">
+                            <img src="../images/Images/founder3.png" alt="Chân dung Nguyễn Khánh Linh" width="1086" height="1448" loading="lazy" decoding="async">
+                        </div>
+                        <h3>Nguyễn Thị Huyền</h3>
+                        <p>Giám đốc kinh doanh</p>
+                    </li>
+                    <li class="team-member">
+                        <!-- Chưa có ảnh: khung tròn để trống, thay bằng <img> khi có ảnh -->
+                        <div class="team-photo team-photo--empty">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0Z"/></svg>
+                            <span>Ảnh đang cập nhật</span>
+                        </div>
+                        <h3>Phạm Thị Minh Như</h3>
+                        <p>Giám đốc thương mại</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
     </main>
 
     <!-- FOOTER -->
@@ -574,6 +629,7 @@
                     <li><a href="../products/products.html">Sản phẩm</a></li>
                     <li><a href="../cart/cart.html">Giỏ hàng</a></li>
                     <li><a href="../contact/contact.html">Liên hệ</a></li>
+                    <li><a href="../customer/customer.html">Khách hàng</a></li>
                 </ul>
             </div>
             <div class="footer-col">
