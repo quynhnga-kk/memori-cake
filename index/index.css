@@ -237,6 +237,8 @@ nav a.nav-cta:hover {
 .mh-hero {
     --mh-bg: #f0efeedf;
     --mh-red: #8E2227;
+    position: relative;
+    isolation: isolate;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -249,6 +251,8 @@ nav a.nav-cta:hover {
 }
 
 .mh-hero__content {
+    position: relative;
+    z-index: 1;
     max-width: 620px;
 }
 
@@ -329,6 +333,70 @@ nav a.nav-cta:hover {
 .mh-btn--line:hover {
     background: var(--rose);
     color: #fff;
+}
+
+/* ----- Bánh ngọt nhỏ rơi xuống khi mở trang ----- */
+
+.mh-sweets-sprite {
+    position: absolute;
+}
+
+/* Lớp chứa nằm dưới chữ và nút, cắt icon ở mép hero, không chặn chuột */
+.mh-sweets {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Khung ngoài lo việc rơi và mờ dần; icon bên trong lo việc đung đưa.
+   Tách hai chuyển động để mỗi cái chạy một đường cong liền mạch, không bị giật ở giữa chừng. */
+.mh-sweet {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--size);
+    height: var(--size);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation:
+        mh-sweet-fall var(--duration) cubic-bezier(.25, .46, .45, .94) var(--delay) forwards,
+        mh-sweet-fade var(--duration) linear var(--delay) forwards;
+}
+
+.mh-sweet svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: var(--tint);
+    fill: rgba(255, 250, 244, .9);
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 4px 8px rgba(70, 25, 30, .18));
+    animation: mh-sweet-sway var(--sway) ease-in-out var(--delay) infinite alternate both;
+}
+
+/* Rơi nhanh lúc đầu rồi chậm dần đều tới chân hero */
+@keyframes mh-sweet-fall {
+    from { transform: translate3d(0, -80px, 0); }
+    to { transform: translate3d(0, var(--fall), 0); }
+}
+
+/* Hiện dần khi bắt đầu rơi, mờ dần khi sắp chạm chân hero */
+@keyframes mh-sweet-fade {
+    0% { opacity: 0; }
+    12% { opacity: var(--alpha); }
+    75% { opacity: var(--alpha); }
+    100% { opacity: 0; }
+}
+
+/* Đung đưa nhẹ sang hai bên như chiếc lá */
+@keyframes mh-sweet-sway {
+    from { transform: translateX(calc(var(--drift) * -1)) rotate(calc(var(--tilt) * -1)); }
+    to { transform: translateX(var(--drift)) rotate(var(--tilt)); }
 }
 
 .mh-divider {
@@ -697,12 +765,18 @@ nav a.nav-cta:hover {
     background: var(--paper);
 }
 
+/* Lớp nền kem bọc ngoài dải thẻ, như một khung tranh */
 .category-list {
     display: flex;
     gap: 12px;
     height: 420px;
     max-width: 1160px;
     margin-inline: auto;
+    padding: 10px;
+    background: linear-gradient(180deg, #fbf1df, #f5e6cc);
+    border: 1px solid #ecd9b6;
+    border-radius: 22px;
+    box-shadow: 0 22px 44px rgba(122, 42, 61, .14), 0 4px 12px rgba(122, 42, 61, .06);
 }
 
 .category-card {
@@ -1112,6 +1186,242 @@ article.product-card:hover .product-body .btn::after {
     white-space: nowrap;
 }
 
+/* ==================== CAM KẾT CỦA CHÚNG TÔI ==================== */
+
+/* Nền nối tiếp màu be cuối phần dấu ấn, ngả dần sang hồng đất để dẫn xuống chân trang */
+.memori-promises {
+    position: relative;
+    padding: 72px 0 84px;
+    color: var(--content-copy);
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 253, 249, .55), transparent 60%),
+        linear-gradient(180deg, var(--content-wash) 0%, #efdcd4 100%);
+}
+
+/* Vạch vàng mảnh nối hai phần, ngay mép trên */
+.memori-promises::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(320px, 60%);
+    height: 1px;
+    content: "";
+    background: linear-gradient(90deg, transparent, var(--butter), transparent);
+    translate: -50% 0;
+}
+
+.promise-heading {
+    max-width: 720px;
+    margin-bottom: 42px;
+}
+
+.promise-heading h2 {
+    margin-bottom: 12px;
+}
+
+.promise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Cùng kiểu thẻ với phần dấu ấn: nền kem, vạch vàng trên đỉnh, số thứ tự ở góc */
+.promise-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 34px 28px 32px;
+    overflow: hidden;
+    background: linear-gradient(155deg, #fffdf9 0%, #fffaf3 100%);
+    border: 1px solid var(--content-line);
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(49, 22, 29, .07);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.promise-card::before {
+    position: absolute;
+    inset: 0 22px auto;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--butter), transparent);
+    content: "";
+}
+
+.promise-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(185, 154, 107, .65);
+    box-shadow: 0 18px 34px rgba(49, 22, 29, .12);
+}
+
+.promise-index {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    color: var(--content-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+}
+
+.promise-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin: 4px auto 20px;
+    color: var(--rose);
+    background: #f5e7e6;
+    border: 1px solid rgba(122, 42, 61, .09);
+    border-radius: 50%;
+}
+
+.promise-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+/* Màu vòng icon xoay vòng giống phần dấu ấn: đỏ rượu → nâu vàng → xanh lá */
+.promise-card:nth-child(2) .promise-icon {
+    color: #87633d;
+    background: #f4ead9;
+}
+
+.promise-card:nth-child(3) .promise-icon {
+    color: #5b6b54;
+    background: #e9eee4;
+}
+
+.promise-card h3 {
+    margin: 0 0 10px;
+    color: #31161d;
+    font-family: var(--font-display);
+    font-size: clamp(21px, 1.9vw, 25px);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.promise-card p {
+    max-width: 300px;
+    color: #68554e;
+    font-size: 14px;
+    line-height: 1.7;
+    text-wrap: balance;
+}
+
+/* ==================== ĐỘI NGŨ LÃNH ĐẠO ==================== */
+
+/* Nối tiếp màu hồng đất cuối phần cam kết, sáng dần lên trước chân trang */
+.memori-team {
+    position: relative;
+    padding: 72px 0 88px;
+    color: var(--content-copy);
+    text-align: center;
+    background: linear-gradient(180deg, #efdcd4 0%, #f5e8e1 100%);
+}
+
+/* Vạch vàng mảnh nối hai phần, ngay mép trên */
+.memori-team::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(320px, 60%);
+    height: 1px;
+    content: "";
+    background: linear-gradient(90deg, transparent, var(--butter), transparent);
+    translate: -50% 0;
+}
+
+.team-heading {
+    max-width: 720px;
+    margin-bottom: 46px;
+}
+
+.team-heading h2 {
+    margin-bottom: 12px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+    list-style: none;
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+/* Ảnh tròn có viền kem và vòng vàng mảnh; ảnh phóng to quanh khuôn mặt */
+.team-photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(220px, 100%);
+    aspect-ratio: 1;
+    margin-bottom: 22px;
+    overflow: hidden;
+    background: #f5e7e6;
+    border: 5px solid #fffdf9;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(185, 154, 107, .55), 0 16px 32px rgba(49, 22, 29, .14);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--x, 50%) var(--y, 50%);
+    transform: scale(var(--zoom, 1));
+    transform-origin: var(--x, 50%) var(--y, 50%);
+}
+
+.team-member:hover .team-photo {
+    transform: translateY(-5px);
+    box-shadow: 0 0 0 1px rgba(185, 154, 107, .85), 0 22px 40px rgba(49, 22, 29, .2);
+}
+
+/* Thành viên chưa có ảnh: hình người mờ và dòng chú thích */
+.team-photo--empty {
+    align-content: center;
+    gap: 6px;
+    color: rgba(122, 42, 61, .35);
+    background: linear-gradient(160deg, #f8ecea, #f1e1dc);
+}
+
+.team-photo--empty svg {
+    width: 42%;
+    height: auto;
+}
+
+.team-photo--empty span {
+    color: var(--content-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+.team-member h3 {
+    margin-bottom: 6px;
+    color: #31161d;
+    font-family: var(--font-display);
+    font-size: clamp(20px, 1.8vw, 24px);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.team-member p {
+    color: var(--content-muted);
+    font-size: 14px;
+}
+
 /* ==================== KHOẢNH KHẮC CÙNG MEMORI ==================== */
 
 .memori-moments {
@@ -1477,223 +1787,6 @@ article.product-card:hover .product-body .btn::after {
 
 body.moment-lightbox-open { overflow: hidden; }
 
-/* ==================== KHÁCH HÀNG NÓI GÌ VỀ MEMORI ==================== */
-
-/* Nền be ngay sau khối tối của phần khoảnh khắc, nối sang nền be của phần lý do */
-.memori-reviews {
-    padding: 84px 0 88px;
-    color: var(--content-copy);
-    background: var(--content-wash);
-}
-
-.reviews-heading {
-    max-width: 720px;
-    margin-bottom: 48px;
-}
-
-.reviews-heading h2 {
-    margin-bottom: 12px;
-}
-
-/* ----- Bố cục: đánh giá nổi bật | ba thẻ đánh giá ----- */
-
-.review-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: stretch;
-    gap: 28px;
-}
-
-.review-stars {
-    display: block;
-    color: #d6b36d;
-    font-size: 14px;
-    letter-spacing: 3px;
-    line-height: 1;
-}
-
-.review-author strong {
-    display: block;
-    color: var(--berry);
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.review-author span {
-    color: var(--content-muted);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-}
-
-/* ----- Đánh giá nổi bật: lời nhắn đặt trên ảnh khách chụp ----- */
-
-.review-feature {
-    position: relative;
-    min-height: 540px;
-    overflow: hidden;
-    border-radius: 20px;
-    box-shadow: 0 24px 50px rgba(49, 22, 29, .18);
-    isolation: isolate;
-    transition: opacity .7s ease, translate .7s ease;
-}
-
-.review-feature img {
-    position: absolute;
-    z-index: -2;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: scale 1s ease;
-}
-
-/* Lớp tối dần về chân ảnh để chữ trắng luôn dễ đọc */
-.review-feature::after {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    content: "";
-    background: linear-gradient(180deg, rgba(39, 17, 23, 0) 30%, rgba(39, 17, 23, .55) 58%, rgba(39, 17, 23, .92) 100%);
-}
-
-.review-feature:hover img { scale: 1.05; }
-
-.review-rating {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    padding: 8px 16px;
-    color: var(--berry);
-    font-size: 13px;
-    font-weight: 600;
-    background: rgba(255, 253, 249, .9);
-    border-radius: 999px;
-    backdrop-filter: blur(6px);
-}
-
-.review-rating span { color: #d6b36d; }
-
-.review-feature-body {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    padding: 32px;
-}
-
-/* Dấu ngoặc kép lớn màu vàng mở đầu lời nhắn */
-.review-feature-body::before {
-    display: block;
-    height: 44px;
-    margin-bottom: 14px;
-    color: #d6b36d;
-    font-family: var(--font-display);
-    font-size: 84px;
-    line-height: 1;
-    content: "“";
-}
-
-.review-feature blockquote p {
-    margin: 14px 0 20px;
-    color: #fffdf9;
-    font-family: var(--font-display);
-    font-size: clamp(18px, 1.7vw, 22px);
-    font-style: italic;
-    line-height: 1.5;
-    text-wrap: pretty;
-}
-
-.review-feature .review-author strong { color: #fffdf9; font-size: 16px; }
-
-.review-feature .review-author span { color: rgba(255, 253, 249, .7); }
-
-/* ----- Thẻ đánh giá ----- */
-
-.review-list {
-    display: grid;
-    gap: 18px;
-    list-style: none;
-    transition: opacity .7s ease, translate .7s ease;
-}
-
-.review-card {
-    position: relative;
-    display: grid;
-    grid-template-columns: 116px minmax(0, 1fr);
-    align-items: center;
-    gap: 22px;
-    padding: 18px 22px 18px 18px;
-    overflow: hidden;
-    background: var(--content-surface);
-    border: 1px solid var(--content-line);
-    border-radius: 18px;
-    box-shadow: 0 10px 26px rgba(49, 22, 29, .06);
-    transition: translate .35s ease, box-shadow .35s ease, border-color .35s ease;
-}
-
-/* Vạch vàng mảnh bên trái, chạy dài ra khi rê chuột */
-.review-card::before {
-    position: absolute;
-    top: 18px;
-    bottom: 18px;
-    left: 0;
-    width: 3px;
-    content: "";
-    background: var(--butter);
-    border-radius: 0 3px 3px 0;
-    scale: 1 0;
-    transition: scale .45s ease;
-}
-
-.review-card:hover {
-    translate: 0 -4px;
-    border-color: rgba(185, 154, 107, .6);
-    box-shadow: 0 18px 36px rgba(49, 22, 29, .12);
-}
-
-.review-card:hover::before { scale: 1 1; }
-
-.review-photo {
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 14px;
-}
-
-.review-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: scale .7s ease;
-}
-
-/* Ảnh thứ ba: lấy phần lát bánh và lời chúc bên phải khung hình */
-.review-photo img.review-photo--right { object-position: 80% 50%; }
-
-.review-card:hover .review-photo img { scale: 1.08; }
-
-.review-body { position: relative; min-width: 0; }
-
-/* Dấu ngoặc kép mờ ở góc thẻ */
-.review-body::after {
-    position: absolute;
-    top: -14px;
-    right: -4px;
-    color: rgba(122, 42, 61, .1);
-    font-family: var(--font-display);
-    font-size: 64px;
-    line-height: 1;
-    content: "”";
-}
-
-.review-card blockquote p {
-    margin: 10px 0 12px;
-    font-size: 14px;
-    line-height: 1.7;
-    text-wrap: pretty;
-}
-
 /* ==================== VÌ SAO CHỌN MEMORI ==================== */
 
 /* Nền be (nối từ phần khoảnh khắc) nhạt dần về kem (nối sang phần dấu ấn) */
@@ -2025,13 +2118,6 @@ button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
 
     .moment-photo { aspect-ratio: 1 / 1; }
 
-    /* Đánh giá nổi bật thành dải ảnh ngang phía trên, ba thẻ bên dưới */
-    .review-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-
-    .review-feature { min-height: 0; aspect-ratio: 16 / 10; }
-
-    .review-feature img { object-position: 50% 62%; }
-
     .why-layout { gap: 36px; }
 
     /* Cột lý do hẹp lại: xếp 1 cột cho dễ đọc */
@@ -2045,7 +2131,6 @@ button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
 }
 
 @media (max-width: 820px) {
-    .memori-reviews,
     .memori-why { padding: 64px 0 72px; }
 
     .memori-moments { padding-top: 64px; }
@@ -2126,6 +2211,36 @@ button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
     .achievement-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .promise-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 620px;
+        margin-inline: auto;
+        gap: 16px;
+    }
+
+    /* Màn hẹp: icon bên trái, tiêu đề và mô tả xếp chồng bên phải */
+    .promise-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 20px;
+        padding: 24px 26px;
+        text-align: left;
+    }
+
+    .promise-icon {
+        grid-row: span 2;
+        margin: 0;
+    }
+
+    .promise-card h3 { align-self: end; }
+
+    .promise-card p { align-self: start; }
+
+    .promise-card p { max-width: none; }
+
+    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 }
 
@@ -2238,6 +2353,8 @@ button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
 
     .category-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 8px;
+        border-radius: 18px;
     }
 
     .category-card {
@@ -2256,26 +2373,29 @@ button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
         padding: 48px 0 56px;
     }
 
+    .memori-promises { padding: 48px 0 60px; }
+
+    .promise-card { column-gap: 16px; padding: 20px 18px; }
+
+    .promise-icon { width: 56px; height: 56px; }
+
+    .promise-icon svg { width: 28px; height: 28px; }
+
+    .promise-card h3 { font-size: 19px; margin-bottom: 6px; }
+
+    .promise-card p { font-size: 13px; text-wrap: pretty; }
+
+    .memori-team { padding: 48px 0 60px; }
+
+    .team-grid { gap: 28px 14px; }
+
+    .team-photo { width: min(150px, 100%); margin-bottom: 14px; border-width: 4px; }
+
+    .team-member h3 { font-size: 17px; }
+
+    .team-member p { font-size: 12.5px; }
+
     .memori-why { padding: 48px 0 54px; }
-
-    .memori-reviews { padding: 52px 0 56px; }
-
-    .reviews-heading { margin-bottom: 36px; }
-
-    .review-feature { aspect-ratio: 4 / 5; }
-
-    .review-feature-body { padding: 22px; }
-
-    .review-rating { top: 14px; left: 14px; font-size: 12px; }
-
-    .review-card {
-        grid-template-columns: 80px minmax(0, 1fr);
-        align-items: start;
-        gap: 14px;
-        padding: 14px 16px 14px 14px;
-    }
-
-    .review-card blockquote p { font-size: 13.5px; }
 
     .why-heading { margin-bottom: 36px; }
 
@@ -2370,6 +2490,8 @@ button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
     .coupon-card,
     .coupon-copy,
     .achievement-card,
+    .promise-card,
+    .team-photo,
     .moment-polaroid,
     .moment-photo img,
     .moment-zoom,
@@ -2378,13 +2500,11 @@ button:focus-visible { outline: 3px solid var(--butter); outline-offset: 4px; }
     .reason-item::before,
     .reason-icon,
     .why-photo img,
-    .review-feature img,
-    .review-card,
-    .review-card::before,
-    .review-photo img,
     .text-link svg {
         transition: none;
     }
 
     .coupon-card.is-visible { animation: none; }
+
+    .mh-sweets { display: none; }
 }
