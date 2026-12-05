@@ -17,7 +17,7 @@ Memori Cake: a static Vietnamese bakery storefront in plain HTML/CSS/JS. No fram
 - One folder per page, files named after the folder: `cart/cart.{html,css,js}`. Folders holding two pages: `checkout-thanks/` (`checkout.*`, `thanks.*`), `login-register/` (`login.*`, `register.*`). `support/` holds static policy pages with inline styles.
 - `shared-nav.css` (repo root) styles the header dropdown; it is linked **after** each page's own CSS.
 - Images live in `images/Images/` with Vietnamese filenames (spaces + diacritics); reference them relatively, e.g. `../images/Images/Dây chữ 01.jpg`.
-- Every page duplicates the same header (logo → `nav aria-label="Menu chính"` → `details/summary` "Sản phẩm" dropdown (Bánh, Phụ kiện) → Giỏ hàng with `.cart-badge` → Liên hệ → `.nav-cta` Đăng nhập, current page marked `aria-current="page"`). A menu change must be repeated on every page.
+- Every page duplicates the same header (`a.brand` → logo + script wordmark `.brand-name` "Memori Cake" (Google Font *Great Vibes*, styled in `shared-nav.css`), linking to `aboutus/aboutus.html` "Về chúng tôi" → `nav aria-label="Menu chính"` → `details/summary` "Sản phẩm" dropdown (Bánh, Phụ kiện) → Giỏ hàng with `.cart-badge` → Liên hệ → `.nav-cta` Đăng nhập, current page marked `aria-current="page"`). A menu change must be repeated on every page.
 - Each page's CSS defines its own `:root` palette. `index/index.css` uses a wine/cream palette (`--rose: #7A2A3D`); other pages still use the older pink one (`--rose: #bd6b78`). Use the variables of the file being edited; don't unify palettes unless asked.
 
 ## Cross-page data flow (localStorage)
