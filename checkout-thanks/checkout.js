@@ -3,6 +3,7 @@ const GIFT_CARD_FEE = 10000;
 const CART_KEY = "memoriCart";
 const PENDING_COUPON_KEY = "memoriPendingCoupon";
 const SAVED_COUPONS_KEY = "memoriSavedCoupons";
+const LOGIN_FOR_CHECKOUT_URL = "../login-register/login.html?redirect=checkout";
 
 // Danh sách mã giảm giá trên trang chủ — giữ giống hệt bản trong cart/cart.js.
 const COUPONS = {
@@ -13,6 +14,10 @@ const COUPONS = {
     MEMORI15: { type: "percent", value: 15, minOrder: 800000, maxDiscount: 150000 },
     MEMORI100: { type: "amount", value: 100000, minOrder: 1000000 }
 };
+
+// Chặn vào thẳng trang thanh toán: phải đăng nhập và giỏ phải có hàng.
+if (!getAuthSession()) window.location.replace(LOGIN_FOR_CHECKOUT_URL);
+else if (!readCart().length) window.location.replace("../cart/cart.html");
 
 let cart = readCart();
 let checkoutInfo = readCheckoutInfo();
@@ -197,6 +202,30 @@ function setPaymentDisplay() {
     });
 }
 
+// Nhận tại cửa hàng thì không bắt buộc nhập địa chỉ giao hàng.
+function setAddressRequirement() {
+    if (checkoutInfo.delivery !== "pickup") return;
+    const address = document.getElementById("address");
+    address.required = false;
+    address.placeholder = "Nhận tại cửa hàng – không cần nhập địa chỉ";
+    document.querySelector('label[for="address"]').textContent = "Địa chỉ giao hàng (không bắt buộc)";
+}
+
+// Nhận bánh trong hôm nay thì khóa các khung giờ đã qua.
+function updateTimeSlots() {
+    const select = document.getElementById("time");
+    const isToday = dateInput.value === dateInput.min;
+    const hour = new Date().getHours();
+    [...select.options].forEach((option) => {
+        const endHour = parseInt(option.textContent.split("-")[1], 10);
+        option.disabled = isToday && hour >= endHour;
+    });
+    if (select.selectedOptions[0]?.disabled) {
+        const free = [...select.options].find((option) => !option.disabled);
+        select.selectedIndex = free ? free.index : -1;
+    }
+}
+
 function applyCoupon() {
     const input = document.getElementById("coupon-code");
     couponCode = input.value.trim().toUpperCase();
@@ -272,6 +301,7 @@ document.getElementById("coupon-code").addEventListener("keydown", (event) => {
     }
 });
 document.getElementById("confirm-btn").addEventListener("click", confirmOrder);
+document.getElementById("date").addEventListener("change", updateTimeSlots);
 
 document.getElementById("note").value = checkoutInfo.note || "";
 document.getElementById("coupon-code").value = couponCode;
@@ -279,5 +309,7 @@ document.getElementById("coupon-code").value = couponCode;
 const dateInput = document.getElementById("date");
 const today = new Date();
 dateInput.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+updateTimeSlots();
+setAddressRequirement();
 setPaymentDisplay();
 renderCart();

@@ -320,7 +320,8 @@ products.forEach((product, index) => {
             delete found.qty;
         } else {
             cart.push({
-                id: product.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+                // Mỗi size là một dòng riêng trong giỏ nên mã gồm cả tên và size
+                id: (product.name + (size ? ' ' + size : '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
                 name: product.name,
                 detail: size,
                 image: product.image,

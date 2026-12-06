@@ -4,7 +4,7 @@ function formatPrice(num) {
 
     function formatDate(dateStr) {
         if (!dateStr) return "—";
-        const d = new Date(dateStr);
+        const d = new Date(dateStr + "T00:00:00");   // đọc theo giờ máy, tránh lệch ngày do múi giờ
         return d.toLocaleDateString("vi-VN");
     }
 
@@ -19,7 +19,16 @@ function formatPrice(num) {
             return;
         }
 
-        const order = JSON.parse(orderData);
+        let order;
+        try {
+            order = JSON.parse(orderData);
+        } catch (error) {
+            console.error("Không thể đọc đơn hàng:", error);
+        }
+        if (!order || typeof order !== "object") {
+            orderInfoBox.style.display = "none";
+            return;
+        }
         const customer = order.customer || {};
         const cart = order.cart || [];
         const checkoutInfo = order.checkoutInfo || {};
@@ -62,7 +71,7 @@ function formatPrice(num) {
             </div>
             <div class="info-row">
                 <span class="label">Ngày nhận</span>
-                <span class="value">${customer.date || "—"} • ${customer.time || ""}</span>
+                <span class="value">${formatDate(customer.date)} • ${customer.time || ""}</span>
             </div>
             <div class="info-row">
                 <span class="label">Thanh toán</span>
