@@ -193,6 +193,10 @@ products.forEach((product, index) => {
         'strawberry matcha teddy cup': {
             ingredients: 'Bột matcha, bột mì, trứng, kem tươi, dâu tây và sữa',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'cherry bento cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, cherry và cốm trang trí',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
         }
     };
 
