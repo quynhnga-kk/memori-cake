@@ -213,6 +213,10 @@ products.forEach((product, index) => {
         'mini orange chocolate cake': {
             ingredients: 'Bột mì, trứng, cacao, chocolate, cam, sữa và kem tươi',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'mini chocolate couverture chip cake': {
+            ingredients: 'Bột mì, trứng, cacao, chocolate couverture, chocolate chip, sữa và bơ',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
         }
     };
 
