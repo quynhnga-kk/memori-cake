@@ -205,6 +205,10 @@ products.forEach((product, index) => {
         'mew matcha bento cake': {
             ingredients: 'Bột mì, trứng, sữa, bột matcha, kem tươi và đường',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'mini cake manicurista': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, kem tươi và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
         }
     };
 
