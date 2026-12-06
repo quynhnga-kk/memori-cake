@@ -197,6 +197,10 @@ products.forEach((product, index) => {
         'cherry bento cake': {
             ingredients: 'Bột mì, trứng, sữa, kem tươi, cherry và cốm trang trí',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'four-leaf clover bento cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, bơ và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
         }
     };
 
