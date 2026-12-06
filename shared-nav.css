@@ -87,6 +87,41 @@ nav ul.nav-submenu a:focus-visible {
     outline-offset: 2px;
 }
 
+/* ==================== LOGO VÀ CHỮ MEMORI ==================== */
+/* Chữ "Memori Cake" viết tay cạnh logo; cùng màu đỏ rượu trên mọi trang cho nhận diện thống nhất */
+
+.brand {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    color: #7a2a3d;
+    text-decoration: none;
+}
+
+.brand-name {
+    padding: 0 4px 2px 0;
+    font-family: "Great Vibes", "Brush Script MT", cursive;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .01em;
+    white-space: nowrap;
+    text-shadow: 0 1px 0 rgba(255, 253, 249, .8), 0 6px 14px rgba(122, 42, 61, .18);
+    transition: color .25s, text-shadow .25s;
+}
+
+.brand:hover .brand-name {
+    color: #5c1a2b;
+    text-shadow: 0 1px 0 rgba(255, 253, 249, .8), 0 8px 18px rgba(122, 42, 61, .28);
+}
+
+.brand:focus-visible {
+    outline: 3px solid var(--rose, #bd6b78);
+    outline-offset: 4px;
+    border-radius: 999px;
+}
+
 /* ==================== MENU TÀI KHOẢN ==================== */
 /* Thay nút "Đăng nhập" sau khi khách đăng nhập (do shared-auth.js tạo) */
 
@@ -165,8 +200,19 @@ nav ul.nav-account-menu {
     outline-offset: 2px;
 }
 
-/* Màn hẹp: chỉ giữ chữ cái đầu cho gọn thanh menu */
+/* Màn hẹp: chữ Memori Cake nhỏ lại, xếp hai dòng; menu tài khoản chỉ giữ chữ cái đầu cho gọn thanh menu */
 @media (max-width: 560px) {
+    .brand { gap: 8px; }
+
+    /* "Cake" xuống dòng, thụt vào như chữ ký để tên gọn bề ngang */
+    .brand-name {
+        display: grid;
+        font-size: 26px;
+        line-height: .85;
+    }
+
+    .brand-name__sub { padding-left: .9em; }
+
     .nav-account-name {
         display: none;
     }
