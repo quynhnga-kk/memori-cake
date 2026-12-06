@@ -217,6 +217,10 @@ products.forEach((product, index) => {
         'mini chocolate couverture chip cake': {
             ingredients: 'Bột mì, trứng, cacao, chocolate couverture, chocolate chip, sữa và bơ',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'basic peach mousse': {
+            ingredients: 'Đào, kem tươi, sữa, gelatin, đường và cốt bánh',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
         }
     };
 
