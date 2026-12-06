@@ -312,7 +312,8 @@ function refreshBadge() { $("cartBadge").textContent = cartCount(); }
 function addToCart() {
     const o = currentOpt();
     const err = $("adError");
-    if (o.digits && state.digits.length !== (o.digitLimit || 3)) {
+    // Nến số (digitLimit) phải chọn đủ số chữ số; bóng số chọn 1 đến 3 chữ số.
+    if (o.digits && (o.digitLimit ? state.digits.length !== o.digitLimit : !state.digits.length)) {
         err.textContent = o.digitLimit === 2
             ? "Vui lòng chọn đúng 2 chữ số cho nến số."
             : "Vui lòng chọn số trước khi thêm vào giỏ.";
@@ -322,6 +323,7 @@ function addToCart() {
     err.hidden = true;
 
     const num = o.digits ? state.digits.join("") : "";
+    const numLabel = pid === "bong-so" ? "Số bóng" : "Số nến";
     const key = `${pid}:${o.id}${num ? ":" + num : ""}`;
     const cart = readCart();
     const found = cart.find(i => i.key === key);
@@ -330,8 +332,8 @@ function addToCart() {
         key,
         id: key,
         name: product.name,
-        detail: o.name + (num ? ` – Số nến: ${num}` : ""),
-        note: num ? `Số nến: ${num}` : "",
+        detail: o.name + (num ? ` – ${numLabel}: ${num}` : ""),
+        note: num ? `${numLabel}: ${num}` : "",
         image: IMG + o.img,
         price: unitPrice(),
         quantity: state.qty

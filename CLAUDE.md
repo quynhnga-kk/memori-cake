@@ -26,7 +26,7 @@ There is no backend. Pages pass state through localStorage, and helper functions
 
 | Key | Shape | Written by | Read by |
 |---|---|---|---|
-| `memoriCart` | `[{ id, name, detail, image, price: number, quantity }]` | products, product-detail | cart, contact (badge), checkout |
+| `memoriCart` | `[{ id, name, detail, image, price: number, quantity }]` | products, product-detail, accessories, accessories-detail | cart, checkout, and the header badge on pages that have one |
 | `memoriProduct` | product clicked for "Xem chi tiết" (`price` is a string) | index, products | product-detail |
 | `memoriCheckout` | `{ note, giftCard, giftCardFee, giftCardMessage, delivery, couponCode, shippingFee, discount }` (amounts after the coupon; gift card adds 10.000đ to the total, not to the coupon minimum) | cart | checkout |
 | `memoriLastOrder` | `{ customer, cart, payment, checkoutInfo: { …, couponCode, shippingFee, discountAmount } }` | checkout | thanks |
@@ -34,13 +34,16 @@ There is no backend. Pages pass state through localStorage, and helper functions
 | `memoriSavedCoupons` | array of coupon codes copied on the home page ("coupon wallet") | index, cart | cart (lists them as radio options, eligible codes first, biggest saving first); checkout removes the code used in the order |
 | `memoriPendingCoupon` | the one code selected for the order in the cart (only valid codes) | cart | cart (preselects it); removed after an order |
 | `memoriReviews` | `[{ id, name, email, type, rating: number, content, photo: data URL or null, createdAt }]` reviews sent from the form on the customer page (photo resized to 900px JPEG; the sender can delete their own) | customer | customer (appended to the end of the review slider, newest last; counted in the star filter) |
+| `memoriUserCarts` | `{ userId: cart }`: each account's cart, stashed when the account leaves (logout, or the session found missing on page load) | shared-auth.js | shared-auth.js (merged into `memoriCart` on login: same id + detail → quantities summed, capped at `AUTH_MAX_QTY` 99) |
+| `memoriCartOwner` | user id that owns the current `memoriCart` (absent = guest cart) | shared-auth.js | shared-auth.js (`syncAuthCartOwner()` on every page load) |
 
 Gotchas:
-- `accessories-detail.js` writes to a **different key, `"cart"`**, with a different item shape (`{ key, id, name, variant, price, qty, img }`), so accessories never reach the cart page. Reconcile with `memoriCart` if touching that flow.
+- Accessories also write `memoriCart` (items carry an extra `key`). `accessories-detail.js` uses `${productId}:${optionId}[:digits]` as the id; the listing (`accessories.js`) adds the card as-is with the card's `data-id`, except `bong-so` / `nen-so`, which go to the detail page because their price depends on the chosen digits.
 - Older data may use `qty` instead of `quantity`: read `item.quantity ?? item.qty`, always write `quantity`.
 - Product ids are the name without diacritics, kebab-cased (`createProductId`). Cake product data lives in the HTML cards of `products/products.html` (JS reads the DOM); accessory data lives in JS objects in `accessories-detail.js`, selected by `?id=…&opt=…`. `product-detail` reads `?id=` plus `memoriProduct`.
 - Prices in the cart are numbers, displayed via `toLocaleString("vi-VN")` as `250.000đ`.
 - Wrap every localStorage read in `try/catch` and validate the type (`Array.isArray`).
+- Checkout needs login: the cart button sends guests to `login-register/login.html?redirect=checkout` (`REDIRECT_URLS` in login.js whitelists targets), and `checkout.js` redirects to login when there is no session, or back to the cart when it is empty. On `cart.html` and `checkout.html`, `shared-auth.js` is loaded **before** the page script for this reason. Adding to the cart never needs login.
 - Coupons: the six codes shown on the home page are defined in `COUPONS` + `getCouponResult()`, copied identically in `cart/cart.js` and `checkout-thanks/checkout.js`. Adding or changing a code means editing the home-page ticket (`index/index.html`) and both copies.
 
 ## Conventions

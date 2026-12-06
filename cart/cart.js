@@ -1,7 +1,9 @@
 const DELIVERY_FEE = 30000;
 const GIFT_CARD_FEE = 10000;
+const MAX_QTY = 99;   // giống giới hạn ô số lượng ở trang chi tiết
 const PENDING_COUPON_KEY = "memoriPendingCoupon";
 const SAVED_COUPONS_KEY = "memoriSavedCoupons";
+const LOGIN_FOR_CHECKOUT_URL = "../login-register/login.html?redirect=checkout";
 
 // Danh sách mã giảm giá trên trang chủ — giữ giống hệt bản trong checkout-thanks/checkout.js.
 const COUPONS = {
@@ -248,7 +250,7 @@ function changeQty(id, delta) {
     const cart = getCart();
     const item = cart.find((product) => String(product.id) === String(id));
     if (!item) return;
-    item.quantity = Math.max(1, Number(item.quantity) + delta);
+    item.quantity = Math.min(MAX_QTY, Math.max(1, Number(item.quantity) + delta));
     saveCart(cart);
     renderCart();
 }
@@ -296,7 +298,8 @@ function goToCheckout() {
         shippingFee: summary.shippingFee,
         discount: summary.discount
     }));
-    window.location.href = "../checkout-thanks/checkout.html";
+    // Chưa đăng nhập thì đăng nhập trước, xong sẽ quay lại trang thanh toán (giỏ được giữ nguyên).
+    window.location.href = getAuthSession() ? "../checkout-thanks/checkout.html" : LOGIN_FOR_CHECKOUT_URL;
 }
 
 document.getElementById("cart-items").addEventListener("click", (event) => {
