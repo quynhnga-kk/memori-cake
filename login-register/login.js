@@ -4,9 +4,12 @@
 
 // Hằng số
 const HOME_URL = "../index/index.html";
+// Trang được phép quay về sau khi đăng nhập (?redirect=...); chỉ nhận tên trong danh sách này.
+const REDIRECT_URLS = { checkout: "../checkout-thanks/checkout.html" };
 const MIN_PASSWORD_LENGTH = 8;
 const HASH_ITERATIONS = 100000;
 const REDIRECT_DELAY = 900;
+const CAPTCHA_LENGTH = 4;
 const NAME_PATTERN = /^\p{L}[\p{L}\s.'-]*\p{L}$/u;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -18,11 +21,16 @@ const socials = '<div class="social-section"><p>hoặc sử dụng tài khoản 
 
 card.innerHTML = `
 <section class="form-panel login-panel" aria-labelledby="login-title"><p class="eyebrow">Memori Cake</p><h1 id="login-title" tabindex="-1">Đăng nhập</h1><form data-form="login" novalidate><input name="email" type="email" placeholder="example@email.com" aria-label="Email" autocomplete="email" required>${password("login-password", "password", "Nhập mật khẩu", "current-password")}<div class="options"><label><input type="checkbox" name="remember"> Ghi nhớ đăng nhập</label><button type="button" class="forgot">Quên mật khẩu?</button></div><button class="primary" type="submit">Đăng nhập</button></form><p class="status" role="status"></p><p class="switch-line">Chưa có tài khoản? <a href="register.html" data-mode="register">Đăng ký ngay</a></p>${socials}</section>
+<section class="form-panel forgot-panel" aria-labelledby="forgot-title"><h1 id="forgot-title" tabindex="-1">Quên mật khẩu</h1><p class="forgot-intro">Nhập email đã đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu cho bạn.</p><form data-form="forgot" novalidate><input name="email" type="email" placeholder="example@email.com" aria-label="Email" autocomplete="email" required><div class="captcha-row"><span class="captcha-code" data-captcha aria-label="Mã xác nhận"></span><button type="button" class="captcha-refresh" aria-label="Đổi mã khác"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg></button></div><input name="captcha" inputmode="numeric" maxlength="4" placeholder="Nhập mã hiển thị ở trên" aria-label="Nhập mã xác nhận" autocomplete="off" required><button class="primary" type="submit">Gửi Yêu Cầu</button></form><p class="status" role="status"></p><button type="button" class="back-login" data-back-login><span aria-hidden="true">←</span> Quay lại đăng nhập</button></section>
 <section class="form-panel register-panel" aria-labelledby="register-title"><p class="eyebrow">Memori Cake</p><h1 id="register-title" tabindex="-1">Đăng ký</h1><form data-form="register" novalidate><input name="name" placeholder="Nhập họ và tên" aria-label="Họ và tên" autocomplete="name" required><input name="email" type="email" placeholder="example@email.com" aria-label="Email" autocomplete="email" required>${password("register-password", "password", "Tạo mật khẩu (ít nhất 8 ký tự)", "new-password")}${password("register-confirm", "confirm", "Nhập lại mật khẩu", "new-password")}<button class="primary" type="submit">Đăng ký</button></form><p class="status" role="status"></p><p class="switch-line">Đã có tài khoản? <a href="login.html" data-mode="login">Đăng nhập</a></p>${socials}</section>
 <aside class="promo"><div class="promo-content promo-login"><p class="eyebrow">Ngọt ngào từng khoảnh khắc</p><h2>Bắt đầu cùng <span>Memori Cake</span></h2><p>Nếu bạn chưa có tài khoản,<br>đăng ký ngay cùng chúng mình.</p><a class="switch" href="register.html" data-mode="register">Đăng ký</a></div><div class="promo-content promo-register"><p class="eyebrow">Ngọt ngào từng khoảnh khắc</p><h2>Chào mừng <span>đến với </span><span>Memori Cake</span></h2><p>Bạn đã có tài khoản?<br>Đăng nhập để tiếp tục nhé.</p><a class="switch" href="login.html" data-mode="login">Đăng nhập</a></div></aside>`;
 
 const loginForm = card.querySelector('[data-form="login"]');
 const registerForm = card.querySelector('[data-form="register"]');
+const forgotForm = card.querySelector('[data-form="forgot"]');
+
+// Trạng thái: mã xác nhận đang hiện ở khung quên mật khẩu
+let captchaCode = "";
 
 // ----- Định dạng và kiểm tra dữ liệu -----
 
@@ -90,9 +98,16 @@ function createUserId() {
     return `user-${Date.now().toString(36)}-${createSalt().slice(0, 8)}`;
 }
 
+// Trang cần quay về sau khi đăng nhập: lấy từ ?redirect=..., không có thì về trang chủ.
+function getRedirectUrl() {
+    return REDIRECT_URLS[new URLSearchParams(location.search).get("redirect")] || HOME_URL;
+}
+
 // ----- Hiển thị trạng thái -----
 
 function setMode(register, focus = false) {
+    card.classList.remove("is-forgot");
+    card.querySelector(".forgot-panel").inert = true;
     card.classList.toggle("is-register", register);
     document.title = `${register ? "Đăng ký" : "Đăng nhập"} | Memori Cake`;
     card.querySelector(".login-panel").inert = register;
@@ -106,7 +121,7 @@ function setMode(register, focus = false) {
 // chặn pushState, khi đó chỉ đổi panel và giữ nguyên địa chỉ.
 function switchMode(register) {
     try {
-        history.pushState({}, "", register ? "register.html" : "login.html");
+        history.pushState({}, "", (register ? "register.html" : "login.html") + location.search);
     } catch (error) {
         console.warn("Không đổi được địa chỉ trang:", error.message);
     }
@@ -145,9 +160,33 @@ function showCurrentSession() {
 
     const status = showStatus(loginForm, `Bạn đang đăng nhập bằng ${session.email}. `);
     const homeLink = document.createElement("a");
-    homeLink.href = HOME_URL;
-    homeLink.textContent = "Về trang chủ";
+    homeLink.href = getRedirectUrl();
+    homeLink.textContent = getRedirectUrl() === HOME_URL ? "Về trang chủ" : "Tiếp tục thanh toán";
     status.append(homeLink);
+}
+
+// ----- Quên mật khẩu -----
+
+// Mã xác nhận 4 số hiện trên khung; bấm nút xoay vòng để đổi mã khác.
+function refreshCaptcha() {
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(CAPTCHA_LENGTH)), (n) => n % 10).join("");
+    captchaCode = code;
+    forgotForm.querySelector("[data-captcha]").textContent = code;
+    forgotForm.elements.captcha.value = "";
+}
+
+// Hiện/ẩn khung quên mật khẩu ở chỗ khung đăng nhập.
+function showForgot(show) {
+    card.classList.toggle("is-forgot", show);
+    card.querySelector(".login-panel").inert = show;
+    card.querySelector(".forgot-panel").inert = !show;
+    document.title = `${show ? "Quên mật khẩu" : "Đăng nhập"} | Memori Cake`;
+    if (show) {
+        clearErrors(forgotForm);
+        forgotForm.elements.email.value = loginForm.elements.email.value;
+        refreshCaptcha();
+    }
+    card.querySelector(show ? "#forgot-title" : "#login-title").focus({ preventScroll: true });
 }
 
 // ----- Hành động -----
@@ -226,13 +265,37 @@ async function loginUser(event) {
         }
 
         saveAuthSession(user, loginForm.elements.remember.checked);
-        showStatus(loginForm, `Đăng nhập thành công! Chào ${user.name}, đang chuyển về trang chủ…`, "success");
-        setTimeout(() => location.assign(HOME_URL), REDIRECT_DELAY);
+        mergeAuthCartForUser(user.id);
+        const redirectUrl = getRedirectUrl();
+        const nextPage = redirectUrl === HOME_URL ? "trang chủ" : "trang thanh toán";
+        showStatus(loginForm, `Đăng nhập thành công! Chào ${user.name}, đang chuyển về ${nextPage}…`, "success");
+        setTimeout(() => location.assign(redirectUrl), REDIRECT_DELAY);
     } catch (error) {
         console.error("Không thể đăng nhập:", error);
         setBusy(loginForm, false);
         showStatus(loginForm, "Không thể đăng nhập trên trình duyệt này. Vui lòng thử lại.", "error");
     }
+}
+
+// Gửi yêu cầu đặt lại mật khẩu: kiểm tra email và mã xác nhận.
+// Web chưa có máy chủ gửi thư nên chỉ báo đã nhận yêu cầu (không tiết lộ email có tài khoản hay không).
+function requestPasswordReset(event) {
+    event.preventDefault();
+    clearErrors(forgotForm);
+
+    const email = normalizeEmail(forgotForm.elements.email.value);
+    const captcha = forgotForm.elements.captcha.value.trim();
+    if (!email) return showFieldError(forgotForm, { field: "email", message: "Vui lòng nhập email đã đăng ký." });
+    if (!EMAIL_PATTERN.test(email)) return showFieldError(forgotForm, { field: "email", message: "Email chưa đúng định dạng." });
+    if (!captcha) return showFieldError(forgotForm, { field: "captcha", message: "Vui lòng nhập mã xác nhận." });
+    if (captcha !== captchaCode) {
+        refreshCaptcha();
+        return showFieldError(forgotForm, { field: "captcha", message: "Mã xác nhận không đúng, vui lòng nhập mã mới." });
+    }
+
+    forgotForm.reset();
+    refreshCaptcha();
+    showStatus(forgotForm, `Đã nhận yêu cầu. Nếu ${email} đã đăng ký, liên kết đặt lại mật khẩu sẽ được gửi tới hộp thư của bạn.`, "success");
 }
 
 function togglePassword(button) {
@@ -255,14 +318,16 @@ card.querySelectorAll(".toggle-password").forEach((button) => button.addEventLis
 
 registerForm.addEventListener("submit", registerUser);
 loginForm.addEventListener("submit", loginUser);
+forgotForm.addEventListener("submit", requestPasswordReset);
+card.querySelector(".forgot").addEventListener("click", () => showForgot(true));
+card.querySelector("[data-back-login]").addEventListener("click", () => showForgot(false));
+forgotForm.querySelector(".captcha-refresh").addEventListener("click", refreshCaptcha);
 // Sửa ô đang báo lỗi thì bỏ viền lỗi của ô đó.
 card.addEventListener("input", (event) => event.target.removeAttribute("aria-invalid"));
 
-// Đăng nhập mạng xã hội và khôi phục mật khẩu chưa có máy chủ hỗ trợ.
-card.querySelectorAll(".social, .forgot").forEach((button) => button.addEventListener("click", () => {
-    showStatus(button, button.classList.contains("forgot")
-        ? "Chức năng khôi phục mật khẩu chưa được kết nối. Vui lòng liên hệ cửa hàng để được hỗ trợ."
-        : "Đăng nhập mạng xã hội chưa được kết nối. Vui lòng thử lại sau.");
+// Đăng nhập mạng xã hội chưa có máy chủ hỗ trợ.
+card.querySelectorAll(".social").forEach((button) => button.addEventListener("click", () => {
+    showStatus(button, "Đăng nhập mạng xã hội chưa được kết nối. Vui lòng thử lại sau.");
 }));
 
 // Khởi chạy

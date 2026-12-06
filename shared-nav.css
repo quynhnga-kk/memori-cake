@@ -201,6 +201,26 @@ nav ul.nav-account-menu {
 }
 
 /* Màn hẹp: chữ Memori Cake nhỏ lại, xếp hai dòng; menu tài khoản chỉ giữ chữ cái đầu cho gọn thanh menu */
+/* ==================== MẠNG XÃ HỘI Ở FOOTER ==================== */
+
+/* Biểu tượng tròn Facebook / Instagram / TikTok; viền và màu hover lấy theo .social a của từng trang */
+.social .social-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.social .social-icon:hover { transform: translateY(-2px); }
+
+.social .social-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
 @media (max-width: 560px) {
     .brand { gap: 8px; }
 

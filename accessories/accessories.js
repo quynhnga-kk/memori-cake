@@ -17,7 +17,42 @@ const grid  = $("grid");
 const cards = [...grid.querySelectorAll(".product-card")];
 cards.forEach((c, i) => c.dataset.order = i);   // nhớ thứ tự gốc (Nổi bật nhất)
 
-const state = { cats: new Set(), price: "all", q: "", sort: "featured", page: 1, cart: 0 };
+const state = { cats: new Set(), price: "all", q: "", sort: "featured", page: 1 };
+
+/* ----- Giỏ hàng: dùng chung key memoriCart với trang chi tiết phụ kiện và trang giỏ hàng ----- */
+const NEED_DIGITS = ["bong-so", "nen-so"];   // phải chọn số ở trang chi tiết mới tính được giá
+
+function readCart() {
+    try {
+        const cart = JSON.parse(localStorage.getItem("memoriCart") || "[]");
+        return Array.isArray(cart) ? cart : [];
+    } catch (error) {
+        console.error("Không thể đọc giỏ hàng:", error);
+        return [];
+    }
+}
+
+function cartCount() { return readCart().reduce((s, i) => s + Number(i.quantity ?? i.qty ?? 0), 0); }
+function refreshBadge() { $("cartBadge").textContent = cartCount(); }
+
+// Thêm 1 phụ kiện theo thông tin trên card (giá mặc định thấp nhất của sản phẩm).
+function addCardToCart(card) {
+    const id = card.dataset.id;
+    const cart = readCart();
+    const found = cart.find(i => i.id === id);
+    if (found) found.quantity = Number(found.quantity ?? found.qty ?? 0) + 1;
+    else cart.push({
+        key: id,
+        id,
+        name: card.querySelector("h3").textContent.trim(),
+        detail: card.querySelector(".cat-tag").textContent.trim(),
+        image: card.querySelector(".img-placeholder img").getAttribute("src"),
+        price: +card.dataset.price,
+        quantity: 1
+    });
+    localStorage.setItem("memoriCart", JSON.stringify(cart));
+    refreshBadge();
+}
 
 /* ----- Sidebar danh mục + chip (đếm số lượng từ card trong HTML) ----- */
 function buildFilters() {
@@ -130,9 +165,10 @@ document.addEventListener("click", e => {
 
     const add = e.target.closest(".btn-add-cart");
     if (add) {
-        state.cart++;
-        $("cartBadge").textContent = state.cart;
-        toast("Đã thêm “" + add.closest(".product-card").querySelector("h3").textContent + "” vào giỏ");
+        const card = add.closest(".product-card");
+        if (NEED_DIGITS.includes(card.dataset.id)) return location.assign(card.querySelector(".btn-detail").href);
+        addCardToCart(card);
+        toast("Đã thêm “" + card.querySelector("h3").textContent + "” vào giỏ");
     }
 });
 
@@ -143,3 +179,4 @@ $("sort").addEventListener("change", e => { state.sort = e.target.value; state.p
 
 buildFilters();
 render();
+refreshBadge();
