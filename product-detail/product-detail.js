@@ -209,6 +209,10 @@ products.forEach((product, index) => {
         'mini cake manicurista': {
             ingredients: 'Bột mì, trứng, sữa, bơ, kem tươi và đường',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'mini orange chocolate cake': {
+            ingredients: 'Bột mì, trứng, cacao, chocolate, cam, sữa và kem tươi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
         }
     };
 
