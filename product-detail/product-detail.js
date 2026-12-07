@@ -277,6 +277,10 @@ products.forEach((product, index) => {
         'strawberry cake': {
             ingredients: 'Bột mì, trứng, sữa, kem tươi, dâu tây và đường',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'strawberry chocolate heart cake': {
+            ingredients: 'Bột mì, trứng, cacao, chocolate, kem tươi, dâu tây và sữa',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
         }
     };
 
