@@ -261,6 +261,10 @@ products.forEach((product, index) => {
         'mew cute macaroon': {
             ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường, kem tươi và mâm xôi',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'blueberry mousse purple': {
+            ingredients: 'Việt quất, kem tươi, phô mai kem, sữa, gelatin và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
         }
     };
 
