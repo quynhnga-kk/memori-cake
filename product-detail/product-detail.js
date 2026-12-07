@@ -277,6 +277,98 @@ products.forEach((product, index) => {
         'strawberry chocolate heart cake': {
             ingredients: 'Bột mì, trứng, cacao, chocolate, kem tươi, dâu tây và sữa',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'assorted puff egg tarts': {
+            ingredients: 'Bột mì, bơ, trứng, sữa, kem trứng và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong ngày.'
+        },
+        'blue blossom bento cake': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, kem tươi và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'blush cherry tier bento': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, cherry và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'botanical slice mousse': {
+            ingredients: 'Kem tươi, sữa, gelatin, cốt bánh, trái cây và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'buttercream lily cake': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, kem bơ và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'citrus & chocolate cheesecake': {
+            ingredients: 'Phô mai kem, chocolate, kem tươi, trứng, cam chanh và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2–3 ngày.'
+        },
+        'crimson fig cheesecake': {
+            ingredients: 'Phô mai kem, kem tươi, trứng, quả sung và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2–3 ngày.'
+        },
+        'cute critters bento cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, bơ và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'cutout strawberry bunny birthday cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, dâu tây và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'floral whisper wedding cake': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, kem bơ và trang trí thực phẩm',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'four seasons donut box': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, men nở, đường và các loại nhân',
+            storage: 'Bảo quản kín nơi khô mát, dùng ngon nhất trong ngày.'
+        },
+        'lemon & thyme cheesecake': {
+            ingredients: 'Phô mai kem, kem tươi, trứng, chanh vàng, lá thyme và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2–3 ngày.'
+        },
+        'little bear grape tart': {
+            ingredients: 'Bột mì, bơ, trứng, kem custard và nho tươi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong ngày.'
+        },
+        'mâm bánh cưới truyền thống': {
+            ingredients: 'Bột nếp, đậu xanh, dừa, mè và đường',
+            storage: 'Bảo quản kín nơi thoáng mát, dùng theo hạn ghi trên hộp.'
+        },
+        'pink mushroom forest cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, chocolate và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'pistachio berry cheesecake': {
+            ingredients: 'Phô mai kem, kem tươi, trứng, hạt pistachio, quả mọng và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2–3 ngày.'
+        },
+        'red berry meadow tart': {
+            ingredients: 'Bột mì, bơ, trứng, kem custard và các loại quả mọng',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong ngày.'
+        },
+        'set bánh trung thu mix vị 2026': {
+            ingredients: 'Bột bánh nướng, hạt sen, đậu xanh, trứng muối và nhân theo từng vị',
+            storage: 'Bảo quản nơi khô ráo, thoáng mát; dùng theo hạn ghi trên hộp.'
+        },
+        'shin-chan squad macarons': {
+            ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường và nhân kem',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'soft bloom birthday cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, bơ và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'sprinkle star donuts': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, men nở, đường và cốm trang trí',
+            storage: 'Bảo quản kín nơi khô mát, dùng ngon nhất trong ngày.'
+        },
+        'starry butter bears cookies': {
+            ingredients: 'Bột mì, bơ, trứng, đường, vanilla và chocolate trang trí',
+            storage: 'Bảo quản kín nơi khô ráo, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'tropical mango custard tart': {
+            ingredients: 'Bột mì, bơ, trứng, kem custard và xoài tươi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong ngày.'
         }
     };
 
