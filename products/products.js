@@ -237,6 +237,7 @@ document.querySelectorAll(".product-card").forEach((card) => {
         const product = {
             name: card.querySelector("h3")?.textContent.trim() || "",
             category: card.querySelector("h3")?.dataset.category || "",
+            hasSize: card.querySelector("h3")?.dataset.hasSize !== "false",
             image: img?.getAttribute("src") || "",
             desc: card.querySelector(".desc")?.textContent.replace(/[“”"]/g, "").trim() || "",
             price: card.querySelector(".price-current")?.textContent.trim() || "0đ",
