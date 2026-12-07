@@ -34,10 +34,6 @@ products.forEach((product, index) => {
     // ---- Thông tin thêm cho từng bánh (tùy chọn) ----
     // Khóa = tên bánh viết thường. Bánh nào không có sẽ dùng thông tin mặc định.
     var EXTRA = {
-        'strawberry cloud': {
-            ingredients: 'Bột mì, trứng gà, sữa tươi, kem tươi, dâu tây Đà Lạt, đường',
-            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
-        },
         'chocolate dream': {
             ingredients: 'Chocolate Bỉ, bột mì, trứng gà, bơ, kem tươi, cacao',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 3 ngày.'
