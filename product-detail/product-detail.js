@@ -249,6 +249,10 @@ products.forEach((product, index) => {
         'chocolate and strawberry cookies': {
             ingredients: 'Bột mì, bơ, trứng, chocolate, dâu tây, đường và sữa',
             storage: 'Bảo quản kín nơi khô mát, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'christmas macaroon cookies': {
+            ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường và nhân kem trang trí',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 3–5 ngày.'
         }
     };
 
