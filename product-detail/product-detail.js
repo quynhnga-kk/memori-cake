@@ -329,6 +329,7 @@ products.forEach((product, index) => {
                 '<div class="detail-info">' +
                     '<h1>' + product.name + '</h1>' +
                     '<div class="rating">' + product.stars + ' <span>(' + product.reviews + ' đánh giá)</span></div>' +
+                (product.sales ? '<p class="sales-count detail-sales">Đã bán ' + product.sales + '</p>' : '') +
                     '<div class="price-box">' +
                         '<span class="price-current detail-price">' + toMoney(price * 1) + '</span>' +
                         (old ? '<span class="price-old">' + toMoney(old) + '</span>' : '') +

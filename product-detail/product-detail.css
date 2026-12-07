@@ -28,6 +28,7 @@
     margin-bottom: 8px;
 }
 .detail-info .rating { font-size: 15px; }
+.detail-sales { color: var(--muted); font-size: 13px; margin: -4px 0 18px; }
 .detail-price { font-size: 30px; }
 .detail-desc { color: var(--muted); margin-bottom: 22px; }
 
