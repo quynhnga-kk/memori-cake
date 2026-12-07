@@ -237,6 +237,10 @@ products.forEach((product, index) => {
         'bánh trung thu hoa sen 2026': {
             ingredients: 'Bột bánh, trứng, dầu thực vật, đường và nhân bánh theo phiên bản',
             storage: 'Bảo quản nơi khô ráo, thoáng mát; dùng theo hạn ghi trên hộp.'
+        },
+        'bánh trung thu matcha': {
+            ingredients: 'Bột matcha, bột bánh, đường, dầu thực vật và nhân bánh theo phiên bản',
+            storage: 'Bảo quản nơi khô ráo, thoáng mát; dùng theo hạn ghi trên hộp.'
         }
     };
 
