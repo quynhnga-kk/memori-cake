@@ -253,6 +253,10 @@ products.forEach((product, index) => {
         'christmas macaroon cookies': {
             ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường và nhân kem trang trí',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'cookies mix match': {
+            ingredients: 'Bột mì, bơ, trứng, chocolate, trái cây, cacao và các loại hạt',
+            storage: 'Bảo quản kín nơi khô mát, dùng ngon nhất trong 3–5 ngày.'
         }
     };
 
