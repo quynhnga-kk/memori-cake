@@ -265,6 +265,10 @@ products.forEach((product, index) => {
         'blueberry mousse purple': {
             ingredients: 'Việt quất, kem tươi, phô mai kem, sữa, gelatin và đế bánh quy',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'cream strawberry three layers': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, dâu tây và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
         }
     };
 
