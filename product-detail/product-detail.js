@@ -245,6 +245,10 @@ products.forEach((product, index) => {
         'bánh xu xê wedding': {
             ingredients: 'Bột năng, đậu xanh, đường, dừa và mè rang',
             storage: 'Bảo quản kín nơi thoáng mát, dùng ngon nhất trong ngày.'
+        },
+        'chocolate and strawberry cookies': {
+            ingredients: 'Bột mì, bơ, trứng, chocolate, dâu tây, đường và sữa',
+            storage: 'Bảo quản kín nơi khô mát, dùng ngon nhất trong 3–5 ngày.'
         }
     };
 
@@ -262,7 +266,7 @@ products.forEach((product, index) => {
     var baseOld = toNumber(product.oldPrice);
 
     // Chỉ bánh từ 100.000đ trở lên mới có chọn size (mini/cupcake/tart thì không)
-    var hasSize = basePrice >= 100000;
+    var hasSize = basePrice >= 100000 && product.category !== 'cookies' && product.category !== 'wedding';
     var SIZES = [
         { label: 'Mini (10cm)', rate: 0.5 },
         { label: 'Size S (16cm)', rate: 1 },
