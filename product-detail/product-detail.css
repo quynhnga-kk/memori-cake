@@ -28,6 +28,8 @@
     margin-bottom: 8px;
 }
 .detail-info .rating { font-size: 15px; }
+.detail-info .rating .half-star { display: inline-block; position: relative; color: #d7d0c4; }
+.detail-info .rating .half-star::before { content: "★"; position: absolute; top: 0; left: 0; width: 50%; overflow: hidden; color: #d99a2b; }
 .detail-sales { color: var(--muted); font-size: 13px; margin: -4px 0 18px; }
 .detail-price { font-size: 30px; }
 .detail-desc { color: var(--muted); margin-bottom: 22px; }

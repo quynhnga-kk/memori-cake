@@ -289,6 +289,11 @@ products.forEach((product, index) => {
     // ---- Xử lý giá & kích thước ----
     function toNumber(str) { return parseInt(String(str).replace(/\D/g, ''), 10) || 0; }
     function toMoney(n) { return n.toLocaleString('vi-VN') + 'đ'; }
+    function formatStars(stars) {
+        return stars === '4.5'
+            ? '★★★★<span class="half-star" aria-label="Nửa sao">★</span>'
+            : stars;
+    }
 
     var basePrice = toNumber(product.price);
     var baseOld = toNumber(product.oldPrice);
@@ -328,7 +333,7 @@ products.forEach((product, index) => {
                 '</div>' +
                 '<div class="detail-info">' +
                     '<h1>' + product.name + '</h1>' +
-                    '<div class="rating">' + product.stars + ' <span>(' + product.reviews + ' đánh giá)</span></div>' +
+                    '<div class="rating">' + formatStars(product.stars) + ' <span>(' + product.reviews + ' đánh giá)</span></div>' +
                 (product.sales ? '<p class="sales-count detail-sales">Đã bán ' + product.sales + '</p>' : '') +
                     '<div class="price-box">' +
                         '<span class="price-current detail-price">' + toMoney(price * 1) + '</span>' +
