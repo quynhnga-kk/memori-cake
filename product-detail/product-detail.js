@@ -34,10 +34,6 @@ products.forEach((product, index) => {
     // ---- Thông tin thêm cho từng bánh (tùy chọn) ----
     // Khóa = tên bánh viết thường. Bánh nào không có sẽ dùng thông tin mặc định.
     var EXTRA = {
-        'strawberry cloud': {
-            ingredients: 'Bột mì, trứng gà, sữa tươi, kem tươi, dâu tây Đà Lạt, đường',
-            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
-        },
         'chocolate dream': {
             ingredients: 'Chocolate Bỉ, bột mì, trứng gà, bơ, kem tươi, cacao',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 3 ngày.'
@@ -193,6 +189,94 @@ products.forEach((product, index) => {
         'strawberry matcha teddy cup': {
             ingredients: 'Bột matcha, bột mì, trứng, kem tươi, dâu tây và sữa',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'cherry bento cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, cherry và cốm trang trí',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'four-leaf clover bento cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, bơ và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'mew matcha bento cake': {
+            ingredients: 'Bột mì, trứng, sữa, bột matcha, kem tươi và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'mini cake manicurista': {
+            ingredients: 'Bột mì, trứng, sữa, bơ, kem tươi và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'mini orange chocolate cake': {
+            ingredients: 'Bột mì, trứng, cacao, chocolate, cam, sữa và kem tươi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'mini chocolate couverture chip cake': {
+            ingredients: 'Bột mì, trứng, cacao, chocolate couverture, chocolate chip, sữa và bơ',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 2 ngày.'
+        },
+        'basic peach mousse': {
+            ingredients: 'Đào, kem tươi, sữa, gelatin, đường và cốt bánh',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'choco mint mousse': {
+            ingredients: 'Chocolate, cacao, kem tươi, sữa, bạc hà và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'matcha lime mousse': {
+            ingredients: 'Bột matcha, chanh xanh, kem tươi, sữa, gelatin và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'pink pig matcha mousse': {
+            ingredients: 'Bột matcha, kem tươi, sữa, trứng, bột mì và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'bánh trung thu hoa sen 2026': {
+            ingredients: 'Bột bánh, trứng, dầu thực vật, đường và nhân bánh theo phiên bản',
+            storage: 'Bảo quản nơi khô ráo, thoáng mát; dùng theo hạn ghi trên hộp.'
+        },
+        'bánh trung thu matcha': {
+            ingredients: 'Bột matcha, bột bánh, đường, dầu thực vật và nhân bánh theo phiên bản',
+            storage: 'Bảo quản nơi khô ráo, thoáng mát; dùng theo hạn ghi trên hộp.'
+        },
+        'bánh xu xê wedding': {
+            ingredients: 'Bột năng, đậu xanh, đường, dừa và mè rang',
+            storage: 'Bảo quản kín nơi thoáng mát, dùng ngon nhất trong ngày.'
+        },
+        'chocolate and strawberry cookies': {
+            ingredients: 'Bột mì, bơ, trứng, chocolate, dâu tây, đường và sữa',
+            storage: 'Bảo quản kín nơi khô mát, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'christmas macaroon cookies': {
+            ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường và nhân kem trang trí',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'cookies mix match': {
+            ingredients: 'Bột mì, bơ, trứng, chocolate, trái cây, cacao và các loại hạt',
+            storage: 'Bảo quản kín nơi khô mát, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'mew cute macaroon': {
+            ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường, kem tươi và mâm xôi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'blueberry mousse purple': {
+            ingredients: 'Việt quất, kem tươi, phô mai kem, sữa, gelatin và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'cream strawberry three layers': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, dâu tây và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'mousse matcha cháy': {
+            ingredients: 'Phô mai kem, matcha, trứng, kem tươi, đậu đỏ và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2–3 ngày.'
+        },
+        'bánh kem dâu tây': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, dâu tây và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'strawberry chocolate heart cake': {
+            ingredients: 'Bột mì, trứng, cacao, chocolate, kem tươi, dâu tây và sữa',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
         }
     };
 
@@ -205,12 +289,17 @@ products.forEach((product, index) => {
     // ---- Xử lý giá & kích thước ----
     function toNumber(str) { return parseInt(String(str).replace(/\D/g, ''), 10) || 0; }
     function toMoney(n) { return n.toLocaleString('vi-VN') + 'đ'; }
+    function formatStars(stars) {
+        return stars === '4.5'
+            ? '★★★★<span class="half-star" aria-label="Nửa sao">★</span>'
+            : stars;
+    }
 
     var basePrice = toNumber(product.price);
     var baseOld = toNumber(product.oldPrice);
 
     // Chỉ bánh từ 100.000đ trở lên mới có chọn size (mini/cupcake/tart thì không)
-    var hasSize = basePrice >= 100000;
+    var hasSize = basePrice >= 100000 && product.hasSize !== false && product.category !== 'cookies';
     var SIZES = [
         { label: 'Mini (10cm)', rate: 0.5 },
         { label: 'Size S (16cm)', rate: 1 },
@@ -244,7 +333,8 @@ products.forEach((product, index) => {
                 '</div>' +
                 '<div class="detail-info">' +
                     '<h1>' + product.name + '</h1>' +
-                    '<div class="rating">' + product.stars + ' <span>(' + product.reviews + ' đánh giá)</span></div>' +
+                    '<div class="rating">' + formatStars(product.stars) + ' <span>(' + product.reviews + ' đánh giá)</span></div>' +
+                (product.sales ? '<p class="sales-count detail-sales">Đã bán ' + product.sales + '</p>' : '') +
                     '<div class="price-box">' +
                         '<span class="price-current detail-price">' + toMoney(price * 1) + '</span>' +
                         (old ? '<span class="price-old">' + toMoney(old) + '</span>' : '') +
