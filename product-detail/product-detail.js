@@ -273,6 +273,10 @@ products.forEach((product, index) => {
         'mousse matcha cháy': {
             ingredients: 'Phô mai kem, matcha, trứng, kem tươi, đậu đỏ và đường',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2–3 ngày.'
+        },
+        'strawberry cake': {
+            ingredients: 'Bột mì, trứng, sữa, kem tươi, dâu tây và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
         }
     };
 
