@@ -233,6 +233,10 @@ products.forEach((product, index) => {
         'pink pig matcha mousse': {
             ingredients: 'Bột matcha, kem tươi, sữa, trứng, bột mì và đường',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'bánh trung thu hoa sen 2026': {
+            ingredients: 'Bột bánh, trứng, dầu thực vật, đường và nhân bánh theo phiên bản',
+            storage: 'Bảo quản nơi khô ráo, thoáng mát; dùng theo hạn ghi trên hộp.'
         }
     };
 
