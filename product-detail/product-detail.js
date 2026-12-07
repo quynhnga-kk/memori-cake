@@ -225,6 +225,10 @@ products.forEach((product, index) => {
         'choco mint mousse': {
             ingredients: 'Chocolate, cacao, kem tươi, sữa, bạc hà và đế bánh quy',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
+        },
+        'matcha lime mousse': {
+            ingredients: 'Bột matcha, chanh xanh, kem tươi, sữa, gelatin và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
         }
     };
 
