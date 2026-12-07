@@ -104,8 +104,8 @@ function applySorting() {
     visibleCards.sort((a, b) => {
         const priceA = toNumber(a.querySelector(".price-current")?.textContent);
         const priceB = toNumber(b.querySelector(".price-current")?.textContent);
-        const reviewsA = toNumber(a.querySelector(".rating span")?.textContent);
-        const reviewsB = toNumber(b.querySelector(".rating span")?.textContent);
+        const reviewsA = toNumber(a.querySelector(".rating .review-count, .rating span:not(.half-star)")?.textContent);
+        const reviewsB = toNumber(b.querySelector(".rating .review-count, .rating span:not(.half-star)")?.textContent);
         let comparison = 0;
         if (sortValue === "price-asc") comparison = priceA - priceB;
         if (sortValue === "price-desc") comparison = priceB - priceA;
@@ -243,8 +243,8 @@ document.querySelectorAll(".product-card").forEach((card) => {
             oldPrice: card.querySelector(".price-old")?.textContent.trim() || "",
             badge: badge?.textContent.trim() || "",
             badgeClass: badge ? badge.className.replace("badge", "").trim() : "",
-            stars: rating?.childNodes[0]?.textContent.trim() || "★★★★★",
-            reviews: rating?.querySelector("span")?.textContent.replace(/\D/g, "") || "0",
+            stars: rating?.dataset.stars || rating?.childNodes[0]?.textContent.trim() || "★★★★★",
+            reviews: rating?.querySelector(".review-count, span:not(.half-star)")?.textContent.replace(/\D/g, "") || "0",
             sales: card.querySelector(".sales-count")?.dataset.sales || ""
         };
         localStorage.setItem("memoriProduct", JSON.stringify(product));
