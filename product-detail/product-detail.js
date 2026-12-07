@@ -241,6 +241,10 @@ products.forEach((product, index) => {
         'bánh trung thu matcha': {
             ingredients: 'Bột matcha, bột bánh, đường, dầu thực vật và nhân bánh theo phiên bản',
             storage: 'Bảo quản nơi khô ráo, thoáng mát; dùng theo hạn ghi trên hộp.'
+        },
+        'bánh xu xê wedding': {
+            ingredients: 'Bột năng, đậu xanh, đường, dừa và mè rang',
+            storage: 'Bảo quản kín nơi thoáng mát, dùng ngon nhất trong ngày.'
         }
     };
 
