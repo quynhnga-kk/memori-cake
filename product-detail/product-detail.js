@@ -229,6 +229,10 @@ products.forEach((product, index) => {
         'matcha lime mousse': {
             ingredients: 'Bột matcha, chanh xanh, kem tươi, sữa, gelatin và đế bánh quy',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 1–2 ngày.'
+        },
+        'pink pig matcha mousse': {
+            ingredients: 'Bột matcha, kem tươi, sữa, trứng, bột mì và đường',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
         }
     };
 
