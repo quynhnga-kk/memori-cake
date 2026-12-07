@@ -221,6 +221,10 @@ products.forEach((product, index) => {
         'basic peach mousse': {
             ingredients: 'Đào, kem tươi, sữa, gelatin, đường và cốt bánh',
             storage: 'Bảo quản ngăn mát 2–6°C, dùng trong 1–2 ngày.'
+        },
+        'choco mint mousse': {
+            ingredients: 'Chocolate, cacao, kem tươi, sữa, bạc hà và đế bánh quy',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 2 ngày.'
         }
     };
 
