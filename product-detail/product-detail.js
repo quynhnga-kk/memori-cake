@@ -257,6 +257,10 @@ products.forEach((product, index) => {
         'cookies mix match': {
             ingredients: 'Bột mì, bơ, trứng, chocolate, trái cây, cacao và các loại hạt',
             storage: 'Bảo quản kín nơi khô mát, dùng ngon nhất trong 3–5 ngày.'
+        },
+        'mew cute macaroon': {
+            ingredients: 'Bột hạnh nhân, lòng trắng trứng, đường, kem tươi và mâm xôi',
+            storage: 'Bảo quản ngăn mát 2–6°C, dùng ngon nhất trong 3–5 ngày.'
         }
     };
 
