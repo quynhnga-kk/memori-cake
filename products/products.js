@@ -244,7 +244,8 @@ document.querySelectorAll(".product-card").forEach((card) => {
             badge: badge?.textContent.trim() || "",
             badgeClass: badge ? badge.className.replace("badge", "").trim() : "",
             stars: rating?.childNodes[0]?.textContent.trim() || "★★★★★",
-            reviews: rating?.querySelector("span")?.textContent.replace(/\D/g, "") || "0"
+            reviews: rating?.querySelector("span")?.textContent.replace(/\D/g, "") || "0",
+            sales: card.querySelector(".sales-count")?.dataset.sales || ""
         };
         localStorage.setItem("memoriProduct", JSON.stringify(product));
     });
