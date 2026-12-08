@@ -202,7 +202,7 @@ productCards.forEach((card) => {
         const id = createProductId(card);
         const existing = cart.find((item) => (item.id || item.name) === id);
         if (existing) {
-            existing.quantity = Number(existing.quantity ?? existing.qty ?? 0) + 1;
+            existing.quantity = Math.min(99, Number(existing.quantity ?? existing.qty ?? 0) + 1);   // giỏ tối đa 99 mỗi món
             delete existing.qty;
         } else {
             cart.push({

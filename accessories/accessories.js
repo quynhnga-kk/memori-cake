@@ -40,7 +40,7 @@ function addCardToCart(card) {
     const id = card.dataset.id;
     const cart = readCart();
     const found = cart.find(i => i.id === id);
-    if (found) found.quantity = Number(found.quantity ?? found.qty ?? 0) + 1;
+    if (found) found.quantity = Math.min(99, Number(found.quantity ?? found.qty ?? 0) + 1);   // giỏ tối đa 99 mỗi món
     else cart.push({
         key: id,
         id,

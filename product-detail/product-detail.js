@@ -498,7 +498,7 @@ products.forEach((product, index) => {
         var found = cart.find(function (i) { return i.name === product.name && (i.size || '') === size; });
 
         if (found) {
-            found.quantity = Number(found.quantity ?? found.qty ?? 0) + qty;
+            found.quantity = Math.min(99, Number(found.quantity ?? found.qty ?? 0) + qty);   // giỏ tối đa 99 mỗi món
             delete found.qty;
         } else {
             cart.push({
