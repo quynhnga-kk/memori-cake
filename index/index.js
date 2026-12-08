@@ -1,5 +1,14 @@
 const SAVED_COUPONS_KEY = "memoriSavedCoupons";
 const REVEAL_STEP = 90;
+const SWEET_ICONS = ["cupcake", "macaron", "donut", "slice", "candy", "lollipop", "strawberry", "cherry", "cookie"];
+const SWEET_COLORS = [
+    ["#ff8fb8", "#fff1a8"],
+    ["#8fe3c4", "#ff7aa8"],
+    ["#ffe17d", "#ff6f91"],
+    ["#c7a8ff", "#9ee6ff"],
+    ["#8ecfff", "#ffb3d1"],
+    ["#ffb38a", "#b9f2a1"]
+];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const header = document.querySelector("header");
 
@@ -7,6 +16,74 @@ const header = document.querySelector("header");
 window.addEventListener("scroll", () => {
     header.classList.toggle("show-header", window.scrollY !== 0);
 });
+
+// Khi mở trang, một đợt bánh kẹo nhiều màu rơi xuống trong hero rồi tự biến mất.
+function randomBetween(min, max) {
+    return min + Math.random() * (max - min);
+}
+
+function pickRandom(list) {
+    return list[Math.floor(Math.random() * list.length)];
+}
+
+// x tính theo % bề ngang lớp chứa, fall là quãng rơi (px), duration / delay tính bằng giây.
+function createSweet({ icon, x, fall, duration, delay }) {
+    const sweet = document.createElement("span");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", `#sweet-${icon}`);
+    svg.append(use);
+    sweet.append(svg);
+    sweet.className = "mh-sweet";
+
+    // Mỗi bánh một cặp màu ngẫu nhiên; bánh nhỏ, hơi trong để không che chữ (bánh to rõ hơn một chút, như ở gần).
+    const size = randomBetween(18, 30);
+    const [mainColor, accentColor] = pickRandom(SWEET_COLORS);
+    sweet.style.setProperty("--x", `${x}%`);
+    sweet.style.setProperty("--size", `${size}px`);
+    sweet.style.setProperty("--alpha", (size / 30 * .2 + .55).toFixed(2));
+    sweet.style.setProperty("--c1", mainColor);
+    sweet.style.setProperty("--c2", accentColor);
+    sweet.style.setProperty("--fall", `${fall}px`);
+    sweet.style.setProperty("--duration", `${duration.toFixed(2)}s`);
+    sweet.style.setProperty("--delay", `${delay.toFixed(2)}s`);
+    sweet.style.setProperty("--drift", `${randomBetween(8, 16)}px`);
+    sweet.style.setProperty("--tilt", `${randomBetween(6, 14)}deg`);
+    sweet.style.setProperty("--sway", `${randomBetween(3.5, 5)}s`);
+    return sweet;
+}
+
+function dropHeroSweets() {
+    const hero = document.querySelector(".mh-hero");
+    if (!hero) return;
+
+    const count = window.innerWidth < 640 ? 10 : 18;
+    const layer = document.createElement("div");
+    layer.className = "mh-sweets";
+    layer.setAttribute("aria-hidden", "true");
+
+    // Chia bề ngang hero thành count ô rồi xáo thứ tự, để bánh rải đều mà các loại vẫn nằm lẫn vào nhau.
+    const slots = [...Array(count).keys()].sort(() => Math.random() - .5);
+    slots.forEach((slot, index) => layer.append(createSweet({
+        icon: SWEET_ICONS[index % SWEET_ICONS.length],
+        x: ((slot + randomBetween(.15, .85)) / count) * 100,
+        fall: hero.offsetHeight + 60,
+        duration: randomBetween(14, 18),
+        delay: index * .7 + randomBetween(0, .6)
+    })));
+
+    // Mờ hẳn hết thì gỡ lớp icon khỏi trang (chỉ đếm hiệu ứng mờ, mỗi bánh một lần).
+    let finished = 0;
+    layer.addEventListener("animationend", (event) => {
+        if (event.animationName !== "mh-sweet-fade") return;
+        finished += 1;
+        if (finished === count) layer.remove();
+    });
+
+    hero.prepend(layer);
+}
+
+if (!reduceMotion) dropHeroSweets();
 
 // Thẻ trong các khối [data-reveal-group] (danh mục, sản phẩm, lý do) hiện dần lần lượt khi cuộn tới.
 function revealInOrder(group) {

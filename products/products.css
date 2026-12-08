@@ -290,7 +290,24 @@
             margin-bottom: 4px;
         }
         .rating { color: #d99a2b; font-size: 13px; margin-bottom: 8px; letter-spacing: 1px; }
-        .rating span { color: var(--muted); font-size: 12px; letter-spacing: 0; margin-left: 4px; }
+        .rating span:not(.half-star) { color: var(--muted); font-size: 12px; letter-spacing: 0; margin-left: 4px; }
+        .rating .half-star {
+            display: inline-block;
+            position: relative;
+            color: #d7d0c4;
+            font-size: inherit;
+            letter-spacing: 0;
+        }
+        .rating .half-star::before {
+            content: "★";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            overflow: hidden;
+            color: #d99a2b;
+        }
+        .sales-count { color: var(--muted); font-size: 12px; margin: -4px 0 10px; }
         .product-card p.desc {
             font-size: 14px;
             color: var(--muted);
@@ -333,7 +350,7 @@
         .btn-add-cart:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
 
         /* ==================== PHÂN TRANG ==================== */
-        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 48px; }
+        .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 48px; }
         .pagination button {
             width: 44px;
             height: 44px;

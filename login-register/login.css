@@ -13,6 +13,11 @@ a{color:var(--wine)}
 .register-panel{transform:translateX(100%);opacity:0;visibility:hidden;pointer-events:none}
 .is-register .login-panel{transform:translateX(100%);opacity:0;visibility:hidden;pointer-events:none}
 .is-register .register-panel{opacity:1;visibility:visible;pointer-events:auto}
+.forgot-panel{opacity:0;visibility:hidden;pointer-events:none}
+.is-forgot .login-panel{opacity:0;visibility:hidden;pointer-events:none}
+.is-forgot .forgot-panel{opacity:1;visibility:visible;pointer-events:auto}
+/* Khung đang hiện thì visibility đổi ngay (không chờ transition) để nhận được focus */
+.is-forgot .forgot-panel,.auth-card:not(.is-forgot):not(.is-register) .login-panel{transition-property:transform,opacity}
 form{display:grid;gap:12px}
 input:not([type=checkbox]){width:100%;height:46px;border:1px solid #ead4d7;border-radius:12px;padding:0 14px;background:#fff6f4;color:var(--ink);transition:border-color .2s,box-shadow .2s}
 input::placeholder{color:#7e7074;opacity:1}
@@ -54,6 +59,16 @@ input[type=checkbox]{accent-color:var(--wine)}
 .status:empty{display:none}
 .status.is-error{color:#b3261e}
 .status.is-success{color:#2e7a4f}
+.forgot-panel h1{margin-bottom:10px}
+.forgot-intro{max-width:360px;margin:0 auto 24px;font:15px/1.6 var(--font-display);color:#78626a}
+.captcha-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.captcha-code{min-width:96px;padding:11px 18px;border-radius:12px;background:#fbeef0;box-shadow:0 4px 12px #a1375014;font:700 19px/1 var(--font-body);letter-spacing:.35em;color:var(--ink);user-select:none}
+.captcha-refresh{width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--wine);display:grid;place-items:center;transition:background .2s,transform .4s}
+.captcha-refresh:hover{background:#fbeef0;transform:rotate(90deg)}
+.captcha-refresh svg{width:20px;height:20px}
+.forgot-panel .primary{justify-self:center;width:min(100%,330px);margin-top:12px}
+.back-login{display:inline-flex;align-items:center;gap:6px;margin:18px auto 0;border:0;background:none;padding:6px;font:15px var(--font-display);color:#78626a;transition:color .2s}
+.back-login:hover{color:var(--wine)}
 :focus-visible{outline:3px solid #bd8053;outline-offset:4px}
 @media(max-width:650px){body{padding:24px 16px;background-attachment:scroll}
 .auth-card{height:790px;max-width:400px;border-radius:24px}
@@ -70,6 +85,8 @@ input[type=checkbox]{accent-color:var(--wine)}
 .promo .eyebrow{font-size:10px}
 .switch{min-height:40px;width:210px;font-size:13px;padding:8px}
 .form-panel h1{font-size:32px;margin-bottom:20px}
+.forgot-panel h1{margin-bottom:8px}
+.forgot-intro{font-size:14px;margin-bottom:18px}
 .social-section{margin-top:18px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}

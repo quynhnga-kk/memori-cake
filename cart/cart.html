@@ -6,15 +6,16 @@
     <title>Giỏ hàng | Memori Cake</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="cart.css">
     <link rel="stylesheet" href="../shared-nav.css">
 </head>
 <body>
     <header>
         <div class="wrap header-inner">
-            <a href="../index.html" aria-label="Memori Cake - Trang chủ">
-                <img src="../images/Images/logo_memoricake.png" alt="Memori Cake" class="logo">
+            <a class="brand" href="../aboutus/aboutus.html" aria-label="Memori Cake - Về chúng tôi">
+                <img src="../images/Images/logo-256.png" alt="Logo Memori Cake" class="logo" width="62" height="62">
+                <span class="brand-name" aria-hidden="true">Memori <span class="brand-name__sub">Cake</span></span>
             </a>
             <nav aria-label="Menu chính">
                 <ul>
@@ -30,6 +31,7 @@
                     </li>
                     <li><a href="cart.html" aria-current="page">Giỏ hàng <span class="cart-badge" id="cart-count">0</span></a></li>
                     <li><a href="../contact/contact.html">Liên hệ</a></li>
+                    <li><a href="../customer/customer.html">Khách hàng</a></li>
                     <li><a href="../login-register/login.html" class="nav-cta">Đăng nhập / Đăng ký</a></li>
                 </ul>
             </nav>
@@ -120,6 +122,7 @@
                     <li><a href="../products/products.html">Sản phẩm</a></li>
                     <li><a href="cart.html">Giỏ hàng</a></li>
                     <li><a href="../contact/contact.html">Liên hệ</a></li>
+                    <li><a href="../customer/customer.html">Khách hàng</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -137,15 +140,15 @@
                 <p>📞 0901 234 567</p>
                 <p>✉️ tiembanh@memoricake.vn</p>
                 <div class="social">
-                    <a href="https://web.facebook.com/profile.php?id=61584459725669">Facebook</a>
-                    <a href="#">Instagram</a>
-                    <a href="#">TikTok</a>
+                    <a class="social-icon" href="https://web.facebook.com/profile.php?id=61584459725669" aria-label="Facebook của Memori Cake"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8Z"/></svg></a>
+                    <a class="social-icon" href="https://www.instagram.com/" aria-label="Instagram của Memori Cake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                    <a class="social-icon" href="https://www.tiktok.com/" aria-label="TikTok của Memori Cake"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg></a>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom">© 2026 Memori Cake. All rights reserved.</div>
+        <div class="footer-bottom">© 2023–2026 Memori Cake. All rights reserved.</div>
     </footer>
-    <script src="cart.js"></script>
     <script src="../shared-auth.js"></script>
+    <script src="cart.js"></script>
 </body>
 </html>

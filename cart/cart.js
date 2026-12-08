@@ -1,7 +1,9 @@
 const DELIVERY_FEE = 30000;
 const GIFT_CARD_FEE = 10000;
+const MAX_QTY = 99;   // giống giới hạn ô số lượng ở trang chi tiết
 const PENDING_COUPON_KEY = "memoriPendingCoupon";
 const SAVED_COUPONS_KEY = "memoriSavedCoupons";
+const LOGIN_FOR_CHECKOUT_URL = "../login-register/login.html?redirect=checkout";
 
 // Danh sách mã giảm giá trên trang chủ — giữ giống hệt bản trong checkout-thanks/checkout.js.
 const COUPONS = {
@@ -71,6 +73,11 @@ function addSavedCoupon(code) {
 
 function formatPrice(value) {
     return `${Number(value).toLocaleString("vi-VN")}đ`;
+}
+
+// Chữ trong giỏ (tên, mô tả, ghi chú…) hiển thị đúng nguyên văn, không bị hiểu thành thẻ HTML
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
 function getSubtotal() {
@@ -157,10 +164,10 @@ function renderCart() {
     }
 
     container.innerHTML = cart.map((item) => `
-        <div class="cart-item" data-id="${item.id}">
+        <div class="cart-item" data-id="${escapeHtml(item.id)}">
             <div class="product-info">
-                <div class="product-image">${item.image ? `<img src="${item.image}" alt="${item.name}">` : "Ảnh bánh"}</div>
-                <div><div class="product-name">${item.name}</div><div class="product-detail">${item.detail || "Bánh Memori Cake"}</div>${item.note ? `<div class="product-detail"><strong>Ghi chú:</strong> ${item.note}</div>` : ""}</div>
+                <div class="product-image">${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">` : "Ảnh bánh"}</div>
+                <div><div class="product-name">${escapeHtml(item.name)}</div><div class="product-detail">${escapeHtml(item.detail || "Bánh Memori Cake")}</div>${item.note ? `<div class="product-detail"><strong>Ghi chú:</strong> ${escapeHtml(item.note)}</div>` : ""}</div>
             </div>
             <div class="price">${formatPrice(item.price)}</div>
             <div class="quantity"><button type="button" aria-label="Giảm số lượng" data-action="decrease">−</button><span>${item.quantity}</span><button type="button" aria-label="Tăng số lượng" data-action="increase">+</button></div>
@@ -248,7 +255,7 @@ function changeQty(id, delta) {
     const cart = getCart();
     const item = cart.find((product) => String(product.id) === String(id));
     if (!item) return;
-    item.quantity = Math.max(1, Number(item.quantity) + delta);
+    item.quantity = Math.min(MAX_QTY, Math.max(1, Number(item.quantity) + delta));
     saveCart(cart);
     renderCart();
 }
@@ -296,7 +303,8 @@ function goToCheckout() {
         shippingFee: summary.shippingFee,
         discount: summary.discount
     }));
-    window.location.href = "../checkout-thanks/checkout.html";
+    // Chưa đăng nhập thì đăng nhập trước, xong sẽ quay lại trang thanh toán (giỏ được giữ nguyên).
+    window.location.href = getAuthSession() ? "../checkout-thanks/checkout.html" : LOGIN_FOR_CHECKOUT_URL;
 }
 
 document.getElementById("cart-items").addEventListener("click", (event) => {

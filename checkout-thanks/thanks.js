@@ -2,9 +2,14 @@ function formatPrice(num) {
         return num.toLocaleString("vi-VN") + "đ";
     }
 
+    // Chữ khách nhập (tên, địa chỉ…) hiển thị đúng nguyên văn, không bị hiểu thành thẻ HTML
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
     function formatDate(dateStr) {
         if (!dateStr) return "—";
-        const d = new Date(dateStr);
+        const d = new Date(dateStr + "T00:00:00");   // đọc theo giờ máy, tránh lệch ngày do múi giờ
         return d.toLocaleDateString("vi-VN");
     }
 
@@ -19,7 +24,16 @@ function formatPrice(num) {
             return;
         }
 
-        const order = JSON.parse(orderData);
+        let order;
+        try {
+            order = JSON.parse(orderData);
+        } catch (error) {
+            console.error("Không thể đọc đơn hàng:", error);
+        }
+        if (!order || typeof order !== "object") {
+            orderInfoBox.style.display = "none";
+            return;
+        }
         const customer = order.customer || {};
         const cart = order.cart || [];
         const checkoutInfo = order.checkoutInfo || {};
@@ -42,7 +56,7 @@ function formatPrice(num) {
 
         let itemsHtml = cart.map(item => `
             <div class="order-item">
-                <span>${item.name} × ${item.quantity}</span>
+                <span>${escapeHtml(item.name)} × ${item.quantity}</span>
                 <span>${formatPrice(item.price * item.quantity)}</span>
             </div>
         `).join("");
@@ -50,23 +64,23 @@ function formatPrice(num) {
         container.innerHTML = `
             <div class="info-row">
                 <span class="label">Người nhận</span>
-                <span class="value">${customer.fullname || "—"}</span>
+                <span class="value">${escapeHtml(customer.fullname || "—")}</span>
             </div>
             <div class="info-row">
                 <span class="label">Số điện thoại</span>
-                <span class="value">${customer.phone || "—"}</span>
+                <span class="value">${escapeHtml(customer.phone || "—")}</span>
             </div>
             <div class="info-row">
                 <span class="label">Địa chỉ</span>
-                <span class="value">${customer.address || "—"}</span>
+                <span class="value">${escapeHtml(customer.address || "—")}</span>
             </div>
             <div class="info-row">
                 <span class="label">Ngày nhận</span>
-                <span class="value">${customer.date || "—"} • ${customer.time || ""}</span>
+                <span class="value">${formatDate(customer.date)} • ${escapeHtml(customer.time || "")}</span>
             </div>
             <div class="info-row">
                 <span class="label">Thanh toán</span>
-                <span class="value">${paymentMap[order.payment] || order.payment}</span>
+                <span class="value">${escapeHtml(paymentMap[order.payment] || order.payment)}</span>
             </div>
 
             <div class="order-items">
