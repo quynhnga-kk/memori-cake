@@ -327,7 +327,7 @@ function addToCart() {
     const key = `${pid}:${o.id}${num ? ":" + num : ""}`;
     const cart = readCart();
     const found = cart.find(i => i.key === key);
-    if (found) found.quantity = Number(found.quantity ?? found.qty ?? 0) + state.qty;
+    if (found) found.quantity = Math.min(99, Number(found.quantity ?? found.qty ?? 0) + state.qty);   // giỏ tối đa 99 mỗi món
     else cart.push({
         key,
         id: key,

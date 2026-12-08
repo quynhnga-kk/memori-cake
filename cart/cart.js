@@ -75,6 +75,11 @@ function formatPrice(value) {
     return `${Number(value).toLocaleString("vi-VN")}đ`;
 }
 
+// Chữ trong giỏ (tên, mô tả, ghi chú…) hiển thị đúng nguyên văn, không bị hiểu thành thẻ HTML
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
 function getSubtotal() {
     return getCart().reduce((total, item) => total + item.price * item.quantity, 0);
 }
@@ -159,10 +164,10 @@ function renderCart() {
     }
 
     container.innerHTML = cart.map((item) => `
-        <div class="cart-item" data-id="${item.id}">
+        <div class="cart-item" data-id="${escapeHtml(item.id)}">
             <div class="product-info">
-                <div class="product-image">${item.image ? `<img src="${item.image}" alt="${item.name}">` : "Ảnh bánh"}</div>
-                <div><div class="product-name">${item.name}</div><div class="product-detail">${item.detail || "Bánh Memori Cake"}</div>${item.note ? `<div class="product-detail"><strong>Ghi chú:</strong> ${item.note}</div>` : ""}</div>
+                <div class="product-image">${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">` : "Ảnh bánh"}</div>
+                <div><div class="product-name">${escapeHtml(item.name)}</div><div class="product-detail">${escapeHtml(item.detail || "Bánh Memori Cake")}</div>${item.note ? `<div class="product-detail"><strong>Ghi chú:</strong> ${escapeHtml(item.note)}</div>` : ""}</div>
             </div>
             <div class="price">${formatPrice(item.price)}</div>
             <div class="quantity"><button type="button" aria-label="Giảm số lượng" data-action="decrease">−</button><span>${item.quantity}</span><button type="button" aria-label="Tăng số lượng" data-action="increase">+</button></div>
