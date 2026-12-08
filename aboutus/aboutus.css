@@ -966,7 +966,14 @@ footer {
 @media (max-width: 620px) {
     .wrap { width: min(100% - 28px, 1200px); }
 
-    nav a { font-size: 12px; }
+    /* Điện thoại: header giống trang chủ - logo ở giữa, menu căn giữa xuống dòng */
+    .header-inner { flex-wrap: wrap; justify-content: center; align-items: center; }
+
+    .header-inner nav { flex: 1 1 100%; }
+
+    nav ul { justify-content: center; gap: 16px; }
+
+    .logo { width: 62px; height: 62px; }
 
     .about { padding-top: 40px; }
 
